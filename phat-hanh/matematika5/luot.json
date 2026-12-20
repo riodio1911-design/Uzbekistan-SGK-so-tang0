@@ -1,0 +1,22 @@
+{
+ "cuon": "matematika5",
+ "url": "https://claude.ai/artifact/KMgpp6evxs3s6mvGSYpyvE",
+ "title": "Matematika 5 · Trang gốc",
+ "capabilities": "phat-hanh/matematika5/capabilities.json",
+ "ghi_chu": "Publish cập nhật vào url cũ: file không nhắc tới được GIỮ, nên 399 file cũ (ảnh trang, audio uz/vi/ru cũ) không cần gửi lại. Lượt 1 gửi trang + capabilities; lượt sau chỉ thêm files (cùng url, cùng file_path trang).",
+ "luot": [
+  {
+   "so": 1,
+   "bytes": 25946764,
+   "mb": 25.9,
+   "so_file": 5,
+   "files": {
+    "audio_ru/ru_1.mp3": "media/matematika5/audio_ru/ru_1.mp3",
+    "audio_ru/ru_2.mp3": "media/matematika5/audio_ru/ru_2.mp3",
+    "audio_ru/ru_3.mp3": "media/matematika5/audio_ru/ru_3.mp3",
+    "audio_ru/ru_4.mp3": "media/matematika5/audio_ru/ru_4.mp3"
+   }
+  }
+ ],
+ "tong_mb_moi": 25.9
+}

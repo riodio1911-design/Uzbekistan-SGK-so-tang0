@@ -17,3 +17,6 @@ media/*/audio_ru/
 media/*/_spr_*.pcm
 tang0/dau-doc/_thu/sua/_anh/
 tang0/dau-doc/_thu/sua/_moi/
+
+# dd2 Parity lần 2: mã bản cũ tải về để đối chiếu (lớn)
+doi-dang/*/_cu/
