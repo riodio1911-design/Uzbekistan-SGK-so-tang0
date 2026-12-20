@@ -220,6 +220,38 @@
    "artifact": "https://claude.ai/artifact/D8AdZybRQoSnEg7s1L1XBB",
    "path": "audio/l9-vi.mp3"
   },
+  "mau/biologiya5/audio_ru/ru_1.mp3": {
+   "artifact": "https://claude.ai/artifact/D8AdZybRQoSnEg7s1L1XBB",
+   "path": "audio_ru/ru_1.mp3"
+  },
+  "mau/biologiya5/audio_ru/ru_2.mp3": {
+   "artifact": "https://claude.ai/artifact/D8AdZybRQoSnEg7s1L1XBB",
+   "path": "audio_ru/ru_2.mp3"
+  },
+  "mau/biologiya5/audio_ru/ru_3.mp3": {
+   "artifact": "https://claude.ai/artifact/D8AdZybRQoSnEg7s1L1XBB",
+   "path": "audio_ru/ru_3.mp3"
+  },
+  "mau/biologiya5/audio_ru/ru_4.mp3": {
+   "artifact": "https://claude.ai/artifact/D8AdZybRQoSnEg7s1L1XBB",
+   "path": "audio_ru/ru_4.mp3"
+  },
+  "mau/biologiya5/audio_ru/ru_5.mp3": {
+   "artifact": "https://claude.ai/artifact/D8AdZybRQoSnEg7s1L1XBB",
+   "path": "audio_ru/ru_5.mp3"
+  },
+  "mau/biologiya5/audio_ru/ru_6.mp3": {
+   "artifact": "https://claude.ai/artifact/D8AdZybRQoSnEg7s1L1XBB",
+   "path": "audio_ru/ru_6.mp3"
+  },
+  "mau/biologiya5/audio_ru/ru_7.mp3": {
+   "artifact": "https://claude.ai/artifact/D8AdZybRQoSnEg7s1L1XBB",
+   "path": "audio_ru/ru_7.mp3"
+  },
+  "mau/biologiya5/audio_ru/ru_8.mp3": {
+   "artifact": "https://claude.ai/artifact/D8AdZybRQoSnEg7s1L1XBB",
+   "path": "audio_ru/ru_8.mp3"
+  },
   "mau/biologiya5/img/f1.jpg": {
    "artifact": "https://claude.ai/artifact/D8AdZybRQoSnEg7s1L1XBB",
    "path": "img/f1.jpg"
@@ -977,121 +1009,5 @@
    "path": "pg/p096.jpg"
   }
  },
- "local_samples": [
-  {
-   "path": "mau/biologiya5/pg/p004.jpg",
-   "bytes": 32727,
-   "sha256": "2d4b0025ac6114e1a7f126272111adee989687d52fd9461306f04fb0691de3f4"
-  },
-  {
-   "path": "mau/biologiya5/pg/p005.jpg",
-   "bytes": 173155,
-   "sha256": "c25b77707bd5d17ebb2ec6aa69b18f80f46deef8ae3312c62c697bb45f23e88f"
-  },
-  {
-   "path": "mau/biologiya5/pg/p006.jpg",
-   "bytes": 42441,
-   "sha256": "5aaf0e99934ed07a431345c2c69a55e812fc947af7164f4d44ef4bd1297a0b0b"
-  },
-  {
-   "path": "mau/biologiya5/pg/p009.jpg",
-   "bytes": 32727,
-   "sha256": "2d4b0025ac6114e1a7f126272111adee989687d52fd9461306f04fb0691de3f4"
-  },
-  {
-   "path": "mau/biologiya5/pg/p017.jpg",
-   "bytes": 80631,
-   "sha256": "be73636258a917133be6a1055817d402322fa6c7f06662c09ce5292327c14962"
-  },
-  {
-   "path": "mau/biologiya5/img/f1.jpg",
-   "bytes": 277391,
-   "sha256": "29e501017b7279f1f22432eb50a5d43b38c166e6ac4b3d338b860cb5e5e85719"
-  },
-  {
-   "path": "mau/biologiya5/img/f10.jpg",
-   "bytes": 23180,
-   "sha256": "5ad7ddd14aa60775449d0dd262f3e3220bc592d25621c012767b601baeb41ca7"
-  },
-  {
-   "path": "mau/biologiya5/img/f11.jpg",
-   "bytes": 81311,
-   "sha256": "bbbafe8d49639bac2a84364ae7701ca54172c5aa29e4a6270bfd378a9332888f"
-  },
-  {
-   "path": "mau/biologiya5/img/f12.jpg",
-   "bytes": 69667,
-   "sha256": "1712a5f880bfafd8e32351c3e735ade715620ebbc87a09cbc3817b34882692c0"
-  },
-  {
-   "path": "mau/biologiya5/img/f13.jpg",
-   "bytes": 79135,
-   "sha256": "9d7a64abcd52702f5c60e1c084d944b1215408b61ec5b1dadf4870a86b081d8d"
-  },
-  {
-   "path": "mau/biologiya5/img/f14.jpg",
-   "bytes": 246972,
-   "sha256": "d44e0bce6e7111de21d20269ee2425b91ac31d0eb1773b9d893dcacf8e0d1aea"
-  },
-  {
-   "path": "mau/biologiya5/img/f15.jpg",
-   "bytes": 43654,
-   "sha256": "9c2fda9908e0c100ce01ce28670f472fc5af597a38470e8503c0e4d29c81cb96"
-  },
-  {
-   "path": "mau/biologiya5/img/f16.jpg",
-   "bytes": 53086,
-   "sha256": "12224041bc89083a0bb6fd9eb3c8b8ac59c17988a2adbc5ce4ac3d223ded7d1b"
-  },
-  {
-   "path": "mau/biologiya5/img/f2.jpg",
-   "bytes": 89357,
-   "sha256": "4846d29dd2f2616578f014405cf60952a61817238ef96de7bd31bbd289257574"
-  },
-  {
-   "path": "mau/biologiya5/img/f3.jpg",
-   "bytes": 79264,
-   "sha256": "78a6386cb3dd9f115f67f533f0e656c23b784899a1c1de60f81a10d724e3b6a3"
-  },
-  {
-   "path": "mau/biologiya5/img/f4.jpg",
-   "bytes": 108098,
-   "sha256": "8bdd297a0a69d233a9d7f4b162634535533ee374fd6d2c11fca1e56e0eee760a"
-  },
-  {
-   "path": "mau/biologiya5/img/f5.jpg",
-   "bytes": 98219,
-   "sha256": "d6146366cd8cdfe3e51b5e355a67ba7887751325efccf9525c40246ddc4e84f4"
-  },
-  {
-   "path": "mau/biologiya5/img/f6.jpg",
-   "bytes": 83721,
-   "sha256": "2e72d35f88e29bdc124287119fc262538b52dbdaf11b7c58ff5728998ddbfb1f"
-  },
-  {
-   "path": "mau/biologiya5/img/f7.jpg",
-   "bytes": 66550,
-   "sha256": "6dc21341092e5eb254c0231b89e788724b4777c6c8836987d63a7383bb136474"
-  },
-  {
-   "path": "mau/biologiya5/img/f8.jpg",
-   "bytes": 75251,
-   "sha256": "22734629d2c594542c159b0169350541bdba3743a4c8b0d8a7f5e39435b6a0f6"
-  },
-  {
-   "path": "mau/biologiya5/img/f9.jpg",
-   "bytes": 64643,
-   "sha256": "93fb2f30636b6847568bb6db48f14d1d62cf830d7d9d74bcf0f005590508bc93"
-  },
-  {
-   "path": "mau/biologiya5/img/x6_0.jpg",
-   "bytes": 30942,
-   "sha256": "14c0a36b19e565387d98ed30a1a9349d5e70fc643e1e1fb952451f8f3b28b1f0"
-  },
-  {
-   "path": "mau/biologiya5/img/x7_0.jpg",
-   "bytes": 47494,
-   "sha256": "3f7f626a4c97e05a2749b10aff83cddf982f3d501eb250d46ca704d68001f49f"
-  }
- ]
+ "local_samples": []
 }

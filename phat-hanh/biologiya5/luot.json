@@ -1,0 +1,26 @@
+{
+ "cuon": "biologiya5",
+ "url": "https://claude.ai/artifact/D8AdZybRQoSnEg7s1L1XBB",
+ "title": "Biologiya 5 · Sách số",
+ "capabilities": "phat-hanh/biologiya5/capabilities.json",
+ "ghi_chu": "Publish cập nhật vào url cũ: file không nhắc tới được GIỮ, nên 243 file cũ (ảnh trang, audio uz/vi/ru cũ) không cần gửi lại. Lượt 1 gửi trang + capabilities; lượt sau chỉ thêm files (cùng url, cùng file_path trang).",
+ "luot": [
+  {
+   "so": 1,
+   "bytes": 46300900,
+   "mb": 46.3,
+   "so_file": 9,
+   "files": {
+    "audio_ru/ru_1.mp3": "media/biologiya5/audio_ru/ru_1.mp3",
+    "audio_ru/ru_2.mp3": "media/biologiya5/audio_ru/ru_2.mp3",
+    "audio_ru/ru_3.mp3": "media/biologiya5/audio_ru/ru_3.mp3",
+    "audio_ru/ru_4.mp3": "media/biologiya5/audio_ru/ru_4.mp3",
+    "audio_ru/ru_5.mp3": "media/biologiya5/audio_ru/ru_5.mp3",
+    "audio_ru/ru_6.mp3": "media/biologiya5/audio_ru/ru_6.mp3",
+    "audio_ru/ru_7.mp3": "media/biologiya5/audio_ru/ru_7.mp3",
+    "audio_ru/ru_8.mp3": "media/biologiya5/audio_ru/ru_8.mp3"
+   }
+  }
+ ],
+ "tong_mb_moi": 46.3
+}
