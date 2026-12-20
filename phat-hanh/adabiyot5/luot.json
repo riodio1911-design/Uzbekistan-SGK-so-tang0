@@ -1,0 +1,39 @@
+{
+ "cuon": "adabiyot5",
+ "url": "https://claude.ai/artifact/1ej8BJtWKpfHEGc7Bm5mq3",
+ "title": "Adabiyot 5 · Sách số",
+ "capabilities": "phat-hanh/adabiyot5/capabilities.json",
+ "ghi_chu": "Publish cập nhật vào url cũ: file không nhắc tới được GIỮ, nên 335 file cũ (ảnh trang, audio uz/vi/ru cũ) không cần gửi lại. Lượt 1 gửi trang + capabilities; lượt sau chỉ thêm files (cùng url, cùng file_path trang).",
+ "luot": [
+  {
+   "so": 1,
+   "bytes": 56383273,
+   "mb": 56.4,
+   "so_file": 10,
+   "files": {
+    "audio_ru/ru_1.mp3": "media/adabiyot5/audio_ru/ru_1.mp3",
+    "audio_ru/ru_2.mp3": "media/adabiyot5/audio_ru/ru_2.mp3",
+    "audio_ru/ru_3.mp3": "media/adabiyot5/audio_ru/ru_3.mp3",
+    "audio_ru/ru_4.mp3": "media/adabiyot5/audio_ru/ru_4.mp3",
+    "audio_ru/ru_5.mp3": "media/adabiyot5/audio_ru/ru_5.mp3",
+    "audio_ru/ru_6.mp3": "media/adabiyot5/audio_ru/ru_6.mp3",
+    "audio_ru/ru_7.mp3": "media/adabiyot5/audio_ru/ru_7.mp3",
+    "audio_ru/ru_8.mp3": "media/adabiyot5/audio_ru/ru_8.mp3",
+    "audio_ru/ru_9.mp3": "media/adabiyot5/audio_ru/ru_9.mp3"
+   }
+  },
+  {
+   "so": 2,
+   "bytes": 19535378,
+   "mb": 19.5,
+   "so_file": 4,
+   "files": {
+    "audio_ru/ru_10.mp3": "media/adabiyot5/audio_ru/ru_10.mp3",
+    "audio_ru/ru_11.mp3": "media/adabiyot5/audio_ru/ru_11.mp3",
+    "audio_ru/ru_12.mp3": "media/adabiyot5/audio_ru/ru_12.mp3",
+    "audio_ru/ru_13.mp3": "media/adabiyot5/audio_ru/ru_13.mp3"
+   }
+  }
+ ],
+ "tong_mb_moi": 75.9
+}

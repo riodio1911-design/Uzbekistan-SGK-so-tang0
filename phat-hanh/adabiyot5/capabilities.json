@@ -1,0 +1,53 @@
+{
+ "assets": {},
+ "db": {
+  "rules": [
+   {
+    "path": "hw",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "media",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "edit",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "quiz",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "res",
+    "read": "admin",
+    "write": "admin"
+   },
+   {
+    "path": "res/{self}",
+    "read": "interact",
+    "write": "interact"
+   },
+   {
+    "path": "grade",
+    "read": "admin",
+    "write": "admin"
+   },
+   {
+    "path": "grade/{self}",
+    "read": "interact",
+    "write": "admin"
+   }
+  ]
+ },
+ "sample": {},
+ "user": {
+  "scopes": [
+   "profile"
+  ]
+ }
+}
