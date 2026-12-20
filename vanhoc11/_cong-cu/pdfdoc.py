@@ -43,6 +43,8 @@ def _chars(page):
 
 
 def _mklines(chars, gap_min=14, gap_k=1.6):
+    spaces = [c for c in chars if not c["c"].strip()]
+    chars = [c for c in chars if c["c"].strip()]
     big = [c for c in chars if c["size"] >= 8]
     small = [c for c in chars if c["size"] < 8]
     big.sort(key=lambda c: (round(c["oy"], 1), c["ox"]))
@@ -68,10 +70,24 @@ def _mklines(chars, gap_min=14, gap_k=1.6):
                     if best is None or d < best[0]:
                         best = (d, r)
         if best:
-            c["sup"] = c["oy"] < best[1]["oy"] - 1.0
+            rx0 = min(x["x0"] for x in best[1]["cs"])
+            c["sup"] = c["oy"] < best[1]["oy"] - 1.0 or c["x1"] <= rx0 + 0.5
             best[1]["cs"].append(c)
         else:
             rows.append({"oy": c["oy"], "cs": [c]})
+    # dấu cách: gắn vào dòng có đường chân gần nhất (dấu cách có thể nằm lệch chân chữ vài pt)
+    spans = []
+    for r in rows:
+        xs = [x["x0"] for x in r["cs"]] + [x["x1"] for x in r["cs"]]
+        spans.append((min(xs), max(xs)))
+    for c in spaces:
+        best = None
+        for r, (a0, a1) in zip(rows, spans):
+            d = abs(r["oy"] - c["oy"])
+            if d <= 4.5 and a0 - 3 <= c["x0"] <= a1 + 3 and (best is None or d < best[0]):
+                best = (d, r)
+        if best:
+            best[1]["cs"].append(c)
     lines = []
     for r in rows:
         # glyph không bề rộng (phần sau của chữ ghép fi/fl) đứng ngay sau glyph trước
@@ -108,6 +124,8 @@ def _line(cs):
         ch = c["c"]
         if ch == " " and i + 1 < len(cs) and cs[i + 1]["x0"] - c["x0"] < 1.0:
             continue  # dấu cách không bề rộng (dư từ lần dàn trang trước) → bỏ
+        if ch.strip() and c["x1"] - c["x0"] < 0.05 and not (prev is not None and prev["c"] in "fF"):
+            continue  # glyph không bề rộng mồ côi (mảnh in chồng), trừ phần sau chữ ghép fi/fl
         if ch == " " and prev is not None and c["x0"] < prev["x1"] - 1.0:
             continue  # dấu cách nằm đè lên glyph trước (chữ ghép fi/fl) → bỏ
         if c.get("sup") and c["color"] == WHITE:

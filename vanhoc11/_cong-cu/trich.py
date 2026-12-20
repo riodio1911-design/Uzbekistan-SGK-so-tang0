@@ -208,6 +208,35 @@ def page_tables(page, chars):
 
 
 # ---------------------------------------------------------------- dòng → khối
+def line_offsets(texts, poem=False):
+    """Vị trí [s,e) của từng dòng trong chữ thuần của khối (bỏ chữ số mũ; thơ: các dòng nối liền,
+    không ký tự xuống dòng; văn xuôi: theo đúng cách join_lines nối/bỏ gạch nối)."""
+    out, offs = "", []
+    for t in texts:
+        t = re.sub("[" + SUPS + "]", "", t.strip())
+        if not t:
+            offs.append((len(out), len(out)))
+            continue
+        if poem or not out:
+            s0 = len(out)
+        elif re.search(r"\w-$", out) and re.match(r"^[a-zʻ‘’o‘g‘]", t) and not re.search(r"\s-$", out):
+            out = out[:-1]
+            if offs:
+                offs[-1] = (offs[-1][0], len(out))
+            s0 = len(out)
+        else:
+            out += " "
+            s0 = len(out)
+        out += t
+        offs.append((s0, len(out)))
+    return offs
+
+
+def line_boxes(ls, texts, poem=False):
+    return [[round(l["x0"], 1), round(l["y0"], 1), round(l["x1"], 1), round(l["y1"], 1), a, b]
+            for l, (a, b) in zip(ls, line_offsets(texts, poem))]
+
+
 def join_lines(texts):
     out = ""
     for t in texts:
@@ -342,14 +371,17 @@ def classify(blocks, W):
                 m = re.match(r"^(\d{1,2}[.)]|[●•▪■]|[a-d]\))\s*(.*)$", texts[0])
                 o["marker"] = m.group(1)
                 o["text"] = join_lines([m.group(2)] + texts[1:])
+                o["line_boxes"] = line_boxes(ls, [m.group(2)] + texts[1:])
             elif (len(ls) >= 2 and len(short) >= max(1, 0.6 * (len(ls) - 1)) and right - x0 > 60
                   and sum(abs(l["x0"] - x0) < 4 for l in ls) >= 0.7 * len(ls)):
                 o["type"] = "poem"
                 o["lines"] = texts
                 o["text"] = "\n".join(texts)
+                o["line_boxes"] = line_boxes(ls, texts, poem=True)
             else:
                 o["type"] = "paragraph"
                 o["text"] = join_lines(texts)
+                o["line_boxes"] = line_boxes(ls, texts)
                 if ls[0]["x0"] > x0 + 8:
                     o["indent"] = True
             if ls[0]["size"] <= 10.5:
@@ -430,6 +462,7 @@ def main():
     ap.add_argument("--title", default=None)
     ap.add_argument("--lang", default="uz")
     ap.add_argument("--no-images", action="store_true")
+    ap.add_argument("--write-lock", default=None, help="ghi khoá id khối (giá trị = nhãn phát hành, vd. 2026-12-20)")
     ap.add_argument("--page-width", type=int, default=1200)
     ap.add_argument("--quality", type=int, default=70)
     a = ap.parse_args()
@@ -594,6 +627,25 @@ def main():
                    timeline=len(timeline),
                    chars=sum(len(b.get("text", "")) for b in blocks)),
     )
+    # khoá id khối: sau khi phát hành, id + thứ tự pages[].blocks phải giữ nguyên (đánh dấu của HS neo theo id)
+    import hashlib
+    lock_fn = os.path.join(a.out, "_cong-cu", "khoa-id.json")
+    sig = [[b["id"], hashlib.sha1((b.get("text") or b.get("table") or "").encode("utf-8")).hexdigest()[:10]] for b in blocks]
+    if os.path.exists(lock_fn):
+        old = json.load(open(lock_fn, encoding="utf-8"))
+        od = dict((i, h) for i, h in old["blocks"])
+        nd = dict((i, h) for i, h in sig)
+        lost = [i for i in od if i not in nd]
+        changed = [i for i in od if i in nd and od[i] != nd[i]]
+        book_ids_note = dict(locked=old.get("locked"), missing=len(lost), changed_text=len(changed))
+        print(f"KHOÁ ID: thiếu {len(lost)}, đổi chữ {len(changed)} (so với {lock_fn})", file=sys.stderr)
+        if lost and not a.write_lock:
+            print("CẢNH BÁO: id đã khoá bị mất – không ghi đè khi đã phát hành!", file=sys.stderr)
+    else:
+        book_ids_note = None
+    if a.write_lock:
+        json.dump(dict(locked=a.write_lock, blocks=sig), open(lock_fn, "w", encoding="utf-8"), ensure_ascii=False)
+    book["id_lock"] = book_ids_note or dict(locked=a.write_lock) if (book_ids_note or a.write_lock) else None
     with open(os.path.join(a.out, "book.json"), "w", encoding="utf-8") as f:
         json.dump(book, f, ensure_ascii=False, indent=1)
     print(json.dumps(book["stats"], ensure_ascii=False))

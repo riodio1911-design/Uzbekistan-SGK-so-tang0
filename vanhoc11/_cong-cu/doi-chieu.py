@@ -25,7 +25,9 @@ SUPS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 
 
 def normalize(s):
-    s = s.translate(str.maketrans(SUPS, "0123456789"))  # chỉ số chú thích: nguồn ghi thành chữ số thường
+    s = re.sub("[" + SUPS + "]", "", s)
+    # chỉ số chú thích dính sau chữ ("Sikandar2kim", "ko‘targani1"): pdftotext ghi thành chữ số thường → bỏ ở mọi bên
+    s = re.sub(r"(?<=[^\W\d_])\d{1,2}(?!\d)", "", s)
     s = unicodedata.normalize("NFKC", s).lower()
     s = s.replace("ﬁ", "fi").replace("ﬂ", "fl")
     s = re.sub(r"[ʻʼ‘’`'´]", "", s)  # dấu nháy o‘ g‘ ’ (ʻ ʼ là "chữ" trong Unicode nên phải bỏ riêng)
@@ -87,6 +89,7 @@ def pdftext(pdf, pn):
 
 
 TESSDATA = None
+MIN_CONF = 0  # đã thử 50: bỏ cả chữ thật trên nền màu/nghiêng → điểm OCR tụt 98,9 → 96,8 %; giữ 0
 
 
 def ocr(pdf, pn, cache, lang):
@@ -96,11 +99,24 @@ def ocr(pdf, pn, cache, lang):
     with tempfile.TemporaryDirectory() as td:
         base = os.path.join(td, "p")
         subprocess.run(["pdftoppm", "-r", "300", "-gray", "-png", "-f", str(pn), "-l", str(pn), "-singlefile", pdf, base], check=True)
-        cmd = ["tesseract", base + ".png", "-", "-l", lang, "--psm", "3"]
+        cmd = ["tesseract", base + ".png", "-", "-l", lang, "--psm", "3", "tsv"]
         if TESSDATA:
             cmd[3:3] = ["--tessdata-dir", TESSDATA]
         r = subprocess.run(cmd, capture_output=True)
-    t = r.stdout.decode("utf-8", "replace")
+    # TSV: chỉ giữ từ có độ tin cậy ≥ MIN_CONF (bỏ "chữ" giả do OCR đọc vào tranh minh hoạ)
+    lines = {}
+    for row in r.stdout.decode("utf-8", "replace").splitlines()[1:]:
+        f = row.split("\t")
+        if len(f) < 12 or not f[11].strip():
+            continue
+        try:
+            conf = float(f[10])
+        except ValueError:
+            continue
+        if conf < MIN_CONF:
+            continue
+        lines.setdefault((int(f[2]), int(f[3]), int(f[4])), []).append(f[11])
+    t = "\n".join(" ".join(w) for _, w in sorted(lines.items()))
     t = "\n".join(l for l in t.splitlines() if not re.fullmatch(r"\s*\d{1,3}\s*", l))
     with open(fn, "w", encoding="utf-8") as f:
         f.write(t)
@@ -113,14 +129,17 @@ def main():
     ap.add_argument("--book", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--json", default=None)
+    ap.add_argument("--trang-json", default=None, help="vanhoc11/doi-chieu.json cho khung")
     ap.add_argument("--cache", default=None)
     ap.add_argument("--lang", default="eng")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--nguong", type=float, default=0.98)
+    ap.add_argument("--min-conf", type=float, default=0)
     ap.add_argument("--tessdata", default=None, help="thư mục có uzb.traineddata (tessdata_fast)")
     a = ap.parse_args()
-    global TESSDATA
+    global TESSDATA, MIN_CONF
     TESSDATA = a.tessdata
+    MIN_CONF = a.min_conf
     book = json.load(open(a.book, encoding="utf-8"))
     cache = a.cache or os.path.join(tempfile.gettempdir(), "ocr-" + book["book_id"])
     os.makedirs(cache, exist_ok=True)
@@ -138,6 +157,19 @@ def main():
 
     with cf.ThreadPoolExecutor(a.jobs) as ex:
         res = list(ex.map(one, range(1, N + 1)))
+    if a.trang_json:  # cho khung (Phụ lục › Đối chiếu nguồn)
+        dj = {}
+        for r in res:
+            g = []
+            if r["ocr"]["thieu"] > 0.05 and r["pdf"]["thieu"] > 0.05:
+                g.append("có thể thiếu chữ")
+            if r["ocr"]["thua"] > 0.05 and r["pdf"]["thua"] > 0.05:
+                g.append("có thể thừa chữ")
+            if not r["dat"] and r["thieu_tu"]:
+                g.append("từ nguồn chưa thấy: " + ", ".join(r["thieu_tu"][:5]))
+            dj[str(r["page"])] = dict(ok=r["dat"], ocr=round(r["ocr"]["trung_kt"] * 100, 1), pdf=round(r["pdf"]["trung_kt"] * 100, 1),
+                                      ghi_chu="; ".join(g) or ("đạt" if r["dat"] else "cần người xem"))
+        json.dump(dj, open(a.trang_json, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     if a.json:
         json.dump(res, open(a.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
@@ -152,7 +184,7 @@ def main():
     L.append(f"Sinh tự động bởi `_cong-cu/doi-chieu.py` từ `{os.path.basename(a.book)}` và PDF `{os.path.basename(a.pdf)}`.\n")
     L.append("## Cách đo\n")
     L.append("- **Bản đọc lại**: toàn bộ chữ của các khối trên trang trong `book.json` (đoạn, thơ, tiêu đề, nhãn, mục danh sách, chú thích, chú giải hình, ô bảng); không tính số trang, số hiệu QR.")
-    L.append(f"- **Nguồn A – ảnh trang (OCR)**: trang PDF dựng ảnh xám 300 dpi → Tesseract 5, mô hình `{a.lang}` (tessdata_fast; `uzb` = Uzbek Latin). Hoàn toàn độc lập với lớp chữ PDF.")
+    L.append(f"- **Nguồn A – ảnh trang (OCR)**: trang PDF dựng ảnh xám 300 dpi → Tesseract 5, mô hình `{a.lang}` (tessdata_fast; `uzb` = Uzbek Latin), giữ từ có độ tin cậy ≥ {MIN_CONF}; “chữ” giả OCR đọc ra từ tranh làm tăng cột *thừa*. Hoàn toàn độc lập với lớp chữ PDF.")
     L.append("- **Nguồn B – lớp chữ PDF**: `pdftotext` (độc lập với PyMuPDF dùng khi trích). Lưu ý: lớp chữ InDesign có mảnh chữ in chồng nên pdftotext lặp từ (vd. “ko‘zi ko‘ziga”, “keliQays”) → điểm B thấp hơn thực tế ở trang có in chồng.")
     L.append("- **Độ trùng ký tự** = F1 trên bộ 3-gram ký tự sau chuẩn hoá (NFKC, chữ thường, bỏ khoảng trắng/dấu câu/dấu nháy). **Thiếu** = phần của nguồn không có trong bản đọc lại; **thừa** = phần của bản đọc lại không có trong nguồn.")
     L.append(f"- Trang **đạt** khi OCR ≥ {a.nguong:.0%} hoặc lớp chữ PDF ≥ {a.nguong:.0%} (và OCR không thấp hơn quá 5 điểm).\n")
