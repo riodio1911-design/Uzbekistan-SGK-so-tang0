@@ -1,0 +1,14 @@
+{
+ "lang": "ru",
+ "voice": "gtts:ru:translate.google.com",
+ "scenes": 136,
+ "made": 136,
+ "errors": [],
+ "files": [
+  "ru_1.mp3",
+  "ru_2.mp3",
+  "ru_3.mp3"
+ ],
+ "minutes": 32.9,
+ "mb": 15.8
+}

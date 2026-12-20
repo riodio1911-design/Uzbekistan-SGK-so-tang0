@@ -1,0 +1,2410 @@
+{
+"i5-s0": {
+"file": "audio_ru/ru_1.mp3",
+"start": 0.0,
+"dur": 17.338,
+"source_hash": "sha256:4a7dc5b0f97fcd4aa622987f6d1f0f8ab36c84fbe5d9db44cc08e440884dcbb1",
+"text_path": "/videos/0/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i5-s1": {
+"file": "audio_ru/ru_1.mp3",
+"start": 17.338,
+"dur": 12.37,
+"source_hash": "sha256:37e3b080018830728aac4f260f2d16cc9c8e6c2f6b30e018239ed022bbe12358",
+"text_path": "/videos/0/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i5-s2": {
+"file": "audio_ru/ru_1.mp3",
+"start": 29.708,
+"dur": 16.402,
+"source_hash": "sha256:492a3ab82ee418f00e15901c2cd95c622eccb9121b3da50b64ec92b80a1d3133",
+"text_path": "/videos/0/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i5-s3": {
+"file": "audio_ru/ru_1.mp3",
+"start": 46.11,
+"dur": 11.386,
+"source_hash": "sha256:5727b9929d46725736f5a3a9b051729e743438f83d90e2faf3df6d5c1dbc5ef6",
+"text_path": "/videos/0/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i5-s4": {
+"file": "audio_ru/ru_1.mp3",
+"start": 57.496,
+"dur": 20.65,
+"source_hash": "sha256:a832c4814427a15724b378184bac7556af0de205800393a381b336b609bc0033",
+"text_path": "/videos/0/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i5-s5": {
+"file": "audio_ru/ru_1.mp3",
+"start": 78.146,
+"dur": 20.698,
+"source_hash": "sha256:e5b4f37af9a3c46eaab5bb966a4c9b9558d7a3720975fa62af9e1d8a39516424",
+"text_path": "/videos/0/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i5-s6": {
+"file": "audio_ru/ru_1.mp3",
+"start": 98.844,
+"dur": 19.546,
+"source_hash": "sha256:b88e793f008e8ecbca6d6a0c17c2b745927fd37571e0734cc6bc0fd0ca9c3f4b",
+"text_path": "/videos/0/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i5-s7": {
+"file": "audio_ru/ru_1.mp3",
+"start": 118.39,
+"dur": 13.786,
+"source_hash": "sha256:39921dcd07f773c686a8f5d05cd5c42a2caca809fa2ac80116f35defff9519b1",
+"text_path": "/videos/0/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i6-s0": {
+"file": "audio_ru/ru_1.mp3",
+"start": 132.176,
+"dur": 11.53,
+"source_hash": "sha256:db645116482ae5266c635cda84c3218e6d8c4f20ad9553e1ee16974ebf25d7a5",
+"text_path": "/videos/1/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i6-s1": {
+"file": "audio_ru/ru_1.mp3",
+"start": 143.706,
+"dur": 13.162,
+"source_hash": "sha256:5aebe2e16897c429dd963e2d5815ea6f0e9b01a63c85d95597d871bf2b337c6f",
+"text_path": "/videos/1/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i6-s2": {
+"file": "audio_ru/ru_1.mp3",
+"start": 156.868,
+"dur": 15.202,
+"source_hash": "sha256:4491f834289a7b9cd0dc91e1c45999e6e6f3665c32e3a78c2ffbafb6fc3bbdef",
+"text_path": "/videos/1/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i6-s3": {
+"file": "audio_ru/ru_1.mp3",
+"start": 172.07,
+"dur": 14.842,
+"source_hash": "sha256:6b1a1f96913396b340aa705a950e5fc95b3b2fa65a41b7e5fdf7ffeeb5acebf3",
+"text_path": "/videos/1/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i6-s4": {
+"file": "audio_ru/ru_1.mp3",
+"start": 186.912,
+"dur": 11.29,
+"source_hash": "sha256:d45d49027e038452d0f9a79b71aa01d8e5650dd05220acd306c574cf48cc728e",
+"text_path": "/videos/1/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i6-s5": {
+"file": "audio_ru/ru_1.mp3",
+"start": 198.202,
+"dur": 11.722,
+"source_hash": "sha256:caa2d80479b51b267fd0f5246f6a60cb47a129a7d78010fa945feb611eeeb21a",
+"text_path": "/videos/1/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i6-s6": {
+"file": "audio_ru/ru_1.mp3",
+"start": 209.924,
+"dur": 14.218,
+"source_hash": "sha256:5eeff08dc4594a11cf3358cb23d8bb00870f9718ab4008ba45c04441c9bd8aa3",
+"text_path": "/videos/1/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t8-s0": {
+"file": "audio_ru/ru_1.mp3",
+"start": 224.142,
+"dur": 7.81,
+"source_hash": "sha256:ede04d9b29d6752e5dc18fc1a316412c8ce6e53890fbe15cddb8850d3ac50187",
+"text_path": "/videos/2/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t8-s1": {
+"file": "audio_ru/ru_1.mp3",
+"start": 231.952,
+"dur": 10.69,
+"source_hash": "sha256:edaec584a7c16eddfa4c97abac266800a1f48442135ac4fde208947ac138e290",
+"text_path": "/videos/2/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t8-s2": {
+"file": "audio_ru/ru_1.mp3",
+"start": 242.642,
+"dur": 7.211,
+"source_hash": "sha256:95bac9e202e3e4fbf2f0d7ef4c92115e14186c294d7badfc787f6a3dc18dd54e",
+"text_path": "/videos/2/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t8-s3": {
+"file": "audio_ru/ru_1.mp3",
+"start": 249.853,
+"dur": 5.89,
+"source_hash": "sha256:2f6d014ea66c9e1f1b26e9fe36b03870e44936af3c0e924cfdd83aa184c7736f",
+"text_path": "/videos/2/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t8-s4": {
+"file": "audio_ru/ru_1.mp3",
+"start": 255.743,
+"dur": 9.706,
+"source_hash": "sha256:1c32c6cca66f3ac5251cb9849bd3cb619d24fa7186373620456e3f92b44c7b8c",
+"text_path": "/videos/2/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t8-s5": {
+"file": "audio_ru/ru_1.mp3",
+"start": 265.449,
+"dur": 5.338,
+"source_hash": "sha256:d85cae863bf27e6464307a6ebf5d02f1be3b56c3843c882dfe1e2157808e2f4f",
+"text_path": "/videos/2/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t8-s6": {
+"file": "audio_ru/ru_1.mp3",
+"start": 270.787,
+"dur": 8.458,
+"source_hash": "sha256:48c4fffa813b2c1b5ea8d1256fbd2e0360222d42d020021652ee3fbe9adf637f",
+"text_path": "/videos/2/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t11-s0": {
+"file": "audio_ru/ru_1.mp3",
+"start": 279.245,
+"dur": 10.45,
+"source_hash": "sha256:52dfb22b13402d6fde7b79f1a78cfeb8b9072c7d9a1b094991cbfafde4caa693",
+"text_path": "/videos/3/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t11-s1": {
+"file": "audio_ru/ru_1.mp3",
+"start": 289.695,
+"dur": 8.53,
+"source_hash": "sha256:6359d682374d74b77a175e3d74781aab3afea2b6e186dd059e956ccaed0a1e32",
+"text_path": "/videos/3/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t11-s2": {
+"file": "audio_ru/ru_1.mp3",
+"start": 298.225,
+"dur": 9.778,
+"source_hash": "sha256:c604d5790501125cc8bff431fd421971a54f6a0764455583c0ac085b1aee0bcc",
+"text_path": "/videos/3/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t11-s3": {
+"file": "audio_ru/ru_1.mp3",
+"start": 308.003,
+"dur": 7.954,
+"source_hash": "sha256:0261f973d9564f7266b9a8a9f2b399e524dae5128655da6ad2e2c932048d957d",
+"text_path": "/videos/3/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t11-s4": {
+"file": "audio_ru/ru_1.mp3",
+"start": 315.957,
+"dur": 9.634,
+"source_hash": "sha256:ddcdaf85ca6c258cc823aef168019d23f106b9c72072418f494901499a307b54",
+"text_path": "/videos/3/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t11-s5": {
+"file": "audio_ru/ru_1.mp3",
+"start": 325.591,
+"dur": 8.866,
+"source_hash": "sha256:5f6b85bb9e732975d4a7215a953e23f44335bd7827da94254ded9d0c59c95aa2",
+"text_path": "/videos/3/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t11-s6": {
+"file": "audio_ru/ru_1.mp3",
+"start": 334.457,
+"dur": 7.882,
+"source_hash": "sha256:bb3746aea37948d66f21841d5679c0ecebf149fa9e2c2d54477b97902cd2f351",
+"text_path": "/videos/3/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t11-s7": {
+"file": "audio_ru/ru_1.mp3",
+"start": 342.339,
+"dur": 7.738,
+"source_hash": "sha256:a074684ecec180b153bd96b4331d33e467973cbd6b3a23cafb6de9db28d33a76",
+"text_path": "/videos/3/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t16-s0": {
+"file": "audio_ru/ru_1.mp3",
+"start": 350.077,
+"dur": 11.122,
+"source_hash": "sha256:91b15668ae7cfe0eb49072b306fa7367e698a0a11b26752364ac57875df440fb",
+"text_path": "/videos/4/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t16-s1": {
+"file": "audio_ru/ru_1.mp3",
+"start": 361.199,
+"dur": 8.074,
+"source_hash": "sha256:862916c2e892e2771293e3887e078205c34623ce9bd9cf7a1e9a488f9e215d24",
+"text_path": "/videos/4/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t16-s2": {
+"file": "audio_ru/ru_1.mp3",
+"start": 369.273,
+"dur": 7.498,
+"source_hash": "sha256:68518613a37655cb38e65492e9bc190c31c0aadecfa20af5bc77e1fb9187af5c",
+"text_path": "/videos/4/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t16-s3": {
+"file": "audio_ru/ru_1.mp3",
+"start": 376.771,
+"dur": 7.474,
+"source_hash": "sha256:c029a931b8240814bc24cee11e4dee86dc671b7a29f046caa638f3db9598ce9b",
+"text_path": "/videos/4/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t16-s4": {
+"file": "audio_ru/ru_1.mp3",
+"start": 384.245,
+"dur": 10.93,
+"source_hash": "sha256:b3b90a002e59862859159dcf3dbe067ba711516c60733f8480f8a4fabeeccc82",
+"text_path": "/videos/4/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t16-s5": {
+"file": "audio_ru/ru_1.mp3",
+"start": 395.175,
+"dur": 11.41,
+"source_hash": "sha256:8b5fd38912c0aea659d3f666eb44e3d271fe80151f9a8019701272f4123b42f2",
+"text_path": "/videos/4/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t16-s6": {
+"file": "audio_ru/ru_1.mp3",
+"start": 406.585,
+"dur": 9.13,
+"source_hash": "sha256:bc1a71844878ef9faec817efdb53215dbc33330bce831c2e618151f1bbbe2f0a",
+"text_path": "/videos/4/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t16-s7": {
+"file": "audio_ru/ru_1.mp3",
+"start": 415.715,
+"dur": 8.89,
+"source_hash": "sha256:a3b08c55b2b8ae05fbbe7d76ec1c12c55b64eb878c71a55e40880be7e0dc271c",
+"text_path": "/videos/4/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t19-s0": {
+"file": "audio_ru/ru_1.mp3",
+"start": 424.605,
+"dur": 11.218,
+"source_hash": "sha256:f6552f806de5ec36f6e365b4511cd8cb55f45f18ff53664831ca223791032c6c",
+"text_path": "/videos/5/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t19-s1": {
+"file": "audio_ru/ru_1.mp3",
+"start": 435.823,
+"dur": 8.65,
+"source_hash": "sha256:29eddd3f9550df5496448f0f20f07015ace1903dd4d3b1c7dc4d6a84372445e0",
+"text_path": "/videos/5/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t19-s2": {
+"file": "audio_ru/ru_1.mp3",
+"start": 444.473,
+"dur": 10.33,
+"source_hash": "sha256:ac5d8f590b9e91853373abfbf80ed6d5d88d24b4f3b012b4ea4ed69263df9627",
+"text_path": "/videos/5/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t19-s3": {
+"file": "audio_ru/ru_1.mp3",
+"start": 454.803,
+"dur": 12.538,
+"source_hash": "sha256:177c20b191dfede54f3f1f5b2bfc2e7ef4290c18c0b0d33a4ec3180c1ab5acae",
+"text_path": "/videos/5/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t19-s4": {
+"file": "audio_ru/ru_1.mp3",
+"start": 467.341,
+"dur": 8.65,
+"source_hash": "sha256:bd422604f4fc4567fca2438103e2471acb6ec16a139d5d6c887457fa4e3488ad",
+"text_path": "/videos/5/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t19-s5": {
+"file": "audio_ru/ru_1.mp3",
+"start": 475.991,
+"dur": 10.834,
+"source_hash": "sha256:60dcbabe01637d9959e714d2c694bf517c2bfccc7193cee5f3ed32681b283119",
+"text_path": "/videos/5/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t19-s6": {
+"file": "audio_ru/ru_1.mp3",
+"start": 486.825,
+"dur": 8.77,
+"source_hash": "sha256:6b0412912d381cf59dc89834d08e67212345a24115c013729b5787d2f6623295",
+"text_path": "/videos/5/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s23-s0": {
+"file": "audio_ru/ru_1.mp3",
+"start": 495.595,
+"dur": 12.634,
+"source_hash": "sha256:a25da4801364245c875be55189d9a04bac9ade93d68ec993f5000f771ff2fc08",
+"text_path": "/videos/6/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s23-s1": {
+"file": "audio_ru/ru_1.mp3",
+"start": 508.229,
+"dur": 14.17,
+"source_hash": "sha256:3c7b0a761aa3590d6fe9a484222bec99b3a0db1c1ac6c574d90d654515ea658e",
+"text_path": "/videos/6/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s23-s2": {
+"file": "audio_ru/ru_1.mp3",
+"start": 522.399,
+"dur": 11.866,
+"source_hash": "sha256:a2bdf6728cd3fb56c1463a9769d5e573267b167f7f54cda398b9b4db7ace492a",
+"text_path": "/videos/6/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s23-s3": {
+"file": "audio_ru/ru_1.mp3",
+"start": 534.265,
+"dur": 12.682,
+"source_hash": "sha256:d78615f7181d9e70116fc39e488b229268f449559738e64789a4853712eb05e9",
+"text_path": "/videos/6/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s23-s4": {
+"file": "audio_ru/ru_1.mp3",
+"start": 546.947,
+"dur": 15.994,
+"source_hash": "sha256:6ee5da91f33ec658db63d4f8a5699998417fe27aa568faabf1b0e275ff0d39c8",
+"text_path": "/videos/6/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s23-s5": {
+"file": "audio_ru/ru_1.mp3",
+"start": 562.941,
+"dur": 14.914,
+"source_hash": "sha256:9ae307ccc932300db5a5946572dd5077f67f2f8ed53b17a1285b71295cce3386",
+"text_path": "/videos/6/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s23-s6": {
+"file": "audio_ru/ru_1.mp3",
+"start": 577.855,
+"dur": 14.17,
+"source_hash": "sha256:b42ba96976aee5355a858dcd79ac2188bf43932325303112089fa3c51df565f4",
+"text_path": "/videos/6/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i24-s0": {
+"file": "audio_ru/ru_1.mp3",
+"start": 592.025,
+"dur": 14.338,
+"source_hash": "sha256:4a954cacc13217355ae04250addca6f75c0b69eb775e7308fce87626d7ceee4d",
+"text_path": "/videos/7/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i24-s1": {
+"file": "audio_ru/ru_1.mp3",
+"start": 606.363,
+"dur": 15.322,
+"source_hash": "sha256:f2a6b9d446f197e47d3a41cb88bc0c3d9e701978f3f13ec286f0e59186a20dc4",
+"text_path": "/videos/7/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i24-s2": {
+"file": "audio_ru/ru_1.mp3",
+"start": 621.685,
+"dur": 15.874,
+"source_hash": "sha256:2d1b3e9cbbea290cc512f510c3d85dc95bfe71a11e826f319eca168ce252c7ba",
+"text_path": "/videos/7/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i24-s3": {
+"file": "audio_ru/ru_1.mp3",
+"start": 637.559,
+"dur": 15.082,
+"source_hash": "sha256:c5fbbf92275346c4fe38bb5838989cae41ed22efa041a36dac3a017f05c04c07",
+"text_path": "/videos/7/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i24-s4": {
+"file": "audio_ru/ru_1.mp3",
+"start": 652.641,
+"dur": 11.458,
+"source_hash": "sha256:f66574de8f214ca319d42e194fd7dc1022b5bef334ad9407730c5279054276be",
+"text_path": "/videos/7/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i24-s5": {
+"file": "audio_ru/ru_1.mp3",
+"start": 664.099,
+"dur": 12.658,
+"source_hash": "sha256:dbd1d34439283ea59d8d3f904c767f11e2a22f95ab73c90e2f17527907e2f245",
+"text_path": "/videos/7/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i24-s6": {
+"file": "audio_ru/ru_1.mp3",
+"start": 676.757,
+"dur": 15.322,
+"source_hash": "sha256:1667b8abf4dd74e57e44cc99f82dc27db91a1ee5f3ee024cda365cd2e685d80b",
+"text_path": "/videos/7/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t26-s0": {
+"file": "audio_ru/ru_1.mp3",
+"start": 692.079,
+"dur": 9.154,
+"source_hash": "sha256:ce5db0eae457f9fc113d355bbbda4105c9d5fb44333529bfd5077dc51a1bebcf",
+"text_path": "/videos/8/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t26-s1": {
+"file": "audio_ru/ru_1.mp3",
+"start": 701.233,
+"dur": 9.226,
+"source_hash": "sha256:d10ce6a69e22f03375dfeed19d107a47643cc65be8ce11e9d2bee6f6a1226ed8",
+"text_path": "/videos/8/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t26-s2": {
+"file": "audio_ru/ru_1.mp3",
+"start": 710.459,
+"dur": 10.546,
+"source_hash": "sha256:e49bf553c6de2d99049bbcf96980aa2f4d020eb5532b159aeef36d4db8022f20",
+"text_path": "/videos/8/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t26-s3": {
+"file": "audio_ru/ru_1.mp3",
+"start": 721.005,
+"dur": 7.45,
+"source_hash": "sha256:7f605813268c288c85ef50c68b88a956d6dbb6640a002dc4cbfb1221297de09e",
+"text_path": "/videos/8/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t26-s4": {
+"file": "audio_ru/ru_1.mp3",
+"start": 728.455,
+"dur": 8.914,
+"source_hash": "sha256:5432a22a7196e983edcd3228d4918212ce893d786ca3224487c4ec88d78e932f",
+"text_path": "/videos/8/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t26-s5": {
+"file": "audio_ru/ru_2.mp3",
+"start": 0.0,
+"dur": 10.69,
+"source_hash": "sha256:3cb7f9b98ce4016d111eb6782a1da3d524937d788f9685f31bf30a35c997a3f8",
+"text_path": "/videos/8/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t26-s6": {
+"file": "audio_ru/ru_2.mp3",
+"start": 10.69,
+"dur": 8.866,
+"source_hash": "sha256:1c905b19c1026e888e6fba89eff09e620a213acdc22276699343803c7d1b073b",
+"text_path": "/videos/8/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t31-s0": {
+"file": "audio_ru/ru_2.mp3",
+"start": 19.556,
+"dur": 9.922,
+"source_hash": "sha256:e88b1de80797088c71140274fbe56ca31e359a4282394db23831978ba5d3dbbb",
+"text_path": "/videos/9/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t31-s1": {
+"file": "audio_ru/ru_2.mp3",
+"start": 29.478,
+"dur": 9.898,
+"source_hash": "sha256:d7369f78e0cace3cf35488921fe2bde0a96b66f14a24e8012bc99b0383ead6eb",
+"text_path": "/videos/9/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t31-s2": {
+"file": "audio_ru/ru_2.mp3",
+"start": 39.376,
+"dur": 10.258,
+"source_hash": "sha256:d181897b3f79b60d95c2ca9dd4ee0c3735a53a408ea245177cb80aab8a28b434",
+"text_path": "/videos/9/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t31-s3": {
+"file": "audio_ru/ru_2.mp3",
+"start": 49.634,
+"dur": 9.034,
+"source_hash": "sha256:3faea85c4ca0d05980be3803b39ccd777a5aa9fa546a9f9103fa9a64d7b79caf",
+"text_path": "/videos/9/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t31-s4": {
+"file": "audio_ru/ru_2.mp3",
+"start": 58.668,
+"dur": 11.89,
+"source_hash": "sha256:d87928c1e94f49b77ed3c01442a589245b5753cd228ccb3211684abca4698993",
+"text_path": "/videos/9/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t31-s5": {
+"file": "audio_ru/ru_2.mp3",
+"start": 70.558,
+"dur": 8.17,
+"source_hash": "sha256:bdc2f405384d2d19f561a2ae4c8282a6f55944ebf250faf3ca182aa6a5b7be90",
+"text_path": "/videos/9/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t31-s6": {
+"file": "audio_ru/ru_2.mp3",
+"start": 78.728,
+"dur": 8.53,
+"source_hash": "sha256:a16306854b2fe2790a777d8f2c738bd51c6f4c16105e512b4c248f324978498f",
+"text_path": "/videos/9/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t34-s0": {
+"file": "audio_ru/ru_2.mp3",
+"start": 87.258,
+"dur": 11.698,
+"source_hash": "sha256:22763f575319b3d786d6c0ec989ad36731680849aa6f98b3ac69bb91f98b8ac3",
+"text_path": "/videos/10/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t34-s1": {
+"file": "audio_ru/ru_2.mp3",
+"start": 98.956,
+"dur": 7.762,
+"source_hash": "sha256:bedd7f8e17292ca8a06fbd59f3218f66e23f2bc8577be261eeda02b75f938277",
+"text_path": "/videos/10/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t34-s2": {
+"file": "audio_ru/ru_2.mp3",
+"start": 106.718,
+"dur": 7.69,
+"source_hash": "sha256:3c747142a2ad97174291b6b5fdba768d4a860bb6bc340d57f1250edf9eebf330",
+"text_path": "/videos/10/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t34-s3": {
+"file": "audio_ru/ru_2.mp3",
+"start": 114.408,
+"dur": 10.81,
+"source_hash": "sha256:7b60f6d642b8ac8409c81c06851f2d914c44d3948880fb7eafb5ace988873931",
+"text_path": "/videos/10/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t34-s4": {
+"file": "audio_ru/ru_2.mp3",
+"start": 125.218,
+"dur": 8.482,
+"source_hash": "sha256:b81f85ce7d81cd1d160ec9f2c2a355f7c1da7672362328f43465fded7f01fc5f",
+"text_path": "/videos/10/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t34-s5": {
+"file": "audio_ru/ru_2.mp3",
+"start": 133.7,
+"dur": 13.81,
+"source_hash": "sha256:ad6af3e67c805357eeee8519e8593f51f9d996f06927bee5f5913e37a95d6f87",
+"text_path": "/videos/10/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t34-s6": {
+"file": "audio_ru/ru_2.mp3",
+"start": 147.51,
+"dur": 8.17,
+"source_hash": "sha256:56da21406c50a5385ed517c7aeb25b6c55ccc4f425ffee0063c221736d571357",
+"text_path": "/videos/10/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t35-s0": {
+"file": "audio_ru/ru_2.mp3",
+"start": 155.68,
+"dur": 9.61,
+"source_hash": "sha256:a5338bc86027527ea5d165cc21403bc81bf7a879e255ed8f2831134b1dcc4a20",
+"text_path": "/videos/11/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t35-s1": {
+"file": "audio_ru/ru_2.mp3",
+"start": 165.29,
+"dur": 8.554,
+"source_hash": "sha256:7f9e764bf3be5d292c9ce54f987241582c2a5d13c30bc523535e6f0aa974400e",
+"text_path": "/videos/11/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t35-s2": {
+"file": "audio_ru/ru_2.mp3",
+"start": 173.844,
+"dur": 11.722,
+"source_hash": "sha256:4aec10157e272ef11f7858c2b56fe81f44ae2bf46017b98914a4ba1d9ace264b",
+"text_path": "/videos/11/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t35-s3": {
+"file": "audio_ru/ru_2.mp3",
+"start": 185.566,
+"dur": 11.362,
+"source_hash": "sha256:7e59b78fcdc2ea927d09c4eeb63b593920f54e739fd99c180396e4925b1efba4",
+"text_path": "/videos/11/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t35-s4": {
+"file": "audio_ru/ru_2.mp3",
+"start": 196.928,
+"dur": 11.626,
+"source_hash": "sha256:c200c8ace992863dd0f52efed154040849dd958c674fe6ef1d5f722779b1ddc3",
+"text_path": "/videos/11/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t35-s5": {
+"file": "audio_ru/ru_2.mp3",
+"start": 208.554,
+"dur": 12.154,
+"source_hash": "sha256:76d25d315c4ba5a784c6c854a87878b605d9a8ff0579f9cc02636f14f280b6ee",
+"text_path": "/videos/11/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t35-s6": {
+"file": "audio_ru/ru_2.mp3",
+"start": 220.708,
+"dur": 6.058,
+"source_hash": "sha256:f33605770fe38a21d552ce1653b6a0a9a30d576eb72c87faeeb56b92b639464d",
+"text_path": "/videos/11/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t35-s7": {
+"file": "audio_ru/ru_2.mp3",
+"start": 226.766,
+"dur": 6.13,
+"source_hash": "sha256:8dbec15e7057e608449425d47d0631625b87d3a688cb76c29933f716d1793dff",
+"text_path": "/videos/11/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s42-s0": {
+"file": "audio_ru/ru_2.mp3",
+"start": 232.896,
+"dur": 12.538,
+"source_hash": "sha256:bed596d71b9e2f9f06aa76229803d8b4447d4a2aa216336b3ae6e9959262bda8",
+"text_path": "/videos/12/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s42-s1": {
+"file": "audio_ru/ru_2.mp3",
+"start": 245.434,
+"dur": 15.082,
+"source_hash": "sha256:5bb6812d22511f48fa3624550ce989582d0b96a20cbd163b6b63fa9fdc2a1ba2",
+"text_path": "/videos/12/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s42-s2": {
+"file": "audio_ru/ru_2.mp3",
+"start": 260.516,
+"dur": 13.618,
+"source_hash": "sha256:7c4eb905ed43171c3dc84cce97dfe3136ce3d38adbce64e0e3dbef8a42cdd984",
+"text_path": "/videos/12/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s42-s3": {
+"file": "audio_ru/ru_2.mp3",
+"start": 274.134,
+"dur": 10.834,
+"source_hash": "sha256:850dd250f6d93148bbb65a0afe3a30adbec1af1179c0a525cce4923bb62e330c",
+"text_path": "/videos/12/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s42-s4": {
+"file": "audio_ru/ru_2.mp3",
+"start": 284.968,
+"dur": 13.954,
+"source_hash": "sha256:c92e944e00abf4b68ffef584c8b0298665d8804b5716dde264c9359ad8887aa0",
+"text_path": "/videos/12/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s42-s5": {
+"file": "audio_ru/ru_2.mp3",
+"start": 298.922,
+"dur": 15.61,
+"source_hash": "sha256:c9da8abcf11b8340372e15f8a85d17b70fe8fcb6acc41a418e708545e0ffc622",
+"text_path": "/videos/12/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s42-s6": {
+"file": "audio_ru/ru_2.mp3",
+"start": 314.532,
+"dur": 14.554,
+"source_hash": "sha256:00ed727a310694d737bf2c471df1a9ccbdf7aeb0b1e0354753430b37bbc94225",
+"text_path": "/videos/12/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i43-s0": {
+"file": "audio_ru/ru_2.mp3",
+"start": 329.086,
+"dur": 8.578,
+"source_hash": "sha256:8b3a58c41d58c18a00f6be5aa60dac6ce066a78157a5cd7f4164fb4b8e83ae3b",
+"text_path": "/videos/13/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i43-s1": {
+"file": "audio_ru/ru_2.mp3",
+"start": 337.664,
+"dur": 13.402,
+"source_hash": "sha256:f51519ee91dd8b14fa8ed92e20e04db85982aed5c193105be7d67923fd94f61b",
+"text_path": "/videos/13/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i43-s2": {
+"file": "audio_ru/ru_2.mp3",
+"start": 351.066,
+"dur": 13.21,
+"source_hash": "sha256:aec386a340a015617c670056767d5762d44fe9c09faccbd967debcb7d7214388",
+"text_path": "/videos/13/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i43-s3": {
+"file": "audio_ru/ru_2.mp3",
+"start": 364.276,
+"dur": 10.474,
+"source_hash": "sha256:5f23b730b9042408aba4374bf6a8fbb8ac4ea73c33a9ad96b329fcf90941fa3f",
+"text_path": "/videos/13/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i43-s4": {
+"file": "audio_ru/ru_2.mp3",
+"start": 374.75,
+"dur": 12.058,
+"source_hash": "sha256:e182e6a2c9876f1119f5e6e2e4384784a1c3bb5eaf27a84868b4ca8ae77c3584",
+"text_path": "/videos/13/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i43-s5": {
+"file": "audio_ru/ru_2.mp3",
+"start": 386.808,
+"dur": 12.442,
+"source_hash": "sha256:535767b8ea4aa266ee10da629ad2a87d7501c049a99724b9e49defae45d8ccfe",
+"text_path": "/videos/13/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i43-s6": {
+"file": "audio_ru/ru_2.mp3",
+"start": 399.25,
+"dur": 10.57,
+"source_hash": "sha256:4fba38db0fade7cc2e078cbc53715c2914a1862aefc95e08240d47b32cff601f",
+"text_path": "/videos/13/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i43-s7": {
+"file": "audio_ru/ru_2.mp3",
+"start": 409.82,
+"dur": 9.922,
+"source_hash": "sha256:7683a8a3a7ca282436104af8c5b791616d4c06bd910512de6028f9c4e06dd4cd",
+"text_path": "/videos/13/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t44-s0": {
+"file": "audio_ru/ru_2.mp3",
+"start": 419.742,
+"dur": 8.146,
+"source_hash": "sha256:49b124a8bf08c9d5fb959fdd0bbd80a07ab2bc4e92e74e5c0e1911257444ba98",
+"text_path": "/videos/14/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t44-s1": {
+"file": "audio_ru/ru_2.mp3",
+"start": 427.888,
+"dur": 6.346,
+"source_hash": "sha256:5a05dc57de7b7cf0c9e36c20992af9056fadd79306982a9a02de6e8fc70638a7",
+"text_path": "/videos/14/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t44-s2": {
+"file": "audio_ru/ru_2.mp3",
+"start": 434.234,
+"dur": 8.386,
+"source_hash": "sha256:b8bd5ff1d65cf9841a9a194f077a4a76ffd673f28beae979fdf5ab10ec9154f1",
+"text_path": "/videos/14/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t44-s3": {
+"file": "audio_ru/ru_2.mp3",
+"start": 442.62,
+"dur": 9.922,
+"source_hash": "sha256:2662195c29bb055934d99a3204acaffcbc4c901ca40bea84433f47ebc674b259",
+"text_path": "/videos/14/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t44-s4": {
+"file": "audio_ru/ru_2.mp3",
+"start": 452.542,
+"dur": 8.218,
+"source_hash": "sha256:eeb9c70f3bac7f1175088cc638a6b04311aafeaaba0a34cd350f991c420200af",
+"text_path": "/videos/14/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t44-s5": {
+"file": "audio_ru/ru_2.mp3",
+"start": 460.76,
+"dur": 3.946,
+"source_hash": "sha256:f4541187bf91c96a2ab43ac0c2a83d647db50c8711bbf126d9c1a2239d94a251",
+"text_path": "/videos/14/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t44-s6": {
+"file": "audio_ru/ru_2.mp3",
+"start": 464.707,
+"dur": 8.194,
+"source_hash": "sha256:a1534e68f9d59e84dac150d562c1c31521e31ff239842ffcfb1e3b96ead8692e",
+"text_path": "/videos/14/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t52-s0": {
+"file": "audio_ru/ru_2.mp3",
+"start": 472.901,
+"dur": 9.778,
+"source_hash": "sha256:fa11b788e4ad83689c1283e4e5d11ad660bc67225165eced5478c976f0b7d68d",
+"text_path": "/videos/15/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t52-s1": {
+"file": "audio_ru/ru_2.mp3",
+"start": 482.679,
+"dur": 7.93,
+"source_hash": "sha256:ed05a1a920982c434803f9a157d8da193952f8fd7218a97e6e8c7de2194562b7",
+"text_path": "/videos/15/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t52-s2": {
+"file": "audio_ru/ru_2.mp3",
+"start": 490.609,
+"dur": 10.666,
+"source_hash": "sha256:6b96e352a328f846b4764544b73389206981c41186bb48665f64209141d8ef09",
+"text_path": "/videos/15/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t52-s3": {
+"file": "audio_ru/ru_2.mp3",
+"start": 501.275,
+"dur": 4.09,
+"source_hash": "sha256:1196963f522e298f1d21716bbf21335317a2c54f65227a42cd8ba5b7a31a1a1c",
+"text_path": "/videos/15/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t52-s4": {
+"file": "audio_ru/ru_2.mp3",
+"start": 505.365,
+"dur": 11.89,
+"source_hash": "sha256:72913157a1836f413ae063a23f9fb1ca495d113539b8ed0aaf8b21cbe22dcc45",
+"text_path": "/videos/15/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t52-s5": {
+"file": "audio_ru/ru_2.mp3",
+"start": 517.255,
+"dur": 10.114,
+"source_hash": "sha256:d5585f1af381d342668f4eeba76bbfa8faf9f2a1fa8d06e37b14b771fe3f13fe",
+"text_path": "/videos/15/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t52-s6": {
+"file": "audio_ru/ru_2.mp3",
+"start": 527.369,
+"dur": 9.514,
+"source_hash": "sha256:746f3fd0b12189b875407143d0aa27e92d433534bd8c444e9bdd4f6734ccc770",
+"text_path": "/videos/15/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t56-s0": {
+"file": "audio_ru/ru_2.mp3",
+"start": 536.883,
+"dur": 10.163,
+"source_hash": "sha256:c35ba0fa8184b64d375505368bbf2ff6b12a3d99683dd70b35d6e977cb4a57c8",
+"text_path": "/videos/16/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t56-s1": {
+"file": "audio_ru/ru_2.mp3",
+"start": 547.045,
+"dur": 8.434,
+"source_hash": "sha256:9ab0c5eef1a4c7537b077bbdebe6617c3a46a89280c42816a02603955aa1af85",
+"text_path": "/videos/16/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t56-s2": {
+"file": "audio_ru/ru_2.mp3",
+"start": 555.479,
+"dur": 12.346,
+"source_hash": "sha256:c04b65cca388583c92ae79f0b86ccc77901f01d0bc8d3297a5b32e9f4eebe8e5",
+"text_path": "/videos/16/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t56-s3": {
+"file": "audio_ru/ru_2.mp3",
+"start": 567.825,
+"dur": 8.842,
+"source_hash": "sha256:9808b56073c8bd88a2e6ab85a4153ac8e70442eeaaee0eafa99f4f949f22ba65",
+"text_path": "/videos/16/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t56-s4": {
+"file": "audio_ru/ru_2.mp3",
+"start": 576.667,
+"dur": 9.658,
+"source_hash": "sha256:5b3c723292293d4c24d76acd72d8d8a77510d1a87793a934fc132e1079ce58ef",
+"text_path": "/videos/16/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t56-s5": {
+"file": "audio_ru/ru_2.mp3",
+"start": 586.325,
+"dur": 9.634,
+"source_hash": "sha256:5f7c38671ede0829c4fededf5f9747e3765a4ee678f634c46e92637dc5af7d69",
+"text_path": "/videos/16/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t56-s6": {
+"file": "audio_ru/ru_2.mp3",
+"start": 595.959,
+"dur": 10.018,
+"source_hash": "sha256:23e1552a563bd9ca656f40fcee632e22a4c7e493c9764c2e6cf7d311bd75334a",
+"text_path": "/videos/16/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t60-s0": {
+"file": "audio_ru/ru_2.mp3",
+"start": 605.977,
+"dur": 7.594,
+"source_hash": "sha256:6896ac800cd25b472ba922a4dbe478aa33f639b8a9ebab118564d9d491693cbf",
+"text_path": "/videos/17/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t60-s1": {
+"file": "audio_ru/ru_2.mp3",
+"start": 613.571,
+"dur": 9.754,
+"source_hash": "sha256:92557751258a57bad8729ea2c450810f6e034104048aef02b56417c4ad89df22",
+"text_path": "/videos/17/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t60-s2": {
+"file": "audio_ru/ru_2.mp3",
+"start": 623.325,
+"dur": 7.378,
+"source_hash": "sha256:9432fecfd9521b96151092ce61b71db21790fd0042376b0f7d5b0c0559580cd4",
+"text_path": "/videos/17/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t60-s3": {
+"file": "audio_ru/ru_2.mp3",
+"start": 630.703,
+"dur": 8.938,
+"source_hash": "sha256:7fdd3b6be01d890acd30f51dfe92a4238da41afd3ad526a10912e6a2ea42670f",
+"text_path": "/videos/17/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t60-s4": {
+"file": "audio_ru/ru_2.mp3",
+"start": 639.641,
+"dur": 8.218,
+"source_hash": "sha256:607151c110347c9a6b8913fbfc70470a60896773d14d40769538620fbfd19085",
+"text_path": "/videos/17/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t60-s5": {
+"file": "audio_ru/ru_2.mp3",
+"start": 647.859,
+"dur": 7.714,
+"source_hash": "sha256:d53b86c8b73c611e9c9b4938f39ca7a2d428080633216a12fcf8c248f7af623b",
+"text_path": "/videos/17/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t60-s6": {
+"file": "audio_ru/ru_2.mp3",
+"start": 655.573,
+"dur": 8.026,
+"source_hash": "sha256:72230d2a0cd4eaef9236f857afa6bcea73715f5476397d20898bc72a3af81f37",
+"text_path": "/videos/17/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t60-s7": {
+"file": "audio_ru/ru_2.mp3",
+"start": 663.599,
+"dur": 8.866,
+"source_hash": "sha256:fe8d8f0efd429b1346f9f7bda86bc46e4c04027e575f0a40d71e09c9dc8ac31f",
+"text_path": "/videos/17/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t65-s0": {
+"file": "audio_ru/ru_2.mp3",
+"start": 672.465,
+"dur": 9.25,
+"source_hash": "sha256:bf705600843e96c9cf6fd1e7ad06f1cfd6be4469f6194e0f9a7cdd3181fd1c23",
+"text_path": "/videos/18/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t65-s1": {
+"file": "audio_ru/ru_2.mp3",
+"start": 681.715,
+"dur": 13.474,
+"source_hash": "sha256:2dde9d3ee968affdb4de9cd06dd0ba0ac7bcc6ac526a40dc39058df28f9c506d",
+"text_path": "/videos/18/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t65-s2": {
+"file": "audio_ru/ru_2.mp3",
+"start": 695.189,
+"dur": 10.81,
+"source_hash": "sha256:5dc92bc4251bab09ceb09d1c9fd6e014c59f503804073656b167ddb25047b909",
+"text_path": "/videos/18/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t65-s3": {
+"file": "audio_ru/ru_2.mp3",
+"start": 705.999,
+"dur": 9.275,
+"source_hash": "sha256:16d98b1521385cb19518465553d622146432146dee8c37335db41c0169394282",
+"text_path": "/videos/18/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t65-s4": {
+"file": "audio_ru/ru_2.mp3",
+"start": 715.274,
+"dur": 9.946,
+"source_hash": "sha256:0d7b4c92fbedc078e4b3808d16820690e66a76df8c1bca5cc674a98075cc9c08",
+"text_path": "/videos/18/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t65-s5": {
+"file": "audio_ru/ru_2.mp3",
+"start": 725.22,
+"dur": 8.434,
+"source_hash": "sha256:c2ebc23d4f423133c0c4054cce1b9825c2b889f6d85b6fcd5c2a24421a54aa6e",
+"text_path": "/videos/18/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t65-s6": {
+"file": "audio_ru/ru_2.mp3",
+"start": 733.654,
+"dur": 9.298,
+"source_hash": "sha256:8b4526dea83c780c9b9854fc6f9cafb2665922e1134d64d593cece92cb3b1fa1",
+"text_path": "/videos/18/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t68-s0": {
+"file": "audio_ru/ru_3.mp3",
+"start": 0.0,
+"dur": 13.018,
+"source_hash": "sha256:e9ea8d1afc243f7cf687bf410856eb649666f2ccee85a4ad4806556b715e6ce5",
+"text_path": "/videos/19/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t68-s1": {
+"file": "audio_ru/ru_3.mp3",
+"start": 13.018,
+"dur": 9.25,
+"source_hash": "sha256:66fcd6fd7230252a62e963b00da1bf515242d7158a238dc28d8a078c1de1c95c",
+"text_path": "/videos/19/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t68-s2": {
+"file": "audio_ru/ru_3.mp3",
+"start": 22.268,
+"dur": 11.626,
+"source_hash": "sha256:680b294de0c5e364c79b6a6891bb3d1dd1f3e912424ac8483f01df4b3b550cfe",
+"text_path": "/videos/19/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t68-s3": {
+"file": "audio_ru/ru_3.mp3",
+"start": 33.894,
+"dur": 8.722,
+"source_hash": "sha256:84ae620ce755975e31a8ebd1849a1fc229f5a2e35113c94dfbf319b5ae600219",
+"text_path": "/videos/19/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t68-s4": {
+"file": "audio_ru/ru_3.mp3",
+"start": 42.616,
+"dur": 9.275,
+"source_hash": "sha256:80b6a4f7895d77a9e0426e0a4ed2df60789a3d94302d6618a594d8444ba34413",
+"text_path": "/videos/19/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t68-s5": {
+"file": "audio_ru/ru_3.mp3",
+"start": 51.891,
+"dur": 11.098,
+"source_hash": "sha256:f6ef49e497ef4b6c5cff27a487c0e9b9c24657aa2d30f6ee226f311e85072744",
+"text_path": "/videos/19/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t68-s6": {
+"file": "audio_ru/ru_3.mp3",
+"start": 62.989,
+"dur": 11.242,
+"source_hash": "sha256:6d972da7f90d6046531f5da693092d3e7c2b7088b822feca347a7985c4695dc0",
+"text_path": "/videos/19/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t68-s7": {
+"file": "audio_ru/ru_3.mp3",
+"start": 74.231,
+"dur": 7.786,
+"source_hash": "sha256:1d7429b10e7575500b99f14a6ce59d7de493543cdee616e5ac10972d9e290c27",
+"text_path": "/videos/19/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s72-s0": {
+"file": "audio_ru/ru_3.mp3",
+"start": 82.017,
+"dur": 6.13,
+"source_hash": "sha256:30cfe7dfafd06882b910d125d588ae45a930abbdc965797f8775ec4512fddb91",
+"text_path": "/videos/20/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s72-s1": {
+"file": "audio_ru/ru_3.mp3",
+"start": 88.147,
+"dur": 9.97,
+"source_hash": "sha256:352c59f690d65ca0d6d3cd9e64eb994f14e1bb8bf4834d8f06fb223b68027674",
+"text_path": "/videos/20/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s72-s2": {
+"file": "audio_ru/ru_3.mp3",
+"start": 98.117,
+"dur": 9.586,
+"source_hash": "sha256:a7246a12af06aeef77429fe079f085e6e86e3ce2faef26a67a28f7f00c100307",
+"text_path": "/videos/20/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s72-s3": {
+"file": "audio_ru/ru_3.mp3",
+"start": 107.703,
+"dur": 13.042,
+"source_hash": "sha256:a5802cfcde51d3c38e4bac080777382df79c5fea6ae13cc70f3848668cd4ad01",
+"text_path": "/videos/20/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s72-s4": {
+"file": "audio_ru/ru_3.mp3",
+"start": 120.745,
+"dur": 10.906,
+"source_hash": "sha256:a498c9d9d4cc10dd2debc919effdd49bbe05033ea46195cc9cca1692b64fee51",
+"text_path": "/videos/20/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s72-s5": {
+"file": "audio_ru/ru_3.mp3",
+"start": 131.651,
+"dur": 12.346,
+"source_hash": "sha256:80c67f654b151e2c25a256c865a59501b727102fe5ab701e5d3c5c75841f50da",
+"text_path": "/videos/20/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s72-s6": {
+"file": "audio_ru/ru_3.mp3",
+"start": 143.997,
+"dur": 11.098,
+"source_hash": "sha256:11121cedcf711e5c55d9e14cbb1f081f163981e95af721a7bbe98dd28d2089e5",
+"text_path": "/videos/20/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s72-s7": {
+"file": "audio_ru/ru_3.mp3",
+"start": 155.095,
+"dur": 10.93,
+"source_hash": "sha256:73b55dd2b2d1401c876435f44c785cebd78234169916889524e5e89b0349a928",
+"text_path": "/videos/20/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i73-s0": {
+"file": "audio_ru/ru_3.mp3",
+"start": 166.025,
+"dur": 7.618,
+"source_hash": "sha256:778701b2612cf24ab36bef964d652f9c303b2ef45e0b07da539dd2151b788cbd",
+"text_path": "/videos/21/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i73-s1": {
+"file": "audio_ru/ru_3.mp3",
+"start": 173.643,
+"dur": 11.578,
+"source_hash": "sha256:4f8ee9e97da795a550384ccbfd71b76065477f0bd3c5c5239057de6fa9fad3f3",
+"text_path": "/videos/21/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i73-s2": {
+"file": "audio_ru/ru_3.mp3",
+"start": 185.221,
+"dur": 12.178,
+"source_hash": "sha256:e40c979278107248dad805589331c3575ba68efd445da2c34d9ebcc696d67849",
+"text_path": "/videos/21/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i73-s3": {
+"file": "audio_ru/ru_3.mp3",
+"start": 197.399,
+"dur": 11.026,
+"source_hash": "sha256:530cb126527acc2a177298c873488cdd55dff0da9e41836f57600fcb6e6978df",
+"text_path": "/videos/21/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i73-s4": {
+"file": "audio_ru/ru_3.mp3",
+"start": 208.425,
+"dur": 11.626,
+"source_hash": "sha256:a6e86855a44258bca31294e8189a15c8fa37de5e4421184a9d1cb03d033098f0",
+"text_path": "/videos/21/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i73-s5": {
+"file": "audio_ru/ru_3.mp3",
+"start": 220.051,
+"dur": 11.89,
+"source_hash": "sha256:4f1b9f56384b9b277ed290c1dcd07f5f5b87afcfa1f0d210b8db5fb61789473e",
+"text_path": "/videos/21/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i73-s6": {
+"file": "audio_ru/ru_3.mp3",
+"start": 231.941,
+"dur": 10.858,
+"source_hash": "sha256:d6865dd0407b429157eec92132c7eff040de755dc505862a8476e0bfddf2faac",
+"text_path": "/videos/21/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i73-s7": {
+"file": "audio_ru/ru_3.mp3",
+"start": 242.799,
+"dur": 16.786,
+"source_hash": "sha256:c70dbe9d2680de71bad5e3666f8f621df712b9480f9713ae2435075667a09602",
+"text_path": "/videos/21/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t74-s0": {
+"file": "audio_ru/ru_3.mp3",
+"start": 259.585,
+"dur": 6.658,
+"source_hash": "sha256:0732b1cfe7d4a73edfa85ee26b48127d9c3e417103ce9ec89f0662e397ee6b70",
+"text_path": "/videos/22/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t74-s1": {
+"file": "audio_ru/ru_3.mp3",
+"start": 266.243,
+"dur": 6.682,
+"source_hash": "sha256:37ea263bf4a1ac2ef3dbcdf67544ce99c916a5832b232577a3895cc19919b7c5",
+"text_path": "/videos/22/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t74-s2": {
+"file": "audio_ru/ru_3.mp3",
+"start": 272.925,
+"dur": 9.13,
+"source_hash": "sha256:e444131f36ed5a3760c689f561cbc88253e5d5c4b9bf88f179481ef9a602bce5",
+"text_path": "/videos/22/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t74-s3": {
+"file": "audio_ru/ru_3.mp3",
+"start": 282.055,
+"dur": 8.386,
+"source_hash": "sha256:31ebf40383b79597550ca2c7ca9c5d2253db80a61775b7a93d88cb678f87b42b",
+"text_path": "/videos/22/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t74-s4": {
+"file": "audio_ru/ru_3.mp3",
+"start": 290.441,
+"dur": 8.506,
+"source_hash": "sha256:94e13e90701d8ca3e5ac03e45bfec30e1c5e79a3ae109cee653bccf48ebddfe9",
+"text_path": "/videos/22/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t74-s5": {
+"file": "audio_ru/ru_3.mp3",
+"start": 298.947,
+"dur": 10.018,
+"source_hash": "sha256:edbf749c6a0f8d0cc6a310fc1f4c2956f3e594af1ed519fd63bd4a09b4d8590d",
+"text_path": "/videos/22/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t74-s6": {
+"file": "audio_ru/ru_3.mp3",
+"start": 308.965,
+"dur": 12.25,
+"source_hash": "sha256:dd46339744391ff0baf660dee265143e2d501c52113a07b64a17060f34e901d1",
+"text_path": "/videos/22/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t74-s7": {
+"file": "audio_ru/ru_3.mp3",
+"start": 321.215,
+"dur": 10.018,
+"source_hash": "sha256:5dc8b12e01ea009cdafa69d1a6a4732af973c8b25f1217d4cb8d7b436acf6ce3",
+"text_path": "/videos/22/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t80-s0": {
+"file": "audio_ru/ru_3.mp3",
+"start": 331.233,
+"dur": 9.01,
+"source_hash": "sha256:80b8d9aa2d7a11fa8645841e65161c0b621f5de7de6767fdbd71b0b969517ed9",
+"text_path": "/videos/23/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t80-s1": {
+"file": "audio_ru/ru_3.mp3",
+"start": 340.243,
+"dur": 7.81,
+"source_hash": "sha256:9921628393e30480de1254f3d375996c88e62fc44fb4558606844c9e6a4f8663",
+"text_path": "/videos/23/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t80-s2": {
+"file": "audio_ru/ru_3.mp3",
+"start": 348.053,
+"dur": 9.682,
+"source_hash": "sha256:5731acc51c650d560460f505c53bbaf315151b4dbf7fc44464e0162629ee2c81",
+"text_path": "/videos/23/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t80-s3": {
+"file": "audio_ru/ru_3.mp3",
+"start": 357.735,
+"dur": 7.45,
+"source_hash": "sha256:ccb154061302acc93d08db150c5ec6e8382380ff62c8dd83935b350b57613f5c",
+"text_path": "/videos/23/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t80-s4": {
+"file": "audio_ru/ru_3.mp3",
+"start": 365.185,
+"dur": 8.242,
+"source_hash": "sha256:315b97903a6bee2d4641fd4587a61b41928cae3a719d6940f727561e177ee2a6",
+"text_path": "/videos/23/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t80-s5": {
+"file": "audio_ru/ru_3.mp3",
+"start": 373.427,
+"dur": 8.026,
+"source_hash": "sha256:69ff57581d45529ce4e89efdd115f8d5477046af0e0c0b9032131297ccc0e805",
+"text_path": "/videos/23/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t80-s6": {
+"file": "audio_ru/ru_3.mp3",
+"start": 381.453,
+"dur": 9.706,
+"source_hash": "sha256:9a9a3343f76b63ae607ee9db2e67d9c64932719f62b93df6fe08e8724660d045",
+"text_path": "/videos/23/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t82-s0": {
+"file": "audio_ru/ru_3.mp3",
+"start": 391.159,
+"dur": 11.939,
+"source_hash": "sha256:58233a15eb73371b0dccd4f9990171f633295b20fb551028dc2cb66f1f67ee56",
+"text_path": "/videos/24/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t82-s1": {
+"file": "audio_ru/ru_3.mp3",
+"start": 403.098,
+"dur": 10.498,
+"source_hash": "sha256:a84796e664445e53f90a6bd24eeadf10bae490f94d152e60efef4f3e10164184",
+"text_path": "/videos/24/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t82-s2": {
+"file": "audio_ru/ru_3.mp3",
+"start": 413.596,
+"dur": 18.178,
+"source_hash": "sha256:d10716ebe58a54a0dfb21982a50b1f7bcfaba3496ab410f03cf38e52b228ee7a",
+"text_path": "/videos/24/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t82-s3": {
+"file": "audio_ru/ru_3.mp3",
+"start": 431.774,
+"dur": 11.746,
+"source_hash": "sha256:d71d87918077551365e444bda348648f69aede68bffc26f8d58e9017927d06cf",
+"text_path": "/videos/24/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t82-s4": {
+"file": "audio_ru/ru_3.mp3",
+"start": 443.52,
+"dur": 11.242,
+"source_hash": "sha256:4a0b3f0e5610c6d3df40553beb2832ed172e2390c3e445dbd7b833e68d337235",
+"text_path": "/videos/24/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t82-s5": {
+"file": "audio_ru/ru_3.mp3",
+"start": 454.762,
+"dur": 11.939,
+"source_hash": "sha256:261e229d6387cc2ebef6a20ce066f1d98729a70bfa302b2de59f70c11fe05ac6",
+"text_path": "/videos/24/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t82-s6": {
+"file": "audio_ru/ru_3.mp3",
+"start": 466.701,
+"dur": 12.682,
+"source_hash": "sha256:ba312500b13eb3f896fae3541099b892a6f0bd11b127f0d30394efd00e18b716",
+"text_path": "/videos/24/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t84-s0": {
+"file": "audio_ru/ru_3.mp3",
+"start": 479.383,
+"dur": 10.858,
+"source_hash": "sha256:4a00cfe73523f1b37dff2870ae635d389e7979adbabe5636552e206103c5ce4e",
+"text_path": "/videos/25/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t84-s1": {
+"file": "audio_ru/ru_3.mp3",
+"start": 490.241,
+"dur": 9.61,
+"source_hash": "sha256:2c72c14c95d1bd563a0c16dd3c94079eebd56dd045debc203d948af7fee26e48",
+"text_path": "/videos/25/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t84-s2": {
+"file": "audio_ru/ru_3.mp3",
+"start": 499.851,
+"dur": 13.162,
+"source_hash": "sha256:15c3f5f32490a67b10a31fad2ecd3f8647872c817cfc0dcc84d82c9c69a6e5a0",
+"text_path": "/videos/25/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t84-s3": {
+"file": "audio_ru/ru_3.mp3",
+"start": 513.013,
+"dur": 10.522,
+"source_hash": "sha256:340c5be8474c0b3f6a4f5173dc341bb0ae5db894aab1a219b027f69cb8510c2d",
+"text_path": "/videos/25/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t84-s4": {
+"file": "audio_ru/ru_3.mp3",
+"start": 523.535,
+"dur": 7.666,
+"source_hash": "sha256:2fba4c143dc555fe1a491f02a4c7f6cd0d739fd9d3f13caaf5a0a4c95b84b4d5",
+"text_path": "/videos/25/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t84-s5": {
+"file": "audio_ru/ru_3.mp3",
+"start": 531.201,
+"dur": 9.634,
+"source_hash": "sha256:2e239dbaaad4dd69a035463ac05a243c9d4a632025a9ea50f52e7d6327852937",
+"text_path": "/videos/25/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t84-s6": {
+"file": "audio_ru/ru_3.mp3",
+"start": 540.835,
+"dur": 10.21,
+"source_hash": "sha256:87ed560193116c042268c34465017fae00d41435ab22b2d8c19f74c8ce12d5a8",
+"text_path": "/videos/25/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s89-s0": {
+"file": "audio_ru/ru_3.mp3",
+"start": 551.045,
+"dur": 10.018,
+"source_hash": "sha256:805b78cf5989a781381dc0796f5b246b7164e93c29cae3fdf995777f0d57b70a",
+"text_path": "/videos/26/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s89-s1": {
+"file": "audio_ru/ru_3.mp3",
+"start": 561.063,
+"dur": 12.346,
+"source_hash": "sha256:e82d25186e2c7b91383d7855880db6bba06607d9f4948e300eac349ab356ffba",
+"text_path": "/videos/26/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s89-s2": {
+"file": "audio_ru/ru_3.mp3",
+"start": 573.409,
+"dur": 10.426,
+"source_hash": "sha256:fe16588fa27d331208e06057307859b2838a22b00731b1c6c8282c11a03929db",
+"text_path": "/videos/26/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s89-s3": {
+"file": "audio_ru/ru_3.mp3",
+"start": 583.835,
+"dur": 12.178,
+"source_hash": "sha256:20c1ae1af76e75f529a8faedd1579afeb9680bab018baf4774b0a3ddfb8c9e35",
+"text_path": "/videos/26/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s89-s4": {
+"file": "audio_ru/ru_3.mp3",
+"start": 596.013,
+"dur": 14.554,
+"source_hash": "sha256:55e7bb7eec1c283be489ebd04aebd86e8b4f2ece5465d3a3a05feb9748310545",
+"text_path": "/videos/26/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s89-s5": {
+"file": "audio_ru/ru_3.mp3",
+"start": 610.567,
+"dur": 14.05,
+"source_hash": "sha256:044ecf9d5d372fb6577f731ba3d7ae1e4b675f4417cb9bd29ee272dfe63da7b4",
+"text_path": "/videos/26/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s89-s6": {
+"file": "audio_ru/ru_3.mp3",
+"start": 624.617,
+"dur": 5.146,
+"source_hash": "sha256:b98a9b8b91b8baf783fd7c849ebac9759997134bbf5ca5e707e29c385cbd6f86",
+"text_path": "/videos/26/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s89-s7": {
+"file": "audio_ru/ru_3.mp3",
+"start": 629.763,
+"dur": 13.642,
+"source_hash": "sha256:3f9a5321bc1735297fa22f3ae41c5c45fa8a30c66443c7839d73e848bd1b95c5",
+"text_path": "/videos/26/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i90-s0": {
+"file": "audio_ru/ru_3.mp3",
+"start": 643.405,
+"dur": 12.034,
+"source_hash": "sha256:a9e77e94f38069db02e1d17216ae20817d0705790422568184ac025735a5b263",
+"text_path": "/videos/27/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i90-s1": {
+"file": "audio_ru/ru_3.mp3",
+"start": 655.439,
+"dur": 12.37,
+"source_hash": "sha256:4a0284c35d1d8f2ccd7d082d3c812ba3ae854fb638b26fd28e9144e5860763f2",
+"text_path": "/videos/27/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i90-s2": {
+"file": "audio_ru/ru_3.mp3",
+"start": 667.809,
+"dur": 12.154,
+"source_hash": "sha256:cd17afedce8081694545f10730ea2e740cffcfd374f2e8f9f2aa54d6cb8aafbe",
+"text_path": "/videos/27/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i90-s3": {
+"file": "audio_ru/ru_3.mp3",
+"start": 679.963,
+"dur": 13.115,
+"source_hash": "sha256:fc0caf1e68d6204edb52ae6c6fd31d7886affe10c40a75d4c8536e9ef6f1c2de",
+"text_path": "/videos/27/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i90-s4": {
+"file": "audio_ru/ru_3.mp3",
+"start": 693.078,
+"dur": 10.042,
+"source_hash": "sha256:38d306094317e707507f8dbc523bb5654238213b2da6586147177c62d31bbde8",
+"text_path": "/videos/27/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i90-s5": {
+"file": "audio_ru/ru_3.mp3",
+"start": 703.12,
+"dur": 10.186,
+"source_hash": "sha256:28b229939af3e5719178cab31b9a475cac2087d1ac928cf832cd57a09894b363",
+"text_path": "/videos/27/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i90-s6": {
+"file": "audio_ru/ru_3.mp3",
+"start": 713.306,
+"dur": 11.53,
+"source_hash": "sha256:fc639eb570eb85b8eab04b8e54eeb4f51e3dc4647c2bbec75860b32e17df16ba",
+"text_path": "/videos/27/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t93-s0": {
+"file": "audio_ru/ru_3.mp3",
+"start": 724.836,
+"dur": 8.818,
+"source_hash": "sha256:f6e3b6ded1ff6d91cf471191dcdd911f2e43ff1f326eca1d2cf4e42025a4924c",
+"text_path": "/videos/28/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t93-s1": {
+"file": "audio_ru/ru_3.mp3",
+"start": 733.654,
+"dur": 11.314,
+"source_hash": "sha256:f234436881dcc5c00b89fca98ae3ad02067c80550dd5061e6f07ab8ecf294905",
+"text_path": "/videos/28/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t93-s2": {
+"file": "audio_ru/ru_4.mp3",
+"start": 0.0,
+"dur": 12.154,
+"source_hash": "sha256:4e948b95b7c14d9d782727d6c0a212640107a8c49b6223b3ac30e1569704da41",
+"text_path": "/videos/28/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t93-s3": {
+"file": "audio_ru/ru_4.mp3",
+"start": 12.154,
+"dur": 13.594,
+"source_hash": "sha256:771e2f2fa2b52c0fcb29f66ad9004d5ec569e676898cbf44fca25a8a3fed5b38",
+"text_path": "/videos/28/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t93-s4": {
+"file": "audio_ru/ru_4.mp3",
+"start": 25.748,
+"dur": 15.73,
+"source_hash": "sha256:d77524c18068bb3afb0089c7c07977c544db219a40d3e337e4a318898933e722",
+"text_path": "/videos/28/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t93-s5": {
+"file": "audio_ru/ru_4.mp3",
+"start": 41.478,
+"dur": 12.802,
+"source_hash": "sha256:014ec7b01a4c88d9e406ef146288d65a2d9d61a095a6e0ad94948fd0c3ae09ed",
+"text_path": "/videos/28/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t93-s6": {
+"file": "audio_ru/ru_4.mp3",
+"start": 54.28,
+"dur": 9.442,
+"source_hash": "sha256:878b152e068eedc97e322c52348e9d543a5ee17f10dcf201f2b4fe2df074c620",
+"text_path": "/videos/28/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t93-s7": {
+"file": "audio_ru/ru_4.mp3",
+"start": 63.722,
+"dur": 8.506,
+"source_hash": "sha256:5aba279648897d412c5d01bf839281b77623d0534fa43d1f2c5ef4111f934df5",
+"text_path": "/videos/28/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t96-s0": {
+"file": "audio_ru/ru_4.mp3",
+"start": 72.228,
+"dur": 12.418,
+"source_hash": "sha256:55fff1a5401998194ac56c28d818bc1b1dc545b749ef28d68e729c959337b550",
+"text_path": "/videos/29/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t96-s1": {
+"file": "audio_ru/ru_4.mp3",
+"start": 84.646,
+"dur": 12.514,
+"source_hash": "sha256:9e487d1c8fba337a2c4e14f536088c35367df9dfca9f108017c53df779c8aa97",
+"text_path": "/videos/29/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t96-s2": {
+"file": "audio_ru/ru_4.mp3",
+"start": 97.16,
+"dur": 13.138,
+"source_hash": "sha256:9c6e9a7f6ce3bf75d54801bebf77e98e9a2624a7b53ca09588671511dd9eb191",
+"text_path": "/videos/29/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t96-s3": {
+"file": "audio_ru/ru_4.mp3",
+"start": 110.298,
+"dur": 12.898,
+"source_hash": "sha256:cc6c5e68c0c71b2d0921dcdf8bc40505e2ca8fd280cec781bdcc7a82e4ffdcec",
+"text_path": "/videos/29/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t96-s4": {
+"file": "audio_ru/ru_4.mp3",
+"start": 123.196,
+"dur": 11.122,
+"source_hash": "sha256:09d4085936e2aa3fee62241db8c8b6c6ab6b738085c6cff1262b7b7bd36b96d6",
+"text_path": "/videos/29/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t96-s5": {
+"file": "audio_ru/ru_4.mp3",
+"start": 134.318,
+"dur": 13.115,
+"source_hash": "sha256:94fcff5fc0b997c078e94dda415df47e25a3698ad87847cd995b6071b4c35056",
+"text_path": "/videos/29/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t96-s6": {
+"file": "audio_ru/ru_4.mp3",
+"start": 147.433,
+"dur": 9.538,
+"source_hash": "sha256:5b9c939335ad62d78b9d5972cb5cca8f6e609c480ed6eaaaefe69eddf1093847",
+"text_path": "/videos/29/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t99-s0": {
+"file": "audio_ru/ru_4.mp3",
+"start": 156.971,
+"dur": 8.602,
+"source_hash": "sha256:1b18ab77216db5b81d9750815a139bf0914d89fd8c9800852760e96e71d96149",
+"text_path": "/videos/30/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t99-s1": {
+"file": "audio_ru/ru_4.mp3",
+"start": 165.573,
+"dur": 11.098,
+"source_hash": "sha256:4b58182148cbac56b07a547a03a8510eeac34de1aa4dc9d0676b8b6485b448cf",
+"text_path": "/videos/30/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t99-s2": {
+"file": "audio_ru/ru_4.mp3",
+"start": 176.671,
+"dur": 9.106,
+"source_hash": "sha256:389786428fb690078dc8ebaa1e9020195d3918191038965227d0ef95e8b2b7fc",
+"text_path": "/videos/30/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t99-s3": {
+"file": "audio_ru/ru_4.mp3",
+"start": 185.777,
+"dur": 9.994,
+"source_hash": "sha256:05ca4c37b6473ddf85ba1f790749fc271f2e6d15fafb8c7ed3abdc0e1ba2186e",
+"text_path": "/videos/30/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t99-s4": {
+"file": "audio_ru/ru_4.mp3",
+"start": 195.771,
+"dur": 11.458,
+"source_hash": "sha256:71ff4810015aced2a1dde6752bdf81d9185bd60a01da52c8a8a1a8499c96f535",
+"text_path": "/videos/30/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t99-s5": {
+"file": "audio_ru/ru_4.mp3",
+"start": 207.229,
+"dur": 8.818,
+"source_hash": "sha256:eef2c944b86848337f3780f07b6ba5a5bb60f3cf090e118e30ab06234508697f",
+"text_path": "/videos/30/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t99-s6": {
+"file": "audio_ru/ru_4.mp3",
+"start": 216.047,
+"dur": 11.266,
+"source_hash": "sha256:25a1180113b0a100b4b4acc31355ff4fc80a04efa5dfa5e6d6f9579a1ec218c1",
+"text_path": "/videos/30/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t103-s0": {
+"file": "audio_ru/ru_4.mp3",
+"start": 227.313,
+"dur": 8.53,
+"source_hash": "sha256:814484395076816b964c85db624fabe516d5e117f07bdccc0a77279af6e6330c",
+"text_path": "/videos/31/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t103-s1": {
+"file": "audio_ru/ru_4.mp3",
+"start": 235.843,
+"dur": 9.226,
+"source_hash": "sha256:eb6d3440ac24d0cd7a4fec984ca8c342507049acc556716068017a09d18af1df",
+"text_path": "/videos/31/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t103-s2": {
+"file": "audio_ru/ru_4.mp3",
+"start": 245.069,
+"dur": 10.378,
+"source_hash": "sha256:03b57dd9f8e64d791ef435c913a1fe60bce77fc19fe8456c6c2ec0a30509f246",
+"text_path": "/videos/31/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t103-s3": {
+"file": "audio_ru/ru_4.mp3",
+"start": 255.447,
+"dur": 8.818,
+"source_hash": "sha256:53dc67310ef3da05d97f0c3e62bb34971c99a82da650f6a5c21c3ae6a5e5e4f0",
+"text_path": "/videos/31/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t103-s4": {
+"file": "audio_ru/ru_4.mp3",
+"start": 264.265,
+"dur": 8.89,
+"source_hash": "sha256:5b4024f58280063aa46861d7ed615a58cd8f7a78c4c2c610c08e3a8be0c63933",
+"text_path": "/videos/31/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t103-s5": {
+"file": "audio_ru/ru_4.mp3",
+"start": 273.155,
+"dur": 6.946,
+"source_hash": "sha256:cab66714c14bd90c4001f306eecb84aaf0f07c8d51e999d2cb5f349167940f7b",
+"text_path": "/videos/31/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t103-s6": {
+"file": "audio_ru/ru_4.mp3",
+"start": 280.101,
+"dur": 9.466,
+"source_hash": "sha256:a4778d221a006f42711f9359d79df6f96506605088857309685cce5ee785e5dd",
+"text_path": "/videos/31/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s105-s0": {
+"file": "audio_ru/ru_4.mp3",
+"start": 289.567,
+"dur": 7.642,
+"source_hash": "sha256:ac46dbf17b615d95f433db6263353bb8b431ec2498c412303aff770ca1539d33",
+"text_path": "/videos/32/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s105-s1": {
+"file": "audio_ru/ru_4.mp3",
+"start": 297.209,
+"dur": 16.138,
+"source_hash": "sha256:37c9e0b57d703b6ccd3d2a82652444d57d7fb96520884b245d02758f80dadaad",
+"text_path": "/videos/32/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s105-s2": {
+"file": "audio_ru/ru_4.mp3",
+"start": 313.347,
+"dur": 13.354,
+"source_hash": "sha256:208781f7c91636e1439c3163135c3ae8108a61e2b2123f807b0b3b35bddd0ba8",
+"text_path": "/videos/32/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s105-s3": {
+"file": "audio_ru/ru_4.mp3",
+"start": 326.701,
+"dur": 7.834,
+"source_hash": "sha256:e5140b75a4243725e2493bc018e7a7a58e8f65385aa7e091fe12baa539b73ca5",
+"text_path": "/videos/32/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s105-s4": {
+"file": "audio_ru/ru_4.mp3",
+"start": 334.535,
+"dur": 11.962,
+"source_hash": "sha256:88dd9529d88fa0ea959ab6301e2eb69d3c8b0be3adb9960ea4ba65b3aaa545b8",
+"text_path": "/videos/32/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s105-s5": {
+"file": "audio_ru/ru_4.mp3",
+"start": 346.497,
+"dur": 12.826,
+"source_hash": "sha256:c4202ab6137a20edbe2fd5e41bcf32a8417756974a33fbe007a4b4806ec7eb13",
+"text_path": "/videos/32/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s105-s6": {
+"file": "audio_ru/ru_4.mp3",
+"start": 359.323,
+"dur": 11.17,
+"source_hash": "sha256:d44ace208dbabe4259fd0e8ead6bdf3a5d360cdd9951d6357f0c9f0ddded6582",
+"text_path": "/videos/32/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i106-s0": {
+"file": "audio_ru/ru_4.mp3",
+"start": 370.493,
+"dur": 12.658,
+"source_hash": "sha256:ba8cb162ed9a4610135c116ee6353a674ceaa16df5b49c5259e1a3abc302d015",
+"text_path": "/videos/33/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i106-s1": {
+"file": "audio_ru/ru_4.mp3",
+"start": 383.151,
+"dur": 9.25,
+"source_hash": "sha256:b860c4e6c4f999166f5e19446e26b63031f7b13ba38a18cf60508cd5a9e78546",
+"text_path": "/videos/33/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i106-s2": {
+"file": "audio_ru/ru_4.mp3",
+"start": 392.401,
+"dur": 12.466,
+"source_hash": "sha256:f678ed3cd645731b865a452c2d4eeba2974a20c80c2f4a6e15a9252d9bf94b3b",
+"text_path": "/videos/33/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i106-s3": {
+"file": "audio_ru/ru_4.mp3",
+"start": 404.867,
+"dur": 9.61,
+"source_hash": "sha256:182a60e4da4216d23f3684afe90011f62214999c85b3fc1c25cff60cd9f818fb",
+"text_path": "/videos/33/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i106-s4": {
+"file": "audio_ru/ru_4.mp3",
+"start": 414.477,
+"dur": 11.506,
+"source_hash": "sha256:015a938434575dffa2002e01cbc190945c220d4183f219751802b6f3cdfe5fe9",
+"text_path": "/videos/33/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i106-s5": {
+"file": "audio_ru/ru_4.mp3",
+"start": 425.983,
+"dur": 14.506,
+"source_hash": "sha256:bd5e51ede63ef12c3736dc9dc0b5fd8f747027a6f5e7158b9b83f5b3cd348a0b",
+"text_path": "/videos/33/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"i106-s6": {
+"file": "audio_ru/ru_4.mp3",
+"start": 440.489,
+"dur": 9.466,
+"source_hash": "sha256:512ef61faab4a22d1f7fc46e07e5c59f674bef9e8dba7f0b8402baeff694e73d",
+"text_path": "/videos/33/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t107-s0": {
+"file": "audio_ru/ru_4.mp3",
+"start": 449.955,
+"dur": 9.73,
+"source_hash": "sha256:4caec6162851c41d02bc92a0e8e277bfc5449d90421e9ab64f8968e2a0aaffbe",
+"text_path": "/videos/34/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t107-s1": {
+"file": "audio_ru/ru_4.mp3",
+"start": 459.685,
+"dur": 10.306,
+"source_hash": "sha256:ab4a3fcfbc181544c76bdb1be95e8c89528e68a632d97ef451cadac9a12ed604",
+"text_path": "/videos/34/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t107-s2": {
+"file": "audio_ru/ru_4.mp3",
+"start": 469.991,
+"dur": 10.163,
+"source_hash": "sha256:462320df4be106bb00df43e2631ef66e56bdd6156acc6939af1e1ab702b3805e",
+"text_path": "/videos/34/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t107-s3": {
+"file": "audio_ru/ru_4.mp3",
+"start": 480.153,
+"dur": 8.05,
+"source_hash": "sha256:571966e37b58ec5b14ea6d0c7ba6f108e34ac8f6cf14ac058f7d0ff9868c630d",
+"text_path": "/videos/34/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t107-s4": {
+"file": "audio_ru/ru_4.mp3",
+"start": 488.203,
+"dur": 7.69,
+"source_hash": "sha256:ffc751cb0ee129c7df901bdcd93a188fbd59b891df8a27136551ccb08534b169",
+"text_path": "/videos/34/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t107-s5": {
+"file": "audio_ru/ru_4.mp3",
+"start": 495.893,
+"dur": 8.77,
+"source_hash": "sha256:937ad2f37d13af315f21f41ce08a4e7d40e39633a88d855bdf9362340009b5e6",
+"text_path": "/videos/34/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t107-s6": {
+"file": "audio_ru/ru_4.mp3",
+"start": 504.663,
+"dur": 6.61,
+"source_hash": "sha256:c66e4dbf84cd563afa14b1a79fd90140257051e14cf08f8fc36980fa51e44ca9",
+"text_path": "/videos/34/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t109-s0": {
+"file": "audio_ru/ru_4.mp3",
+"start": 511.273,
+"dur": 7.474,
+"source_hash": "sha256:7fdfeedfab8fffb086ef1d9f946de3304074fece52c91c4f15882b4e2dac2dad",
+"text_path": "/videos/35/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t109-s1": {
+"file": "audio_ru/ru_4.mp3",
+"start": 518.748,
+"dur": 5.242,
+"source_hash": "sha256:c2825f74c1cc01e54b4eb78957cea8088ea9abe029599d0d1ab739379c1888e0",
+"text_path": "/videos/35/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t109-s2": {
+"file": "audio_ru/ru_4.mp3",
+"start": 523.99,
+"dur": 8.842,
+"source_hash": "sha256:a4000482021b4e9d38046dfdab6353a21500dac0f59f9c07979dccd315796d47",
+"text_path": "/videos/35/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t109-s3": {
+"file": "audio_ru/ru_4.mp3",
+"start": 532.831,
+"dur": 8.17,
+"source_hash": "sha256:97f016c3b7962b6a70b1d833ebd794f00bc04621b92e0abfd4a64ec2b731e0ad",
+"text_path": "/videos/35/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t109-s4": {
+"file": "audio_ru/ru_4.mp3",
+"start": 541.001,
+"dur": 7.57,
+"source_hash": "sha256:dc9860d91b65cd91e105f59bfc7393d94065650960d79ef03156008c9a46956b",
+"text_path": "/videos/35/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t109-s5": {
+"file": "audio_ru/ru_4.mp3",
+"start": 548.571,
+"dur": 8.818,
+"source_hash": "sha256:ca8e5cb8b6fbaa8294f888b7c3e011a66b43ca82e6e7cc0e0e2f9aa28b117b50",
+"text_path": "/videos/35/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t109-s6": {
+"file": "audio_ru/ru_4.mp3",
+"start": 557.39,
+"dur": 9.634,
+"source_hash": "sha256:b604ff5775ff008e85826371b650e18ed4e64aea09d3e345b174269235d19089",
+"text_path": "/videos/35/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t109-s7": {
+"file": "audio_ru/ru_4.mp3",
+"start": 567.024,
+"dur": 5.818,
+"source_hash": "sha256:a6caf5a926ff3ac7d490dc83482ecbe571d20ad6c9c26227b5da8fc5e6c42329",
+"text_path": "/videos/35/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t115-s0": {
+"file": "audio_ru/ru_4.mp3",
+"start": 572.842,
+"dur": 8.962,
+"source_hash": "sha256:2def16c4d5bc899a6c4176e291cd7eb167df7794fb122481e58198ac5315aea1",
+"text_path": "/videos/36/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t115-s1": {
+"file": "audio_ru/ru_4.mp3",
+"start": 581.804,
+"dur": 11.098,
+"source_hash": "sha256:c94c495948a2d41f1cd411866e2258a4b8c3abdfb682b6c4cc06603d802b9bcb",
+"text_path": "/videos/36/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t115-s2": {
+"file": "audio_ru/ru_4.mp3",
+"start": 592.902,
+"dur": 9.826,
+"source_hash": "sha256:edb156970c325940fbd6d8e6390e5bba4aa320cac1b7cf922883530ce227b714",
+"text_path": "/videos/36/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t115-s3": {
+"file": "audio_ru/ru_4.mp3",
+"start": 602.728,
+"dur": 9.322,
+"source_hash": "sha256:a53f94a8ac1a1a9f913d6d780bb2bacc07f1802707526017189bf5b211fa744f",
+"text_path": "/videos/36/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t115-s4": {
+"file": "audio_ru/ru_4.mp3",
+"start": 612.05,
+"dur": 7.954,
+"source_hash": "sha256:1a4c8e73ace9e57d48454d480e38e59d63883f86c2673614eb8c3ea269a0e528",
+"text_path": "/videos/36/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t115-s5": {
+"file": "audio_ru/ru_4.mp3",
+"start": 620.004,
+"dur": 11.722,
+"source_hash": "sha256:75c8bade71fce285418cde0ae9466a41f619092f024394a8c06097c479bbf39b",
+"text_path": "/videos/36/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t115-s6": {
+"file": "audio_ru/ru_4.mp3",
+"start": 631.726,
+"dur": 9.394,
+"source_hash": "sha256:2377b212be5a47f4422d7b89431904d7bd5c5d5ff546befd5f6f7f95feb33aa5",
+"text_path": "/videos/36/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t118-s0": {
+"file": "audio_ru/ru_4.mp3",
+"start": 641.12,
+"dur": 8.314,
+"source_hash": "sha256:3ad82a2df8d8648ecbf590aad5e1253b0711129744b751c53f24fc4053c1634f",
+"text_path": "/videos/37/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t118-s1": {
+"file": "audio_ru/ru_4.mp3",
+"start": 649.434,
+"dur": 8.938,
+"source_hash": "sha256:5f0eff4053ffc64a9840558c610a8749fe66411f452e8a4059beb62547651dbd",
+"text_path": "/videos/37/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t118-s2": {
+"file": "audio_ru/ru_4.mp3",
+"start": 658.372,
+"dur": 11.29,
+"source_hash": "sha256:b95a9ac00827a15452ad7c4889423077b3cbfc16f7a79f6fbed6ad83f1a91d74",
+"text_path": "/videos/37/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t118-s3": {
+"file": "audio_ru/ru_4.mp3",
+"start": 669.662,
+"dur": 8.506,
+"source_hash": "sha256:3499830331ca583331ec2b5cd6d2eeda32abb08106b02a30b059aea1384a7e6c",
+"text_path": "/videos/37/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t118-s4": {
+"file": "audio_ru/ru_4.mp3",
+"start": 678.168,
+"dur": 9.275,
+"source_hash": "sha256:aa1e7d9ebc155c6c548a694ed49f9233552995c8abcda4e77f54c7938f632aed",
+"text_path": "/videos/37/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t118-s5": {
+"file": "audio_ru/ru_4.mp3",
+"start": 687.442,
+"dur": 8.506,
+"source_hash": "sha256:9e4b4c9151ad59cc682b70bac35c4aec8f2833aab5140190c003197d63d4cde0",
+"text_path": "/videos/37/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t118-s6": {
+"file": "audio_ru/ru_4.mp3",
+"start": 695.948,
+"dur": 9.562,
+"source_hash": "sha256:ff974d9dfeaa2cbba376ff18adc5283e2ead90702ab96a1bd1df262071003715",
+"text_path": "/videos/37/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t123-s0": {
+"file": "audio_ru/ru_4.mp3",
+"start": 705.51,
+"dur": 8.29,
+"source_hash": "sha256:339837d1fa46ac0abf6192a622771d4cbf43ed06990d31083aef6335c129657f",
+"text_path": "/videos/38/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t123-s1": {
+"file": "audio_ru/ru_4.mp3",
+"start": 713.8,
+"dur": 10.163,
+"source_hash": "sha256:959198c9286f147b7ab3186ed9d62b303594160928fbaa1c6bbd423c07becdbb",
+"text_path": "/videos/38/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t123-s2": {
+"file": "audio_ru/ru_4.mp3",
+"start": 723.963,
+"dur": 8.218,
+"source_hash": "sha256:7dc45b6a8f06bb57a631189c0852bd438a23d369e64673c4ac11b8b6a24ab339",
+"text_path": "/videos/38/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t123-s3": {
+"file": "audio_ru/ru_4.mp3",
+"start": 732.181,
+"dur": 11.674,
+"source_hash": "sha256:09f1ec3dca2239103e5aa8b980cbc060b8f29a60f14befcc4b1c225efba97abb",
+"text_path": "/videos/38/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t123-s4": {
+"file": "audio_ru/ru_5.mp3",
+"start": 0.0,
+"dur": 8.099,
+"source_hash": "sha256:77a0706772f397cf34c5272a04a5f15b6b846cf0d0f9bf74efd41f7697d7a00b",
+"text_path": "/videos/38/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t123-s5": {
+"file": "audio_ru/ru_5.mp3",
+"start": 8.099,
+"dur": 7.69,
+"source_hash": "sha256:f453fbdf114e88643741055c7b2c261e916e5145794d7c868b1d4d6579fcd0b3",
+"text_path": "/videos/38/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t123-s6": {
+"file": "audio_ru/ru_5.mp3",
+"start": 15.789,
+"dur": 9.586,
+"source_hash": "sha256:8e340b7e192c2eb6e35fb380339fa3f89af5803754bb5b23ea0673c05a1e7da5",
+"text_path": "/videos/38/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t125-s0": {
+"file": "audio_ru/ru_5.mp3",
+"start": 25.375,
+"dur": 10.21,
+"source_hash": "sha256:26323740627efab1f7b6b2dfda10b10746a0e350a7404255b693103f37e5ef04",
+"text_path": "/videos/39/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t125-s1": {
+"file": "audio_ru/ru_5.mp3",
+"start": 35.585,
+"dur": 9.058,
+"source_hash": "sha256:1f2f6b7e955d74f9f0dbe50fe3ac3ff14fdd5c1a7548b47ce5a2250f4dd7ecf6",
+"text_path": "/videos/39/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t125-s2": {
+"file": "audio_ru/ru_5.mp3",
+"start": 44.643,
+"dur": 8.818,
+"source_hash": "sha256:c16ca5c06c05ea8615641b74ecfa25b741e8cdd84bf58a503af3022df25830a2",
+"text_path": "/videos/39/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t125-s3": {
+"file": "audio_ru/ru_5.mp3",
+"start": 53.461,
+"dur": 9.37,
+"source_hash": "sha256:5e2780a0aaa447393412ddfefc4e64ea6f68f13b14c10b064537b3e18dfd80ec",
+"text_path": "/videos/39/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t125-s4": {
+"file": "audio_ru/ru_5.mp3",
+"start": 62.831,
+"dur": 6.85,
+"source_hash": "sha256:dd25a27e1b204271bdc5370daddc28dfa58370d5ca192caf5bfbf90032aa8a38",
+"text_path": "/videos/39/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t125-s5": {
+"file": "audio_ru/ru_5.mp3",
+"start": 69.681,
+"dur": 8.122,
+"source_hash": "sha256:020d90f3a9b45abd04fe627f564b629544ef483a0ee75950f2a3dc23c4268506",
+"text_path": "/videos/39/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"t125-s6": {
+"file": "audio_ru/ru_5.mp3",
+"start": 77.803,
+"dur": 9.658,
+"source_hash": "sha256:8d8421aed2a6a4fe132813c3423c61861de00eedaca4d7ff1a43e997785c3179",
+"text_path": "/videos/39/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s128-s0": {
+"file": "audio_ru/ru_5.mp3",
+"start": 87.461,
+"dur": 11.65,
+"source_hash": "sha256:7cf34c7ae2137b2239470cd0901d8ab371965f956dfacb951a0f6a89497a70de",
+"text_path": "/videos/40/scenes/0/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s128-s1": {
+"file": "audio_ru/ru_5.mp3",
+"start": 99.111,
+"dur": 9.034,
+"source_hash": "sha256:89e45a551876ab6f29d11111f369e1aafa6696b7c87faad8f8b95b8fd69118b7",
+"text_path": "/videos/40/scenes/1/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s128-s2": {
+"file": "audio_ru/ru_5.mp3",
+"start": 108.145,
+"dur": 12.25,
+"source_hash": "sha256:0b641151cff510d0aa99402efa6e005678a3097f12605bcf0fe2a8dc62f0ef11",
+"text_path": "/videos/40/scenes/2/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s128-s3": {
+"file": "audio_ru/ru_5.mp3",
+"start": 120.395,
+"dur": 12.586,
+"source_hash": "sha256:e3a9ef2bc6ef74d1ee43975fb24c7253a8254033b0a56a26da50f62787d7fa9e",
+"text_path": "/videos/40/scenes/3/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s128-s4": {
+"file": "audio_ru/ru_5.mp3",
+"start": 132.981,
+"dur": 15.322,
+"source_hash": "sha256:6b8bce20ac6f8a5117e08491bc51b0f6e3f37b17b47a2be8d549b1ba30293b2f",
+"text_path": "/videos/40/scenes/4/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s128-s5": {
+"file": "audio_ru/ru_5.mp3",
+"start": 148.303,
+"dur": 10.81,
+"source_hash": "sha256:a787fd99293463da5b3d36a9087a40bfdd541e2f816f77e03351d263f42ef6b4",
+"text_path": "/videos/40/scenes/5/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s128-s6": {
+"file": "audio_ru/ru_5.mp3",
+"start": 159.113,
+"dur": 9.275,
+"source_hash": "sha256:59cd4939f9537f103e72ecbcd5ce5a0beaf8daacd066d1211c9bb405ee4825e8",
+"text_path": "/videos/40/scenes/6/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+},
+"s128-s7": {
+"file": "audio_ru/ru_5.mp3",
+"start": 168.388,
+"dur": 17.722,
+"source_hash": "sha256:8c8acc0613ec68a1b047b1ac59073a53f2d10c82bdc03cfcbd59d2393fe41772",
+"text_path": "/videos/40/scenes/7/narration/ru",
+"voice": "gtts:ru:translate.google.com"
+}
+}
