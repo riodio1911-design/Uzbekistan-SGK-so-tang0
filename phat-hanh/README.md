@@ -22,9 +22,9 @@ Mỗi thư mục `phat-hanh/<cuon>/` (sinh bằng `python3 -I doi-dang/_cong-cu/
 | tabiiy5 | MGvL84TKgp3AJe1vno1E5q | Tabiiy fanlar 5 · Trang gốc | 18,6 | 1 |
 | informatika5 | 1bQZ8X7rrS8mNcy1usxUrm | Informatika 5 · Trang gốc | 28,8 | 1 |
 | biologiya5 | D8AdZybRQoSnEg7s1L1XBB | Biologiya 5 · Sách số | 46,3 | 1 |
-| adabiyot5 (CHƯA ĐẠT, chưa tạo thẻ duyệt) | 1ej8BJtWKpfHEGc7Bm5mq3 | Adabiyot 5 · Sách số | 75,9 | 2 (56,4 + 19,5) |
+| adabiyot5 (ĐẠT sau sửa T02b, 21/12) | 1ej8BJtWKpfHEGc7Bm5mq3 | Adabiyot 5 · Sách số | 75,9 | 2 (56,4 + 19,5) |
 
 ## Dữ liệu GV trong db cũ (đọc 21/12)
 - Matematika 5: `res` có 1 tài liệu (cần chuyển, xem trên); `hw` trống.
 - Tabiiy 5 `media`, Informatika 5 `media`, Biologiya 5 `edit`: trống, không mất gì.
-- Adabiyot 5 `quiz`: có 2 liên kết do GV thêm (tr.5 và tr.16, `kind:'link'`). Bản mới không đọc `quiz/`, nên chúng sẽ mất. Đây là P1 mới, xem `doi-dang/adabiyot5/BAO-CAO-LAN2.md`.
+- Adabiyot 5 `quiz`: có 2 liên kết do GV thêm (tr.5 và tr.16, `kind:'link'`). Đã sửa (T02b, commit `2acddd3`): bản mới đọc `quiz/` dạng cũ và vẽ ghim tại `pg`/`y`, nên không mất. Tài liệu giữ nguyên, không cần chuyển.

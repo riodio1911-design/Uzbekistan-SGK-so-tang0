@@ -89,3 +89,8 @@ Cùng một kịch bản `hoi-quy.js` chạy trước khi sửa (`_goc/`) và sa
 - Thẻ Hướng dẫn của Robo có thêm "Gõ đáp án thế nào?".
 - Các cờ mới (`page_audio_queue`, `ink_on_page`, `workbook_export`, `teacher_content_edit`, `glossary_view`) đều đang tắt ở hai cuốn này.
 - Không chạy lại `doi-dang/kimyo8/_cong-cu/chay.sh`, vì kịch bản này cần bản cũ `fix/kimyo8/index.html`, hiện không có trong repo.
+
+## Bổ sung 21/12/2026: A5 T02b (P1 mới của Parity lần 2)
+- **L** `modules/classroom.js`: đọc db `quiz/` dạng bản cũ (`{kind:'link', pg, y, title, url, work, v}`, bộ câu hỏi thêm id `x…`, `{deleted:true}`), API `T0.classroom.pageAdds(page)`, `safeUrl`, `saveLink`, `removeAdd`, sự kiện `t0:pageadds`. Không đổi schema; ghi mới cũng theo dạng cũ.
+- **N** `modes/pin.js`: ghim liên kết/câu hỏi GV ở x 95 %, y theo db; liên kết mở bằng `<a target=_blank rel="noopener noreferrer">`, chỉ http/https. GV: nút 🔗+, Sửa, Xoá.
+- Thử `_thu/sua/thu-T02b.js`: 42/42 ở 390 và 1280. `hoi-quy.js` Kimyo 8, Fizika 8: TỤT 0. Chi tiết: `doi-dang/adabiyot5/BAO-CAO-LAN2.md`.
