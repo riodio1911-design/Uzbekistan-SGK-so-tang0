@@ -60,11 +60,22 @@
 .sd-ctl{display:flex;gap:var(--space-2,8px);align-items:center;flex-wrap:wrap}
 .sd-ctl .t0-btn{min-width:var(--touch-min,44px);min-height:var(--touch-min,44px)}
 .sd-prog{flex:1 1 80px;height:6px;border-radius:3px;background:var(--color-line);overflow:hidden;min-width:60px}.sd-prog i{display:block;height:100%;width:0;background:var(--color-accent);transition:width .3s}
-.sd-n{font-weight:700;font-size:var(--text-sm,14px);font-variant-numeric:tabular-nums}`;
+.sd-n{font-weight:700;font-size:var(--text-sm,14px);font-variant-numeric:tabular-nums}
+.sd-cap .t0-bi{flex:1}
+.sd-vm{display:flex;gap:6px;flex-wrap:wrap}
+.sd-vm:empty{display:none}
+.sd-vm .t0-btn{min-height:36px;font-size:var(--text-sm,14px);padding:0 12px}
+.sd-vm .t0-btn[aria-pressed="true"]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+.sd-real video{display:block;width:100%;max-height:70vh;border-radius:var(--radius-md,10px);background:#000}
+.sd-real .sd-link{padding:26px 14px;text-align:center;border-radius:var(--radius-md,10px);background:var(--color-surface-2)}
+.sd.is-real>.dscr,.sd.is-real>.sd-cap,.sd.is-real>.sd-ctl{display:none}
+.sd:not(.is-real)>.sd-real{display:none}`;
   function css() { if (!document.getElementById('sd-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'sd-css', textContent: STYLE })); }
   const Lb = {
     restart: { uz: 'Boshidan', ru: 'С начала', vi: 'Về đầu' }, prev: { uz: 'Oldingi qadam', ru: 'Предыдущий шаг', vi: 'Bước trước' }, next: { uz: 'Keyingi qadam', ru: 'Следующий шаг', vi: 'Bước sau' },
     play: { uz: 'Ijro', ru: 'Пуск', vi: 'Phát' }, pause: { uz: 'To‘xtatish', ru: 'Пауза', vi: 'Dừng' }, sound: { uz: 'Ovoz', ru: 'Звук', vi: 'Tiếng' },
+    demo: { uz: 'Namoyish', ru: 'Демонстрация', vi: 'Demo' }, replace: { uz: 'Videoga almashtirish', ru: 'Заменить видео', vi: 'Thay bằng video' },
+    open: { uz: 'Videoni ochish', ru: 'Открыть видео', vi: 'Mở video' },
     left: { uz: 'Chap', ru: 'Левая', vi: 'Trái' }, right: { uz: 'O‘ng', ru: 'Правая', vi: 'Phải' }, nostage: { uz: 'Ekran namunasi topilmadi', ru: 'Шаблон экрана не найден', vi: 'Không tìm thấy mẫu màn hình' },
   };
   const COL = { events: '#C99700', motion: '#3D74D9', looks: '#7A52D6', sound: '#B845B8', control: '#D98A00', sensing: '#2C96C2', pen: '#0E9A6C', operators: '#3F9E3F', variables: '#D9741A' };
@@ -256,7 +267,7 @@
       el.append(root);
       if (!S) { root.append(E('div', { class: 't0-unsupported', text: T0.t(Lb.nostage) + ': ' + (D.stage || D.stage_template_ref || '?') })); return { unmount() { root.remove(); } }; }
       const scr = E('div', { class: 'dscr', role: 'img' });
-      const cap = E('p', { class: 'sd-cap', 'aria-live': 'polite' });
+      const cap = E('div', { class: 'sd-cap', 'aria-live': 'polite' });
       const bR = E('button', { class: 't0-btn', type: 'button' }, '⟲');
       const bP = E('button', { class: 't0-btn', type: 'button' }, '‹');
       const bPl = E('button', { class: 't0-btn primary', type: 'button' });
@@ -285,7 +296,8 @@
       function showCap(k) {
         const c = capOf(k); cap.innerHTML = '';
         if (c == null) return;
-        cap.append(E('span', { class: 'sd-no', text: String(caps.indexOf(c) + 1) }), E('span', { text: tx(steps[c].t) }));
+        const t = steps[c].t; // L08 (I5): phụ đề song ngữ theo T0.shownLangs
+        cap.append(E('span', { class: 'sd-no', text: String(caps.indexOf(c) + 1) }), t && typeof t === 'object' && T0.ui.bi ? T0.ui.bi(t) : E('span', { text: tx(t) }));
       }
       function stopAll() { token++; eng.cancel(); T0.media.stop(); }
       async function goto(k) {
@@ -331,9 +343,51 @@
       bP.onclick = () => { const cur = capOf(Math.max(0, i)); const pv = caps.filter((x) => x < cur).pop(); seg(pv == null ? 0 : pv); };
       bS.onclick = () => { snd = !snd; T0.store.set('sd:snd', snd); if (!snd) T0.media.stop(); ui(); };
       const off = T0.on('t0:lang', () => { const was = playing; const at = Math.max(0, i + 1); playing = false; goto(at).then(() => { if (was) play(); }); });
-      goto(0).then(() => { if (D.autoplay) play(); });
+      /* T01 (I5): video thật của GV thay demo – dùng chung T0.classroom.mediaFor/mediaAvail/mediaForm như scene_player
+       * (db media/<id sim>); cờ teacher_media_replace. */
+      const vid = sim && sim.id;
+      const C = () => T0.classroom || null;
+      const vm = E('div', { class: 'sd-vm' }), realBox = E('div', { class: 'sd-real' }), formBox = E('div', { class: 'sd-form' });
+      root.prepend(vm); root.append(realBox, formBox);
+      let mode = null, realKey = '', formOpen = false;
+      const LN = (l) => (l === 'all' ? T0.LANGS.map((x) => x.toUpperCase()).join('·') : l.toUpperCase());
+      function avail() { try { const c = C(); if (!vid || !c || !c.mediaAvail) return []; const a = c.mediaAvail(vid) || []; if (a.length) return a; const m = c.mediaFor && c.mediaFor(vid); return m && m.src ? [m.lang || 'all'] : []; } catch (e) { return []; } }
+      function syncReal() {
+        if (!vid) return;
+        const FF = (T0.features && T0.features.features) || {};
+        const a = avail();
+        const teacher = !!(C() && C().isTeacher && C().isTeacher() && C().mediaForm) && FF.teacher_media_replace === true;
+        if (mode == null || (mode !== 'demo' && !a.includes(mode))) { const p = T0.store.get('vpref', null); mode = p === 'anim' ? 'demo' : [T0.lang, T0.lang2, 'all'].find((l) => l && a.includes(l)) || a[0] || 'demo'; }
+        vm.innerHTML = '';
+        if (a.length) {
+          a.forEach((l) => vm.append(E('button', { class: 't0-btn', type: 'button', 'aria-pressed': String(mode === l), onclick: () => { mode = l; syncReal(); } }, '▶ ' + LN(l))));
+          vm.append(E('button', { class: 't0-btn', type: 'button', 'aria-pressed': String(mode === 'demo'), onclick: () => { mode = 'demo'; syncReal(); } }, '🖱 ' + T0.t(Lb.demo)));
+        }
+        if (teacher) vm.append(E('button', { class: 't0-btn', type: 'button', 'data-vm': 'edit', 'aria-expanded': String(formOpen), onclick: toggleForm }, '🎬 ' + T0.t(Lb.replace)));
+        const on = mode !== 'demo' && a.includes(mode);
+        root.classList.toggle('is-real', on);
+        if (on) {
+          if (playing) setPlaying(false);
+          const m = C().mediaFor(vid, mode); const key = mode + '|' + (m && m.src);
+          if (key !== realKey) {
+            realKey = key; realBox.innerHTML = '';
+            if (m && m.src) realBox.append(m.direct === false ? E('div', { class: 'sd-link' }, E('a', { class: 't0-btn primary', href: m.src, target: '_blank', rel: 'noopener' }, '▶ ' + T0.t(Lb.open))) : E('video', { src: m.src, controls: true, playsinline: true, preload: 'metadata' }));
+          }
+        } else { realKey = ''; const vd = realBox.querySelector('video'); if (vd) vd.pause(); realBox.innerHTML = ''; }
+      }
+      function toggleForm() {
+        formOpen = !formOpen; formBox.innerHTML = '';
+        if (formOpen) formBox.append(C().mediaForm(vid, { lang: mode && mode !== 'demo' ? mode : T0.lang, onDone: (l) => { formOpen = false; formBox.innerHTML = ''; mode = l || null; syncReal(); } }));
+        syncReal();
+      }
+      const offM = T0.on('t0:mediaoverride', syncReal), offT = T0.on('t0:teacher', syncReal);
+      syncReal();
+      // D01 (I5): tự chạy khi mở trong hộp (từ ghim) hoặc khi bên gọi truyền {autoplay:true}; params.autoplay=false thì không
+      const auto = ctx && ctx.autoplay != null ? !!ctx.autoplay : D.autoplay != null ? !!D.autoplay : !!el.closest('.t0-modal');
+      goto(0).then(() => { if (auto && !root.classList.contains('is-real') && root.isConnected) play(); });
       return {
-        unmount() { playing = false; stopAll(); off(); root.remove(); },
+        unmount() { playing = false; stopAll(); off(); offM(); offT(); const vd = realBox.querySelector('video'); if (vd) vd.pause(); root.remove(); },
+        get playing() { return playing; },
         /* cho kiểm tra tự động */
         goto, get index() { return i; }, steps: steps.length, captions: caps.length,
       };

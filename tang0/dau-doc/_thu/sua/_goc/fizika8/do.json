@@ -1,0 +1,134 @@
+{
+ "390": {
+  "s1": {
+   "mode": "pin",
+   "lang": "vi",
+   "lang2": "",
+   "top": "Fizika · Vật lý · 8 fizika8 · 8 lớp Bài về nhà Fizika 8 O‘zb Việt Рус Việt+Рус Рус+Việt UZ",
+   "pins": 2,
+   "tr": 8,
+   "robo": 1,
+   "overflow": 0,
+   "bar": "Oldingi sahifa · Trang trước|Keyingi sahifa · Trang sau|UZ|RU|Tarjima joylarini ko‘rsatish · Hiện vùng có bản dịch|Belgilar · Ghim|Kichiklashtirish · Thu nhỏ|Kattalashtirish · Phóng to|Sahifalar lentasi · Hình thu nhỏ các trang|Tarjima · Bản dịch"
+  },
+  "s2": {
+   "p": 8,
+   "btn": 3,
+   "txt": "Tarjima · Bản dịch × TRANG 5 ABU RAYHON BERUNIY (973–1048) Nhà thiên văn, toán học, địa lý, dược học và sử học – bách khoa vĩ đại, nổi tiếng thế giới là người sáng lập ngành trắc địa. Ông sinh ở thành"
+  },
+  "s3": "Beruniy đã luận chứng một cách khoa học các tư tưởng của Aristotle về cấu tạo chất, sự nhiễm điện của các vật, ảnh hưởng của khối tâm Trái Đất đến sự phân bố các chất. Việc một miệng núi lửa trên Mặt ",
+  "s4-video": {
+   "page": "#p1",
+   "title": "▶ Kitob bilan tanishuv · Giới thiệu cuốn sách",
+   "svg": 1,
+   "btn": 13,
+   "uns": 0,
+   "txt": "▶ Kitob bilan tanishuv · Giới thiệu cuốn sách Xush kelibsiz! Chào mừng các em! pages/p001.jpg – Topilmadi · Không tìm thấy Bu – 8-sinf fizika darsligi. Butun yil davomida bitta katta mavzuni o‘rganami",
+   "ov": 0
+  },
+  "s5-baitap": {
+   "page": "#p4",
+   "title": "Topshiriq · Bài tập",
+   "svg": 1,
+   "btn": 20,
+   "uns": 0,
+   "txt": "Topshiriq · Bài tập Bài 1. Sự nhiễm điện của các vật 1.Thanh thuỷ tinh cọ vào lụa nhiễm điện gì? A Âm B Dương C Không nhiễm điện 2.Đưa hai quả cầu nhiễm điện âm lại gần nhau. Chúng… A đẩy nhau B hút n",
+   "ov": 0
+  },
+  "s6-hinh": {
+   "page": "#p1",
+   "title": "Hình minh hoạ các chương của sách",
+   "svg": 1,
+   "btn": 13,
+   "uns": 0,
+   "txt": "Hình minh hoạ các chương của sách Năm hình trên trang bìa ứng với năm chương của sách. Mỗi hình cho thấy hiện tượng chính sẽ học trong chương đó. pages/p001.jpg – Topilmadi · Không tìm thấy 1 2 3 4 5 ",
+   "ov": 0
+  },
+  "s7": {
+   "panel": true,
+   "tabs": 3,
+   "chips": 4
+  },
+  "s8": [
+   "uz",
+   "vi",
+   "ru",
+   "vi+ru",
+   "ru+vi"
+  ],
+  "s9": {
+   "pin": {
+    "txt": 6932,
+    "uns": 0,
+    "ov": 0
+   }
+  },
+  "errs": []
+ },
+ "1280": {
+  "s1": {
+   "mode": "pin",
+   "lang": "vi",
+   "lang2": "",
+   "top": "Fizika · Vật lý · 8 fizika8 · 8 lớp Bài về nhà Fizika 8 O‘zb Việt Рус Việt+Рус Рус+Việt UZ",
+   "pins": 7,
+   "tr": 18,
+   "robo": 1,
+   "overflow": 0,
+   "bar": "Oldingi sahifa · Trang trước|Keyingi sahifa · Trang sau|UZ|RU|Tarjima joylarini ko‘rsatish · Hiện vùng có bản dịch|Belgilar · Ghim|Kichiklashtirish · Thu nhỏ|Kattalashtirish · Phóng to|Sahifalar lentasi · Hình thu nhỏ các trang|Tarjima · Bản dịch"
+  },
+  "s2": {
+   "p": 19,
+   "btn": 8,
+   "txt": "Tarjima · Bản dịch × TRANG 4 I BOB. ELEKTR ZARYAD. ELEKTR MAYDON CHƯƠNG I. ĐIỆN TÍCH. ĐIỆN TRƯỜNG 1-§. JISMLARNING ZARYADLANISHI § 1. SỰ NHIỄM ĐIỆN CỦA CÁC VẬT Elektr hodisasi haqida dastlabki ma’lumo"
+  },
+  "s3": "Elektr hodisasi haqida dastlabki ma’lumotlar Những hiểu biết ban đầu về hiện tượng điện 🔊 Tinglash · Nghe Yopish · Đóng",
+  "s4-video": {
+   "page": "#p1",
+   "title": "▶ Kitob bilan tanishuv · Giới thiệu cuốn sách",
+   "svg": 1,
+   "btn": 13,
+   "uns": 0,
+   "txt": "▶ Kitob bilan tanishuv · Giới thiệu cuốn sách Xush kelibsiz! Chào mừng các em! pages/p001.jpg – Topilmadi · Không tìm thấy Bu – 8-sinf fizika darsligi. Butun yil davomida bitta katta mavzuni o‘rganami",
+   "ov": 0
+  },
+  "s5-baitap": {
+   "page": "#p4",
+   "title": "Topshiriq · Bài tập",
+   "svg": 1,
+   "btn": 20,
+   "uns": 0,
+   "txt": "Topshiriq · Bài tập Bài 1. Sự nhiễm điện của các vật 1.Thanh thuỷ tinh cọ vào lụa nhiễm điện gì? A Âm B Dương C Không nhiễm điện 2.Đưa hai quả cầu nhiễm điện âm lại gần nhau. Chúng… A đẩy nhau B hút n",
+   "ov": 0
+  },
+  "s6-hinh": {
+   "page": "#p1",
+   "title": "Hình minh hoạ các chương của sách",
+   "svg": 1,
+   "btn": 13,
+   "uns": 0,
+   "txt": "Hình minh hoạ các chương của sách Năm hình trên trang bìa ứng với năm chương của sách. Mỗi hình cho thấy hiện tượng chính sẽ học trong chương đó. pages/p001.jpg – Topilmadi · Không tìm thấy 1 2 3 4 5 ",
+   "ov": 0
+  },
+  "s7": {
+   "panel": true,
+   "tabs": 3,
+   "chips": 4
+  },
+  "s8": [
+   "uz",
+   "vi",
+   "ru",
+   "vi+ru",
+   "ru+vi"
+  ],
+  "s9": {
+   "pin": {
+    "txt": 6954,
+    "uns": 0,
+    "ov": 0
+   }
+  },
+  "errs": []
+ }
+}

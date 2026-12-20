@@ -1,5 +1,19 @@
 # Tầng 0 – lịch sử phiên bản
 
+## v0.12.0-nhap, sửa chung sau Parity 5 cuốn (làm lại 20/12/2026)
+Làm lại đợt sửa ngày 27/11, bị mất khi container bị thay. Báo cáo: `dau-doc/BAO-CAO-SUA-CHUNG.md`.
+- **L, lõi và trình phát:**
+  - `T0.media.play` tua đúng ở lần chạm đầu (T5 L06). Máy chủ không cho tua thì tải tệp thành blob; lời gọi cũ bị dừng trước khi có metadata không còn tự phát.
+  - Tốc độ và nguồn giọng: `T0.media.voiceSource`, `setVoiceSource`, `T0.ui.speechControls()` (B5 L06, T5 A03).
+  - Hàng đợi nghe `T0.media.queue` và thanh phát nhỏ `T0.ui.miniPlayer` (T5 A02).
+  - Tự lưu nháp: `T0.store.autosave`; `renderEx` tự lưu và điền lại mọi ô (A5 B12).
+  - `scene_player` có phụ đề bật/tắt, tốc độ, toàn màn hình và thời lượng (B5 V01). Nút "Thay video" theo cờ `teacher_media_replace` (M5 V07).
+  - `screen_demo` tự chạy khi mở trong hộp, kèm `ctx.autoplay` (I5 D01). GV thay demo bằng video, db `media/<id>` (I5 T01). Phụ đề song ngữ (I5 L08).
+  - `legacy_embed` song ngữ theo `T0.shownLangs` (T5 L07). Nhãn "Mã cũ (tạm)" chỉ GV thấy (T5 M05).
+  - `T0.classroom.editBlock/canEdit/edits`: GV sửa câu hỏi, đáp án, gợi ý và ẩn/hiện; lưu db `edit/<id>` (không có db thì lưu cục bộ); áp khi tải. Có sự kiện `t0:contentedit` và `t0:teacher` (A5/B5 T01).
+  - `T0.classroom.exportWork()` xuất bài làm ra HTML hoặc JSON, dùng capability `downloads` nếu có, không thì tải thẳng (T5 W06).
+  - Số nhóm nghìn dùng khoảng trắng hẹp (M5 M01). Tên sách không lặp số lớp và không lộ mã sách (B5 G11).
+
 ## v0.10.0-dev, đợt 1, agent A (id và chỗ lệch): 19–20/11/2026
 - **015 id bền:** quy tắc `<tập><trang>[.<series>].q<slug>` được ghi trong `schema/README.md`. Schema có thêm `$defs/exercise_series` `{kind, no, group, title}` và `exercise.series`. Công cụ `schema/_tools/id_ben.py` dùng được cả như thư viện lẫn để sinh lại id. Đã sinh lại id: matematika5 23, informatika5 115, kimyo8 38, fizika8 57 (gồm 24 hình `chizma`→`rasm_`). Id cũ được đưa vào `legacy_ids`. Mọi tham chiếu đã đổi theo. Nhãn tạm TC5/TC6 của matematika5 đã bỏ.
 - **020 chỗ lệch:** sửa params `sim.scene_page_image` theo đầu đọc: `crop={page,box,volume?}` (bỏ `page` riêng); `picture_story.scenes` dùng cùng dạng. `kiem-tra.py` chỉ quét `@nguồn` ở các trường asset. Ví dụ adabiyot5 dùng 581.11×822.05, `make_trich.py` sửa theo. CSS vỏ 390 px: đã gửi yêu cầu cho D.

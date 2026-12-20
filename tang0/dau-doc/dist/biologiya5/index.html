@@ -668,6 +668,20 @@ body{background:var(--color-desk);color:var(--color-ink);font-family:var(--font-
 .t0-bi{display:flex;flex-direction:column;gap:2px}
 .t0-bi-sub{font-size:.88em;color:var(--color-ink-2);font-weight:400}
 .t0-bi-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;border:1px solid currentColor;border-radius:4px;padding:0 3px;margin-right:6px;vertical-align:2px;opacity:.75}
+.t0-sc{display:inline-flex;align-items:center;gap:4px}
+.t0-sc-ic{font-size:14px;opacity:.7}
+.t0-sc-rate{min-height:36px;border:1px solid var(--color-line);border-radius:var(--radius-pill,999px);background:var(--color-surface);color:var(--color-ink);font:inherit;font-size:var(--text-sm,14px);padding:0 6px}
+.t0-sc .t0-sc-src{min-height:36px;min-width:36px;padding:0 10px;font-size:var(--text-sm,14px)}
+.t0-sc .t0-sc-src[aria-pressed="true"]{background:var(--color-accent-soft);border-color:var(--color-accent)}
+.t0-mini{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:calc(var(--z-modal,1000) - 2);width:min(640px,calc(100vw - 16px));box-sizing:border-box;background:var(--color-surface);color:var(--color-ink);border:1px solid var(--color-line);border-radius:var(--radius-lg,16px);box-shadow:0 8px 28px rgba(0,0,0,.22);padding:6px 8px 6px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.t0-mini-i{flex:1 1 180px;min-width:0;display:flex;flex-direction:column;font-size:var(--text-sm,14px);line-height:1.3}
+.t0-mini-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t0-mini-l{color:var(--color-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t0-mini-c{display:flex;align-items:center;gap:2px;flex:none;flex-wrap:wrap}
+.t0-mini-c>.t0-btn{min-width:40px;padding:0 8px}
+.t0-ex-as{font-size:var(--text-sm,13px);color:var(--color-ink-2);margin-left:auto}
+.t0-ex-as:empty{display:none}
+.t0-ex.t0-hidden-ex{opacity:.55;outline:2px dashed var(--color-line);outline-offset:4px}
 .t0-tutor-row input{flex:1;min-height:var(--touch-min,44px);border:1px solid var(--color-line);border-radius:var(--radius-pill,999px);padding:0 var(--space-3,12px);font:inherit;background:var(--color-surface);color:var(--color-ink);min-width:0}
 `;
   function injectCss() {
@@ -1111,6 +1125,10 @@ body{background:var(--color-desk);color:var(--color-ink);font-family:var(--font-
     wrap.append(body);
     const c = T0.renderExBody(body, ex, ctx);
     if (c.unsupported) return Object.assign(c, { el: wrap });
+    // GV ẩn bài (T0.classroom.editBlock, db edit/<id>): học sinh không thấy, GV thấy mờ
+    if (ex._hidden) { if (canEditContent()) wrap.classList.add('t0-hidden-ex'); else wrap.hidden = true; }
+    // A5 B12: tự lưu nháp mọi ô nhập (không đợi Kiểm tra/Lưu); tải lại thì điền lại nếu renderer chưa có đáp án
+    const draft = ex.id && !(ctxIn && ctxIn.noDraft) ? attachDraft(wrap, body, ex) : null;
     if (ctxIn && ctxIn.noFooter) return Object.assign(c, { el: wrap });
     const fb = el('div', { class: 't0-ex-fb', role: 'status', 'aria-live': 'polite' });
     const foot = el('div', { class: 't0-ex-foot' });
@@ -1131,7 +1149,7 @@ body{background:var(--color-desk);color:var(--color-ink);font-family:var(--font-
       if (ctxIn && ctxIn.onResult) ctxIn.onResult(r);
     };
     const rst = el('button', { class: 't0-btn', type: 'button' }, T0.s('reset'));
-    rst.onclick = () => { c.reset(); fb.className = 't0-ex-fb'; fb.textContent = ''; wrong = 0; solBtn.hidden = true; };
+    rst.onclick = () => { if (draft) draft.as.clear(); c.reset(); fb.className = 't0-ex-fb'; fb.textContent = ''; wrong = 0; solBtn.hidden = true; };
     foot.append(chk, rst, solBtn);
     const role = ex.ai_feedback && ex.ai_feedback.role;
     if (role) {
@@ -1139,9 +1157,52 @@ body{background:var(--color-desk);color:var(--color-ink);font-family:var(--font-
       hb.onclick = () => T0.tutor.open({ role: T0.tutor.roleId(role), context: T0.tutor.exerciseContext(ex, wrap, ctx) });
       foot.append(hb);
     }
+    if (draft) foot.append(draft.mark);
+    const ed = editButton(ex.id);
+    if (ed) foot.append(ed);
     wrap.append(foot, fb);
     return Object.assign(c, { el: wrap, feedbackEl: fb });
   };
+  /* ---- nháp tự lưu + nút sửa của GV (v0.12) ---- */
+  const isChk = (f) => f.type === 'checkbox' || f.type === 'radio';
+  const draftFields = (body) => [...body.querySelectorAll('input:not([type=file]):not([type=button]):not([type=submit]),textarea,select')];
+  function attachDraft(wrap, body, ex) {
+    const as = T0.store.autosave('ex:' + ex.id, () => draftFields(body).map((f) => (isChk(f) ? (f.checked ? '1' : '') : f.value)));
+    const d = as.get(), fs = draftFields(body);
+    if (Array.isArray(d) && d.length === fs.length && d.some(Boolean) && fs.every((f) => (isChk(f) ? !f.checked : !f.value || f.tagName === 'SELECT'))) {
+      fs.forEach((f, i) => {
+        if (!d[i]) return;
+        if (isChk(f)) { f.checked = true; f.dispatchEvent(new Event('change', { bubbles: true })); }
+        else { f.value = d[i]; f.dispatchEvent(new Event(f.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); }
+      });
+    }
+    const mark = el('span', { class: 't0-ex-as', role: 'status' });
+    let ready = false; setTimeout(() => { ready = true; }, 0); // bỏ qua sự kiện do chính việc điền lại phát ra
+    const touch = (e) => { if (ready && e && e.isTrusted !== false) as.touch(); };
+    body.addEventListener('input', touch); body.addEventListener('change', touch);
+    const off = T0.on('t0:autosaved', (e) => {
+      if (!wrap.isConnected) { off(); as.stop(); return; }
+      if (e.detail && e.detail.key === 'ex:' + ex.id) { mark.textContent = '✓ ' + T0.s1('autosaved'); }
+    });
+    return { as, mark };
+  }
+  function canEditContent() {
+    const F = (T0.features && T0.features.features) || {};
+    return !!(F.teacher_content_edit && T0.classroom && T0.classroom.canEdit && T0.classroom.canEdit());
+  }
+  T0.canEditContent = canEditContent;
+  /* nút ✎ (GV, cờ teacher_content_edit) – ẩn cho tới khi biết là GV (sự kiện 't0:teacher') */
+  function editButton(id) {
+    const F = (T0.features && T0.features.features) || {};
+    if (!id || !F.teacher_content_edit || !T0.classroom || !T0.classroom.editBlock) return null;
+    const b = el('button', { class: 't0-btn ghost t0-ex-edit', type: 'button', 'data-edit': id, title: T0.s('edit_content'), 'aria-label': T0.s('edit_content'), text: '✎' });
+    b.onclick = () => T0.classroom.editBlock(id);
+    const sync = () => { b.hidden = !canEditContent(); };
+    const off = T0.on('t0:teacher', () => { if (!b.isConnected) { off(); return; } sync(); });
+    sync();
+    return b;
+  }
+  T0.ui.editButton = editButton;
   T0.openExercise = function (id, opts = {}) {
     const ex = typeof id === 'string' ? T0.find('exercise', id) : id;
     const box = el('div');
@@ -1167,7 +1228,8 @@ body{background:var(--color-desk);color:var(--color-ink);font-family:var(--font-
   const audio = typeof Audio !== 'undefined' ? new Audio() : null;
   if (audio) audio.preload = 'auto';
   const badFiles = new Set();
-  let playToken = 0, stopTimer = null, badge = null;
+  let playToken = 0, stopTimer = null, badge = null, pendStart = null;
+  const blobs = new Map(); // tệp -> blob: URL (khi máy chủ không cho tua)
   function showBadge(on) {
     injectCss();
     if (!badge) {
@@ -1243,6 +1305,8 @@ body{background:var(--color-desk);color:var(--color-ink);font-family:var(--font-
   }
   T0.media = {
     rate: parseFloat(gGet('rate', '1')) || 1,
+    voiceSource: gGet('vsrc', 'file') === 'browser' ? 'browser' : 'file', // 'file' = MP3 thu sẵn (nếu có), 'browser' = giọng máy
+    setVoiceSource(v) { this.voiceSource = v === 'browser' ? 'browser' : 'file'; gSet('vsrc', this.voiceSource); T0.emit('t0:voicesource', { source: this.voiceSource }); },
     engine: null,
     splitSentences,
     setRate(r) { this.rate = Math.max(0.5, Math.min(2, +r || 1)); gSet('rate', String(this.rate)); if (audio) audio.playbackRate = this.rate; T0.emit('t0:rate', { rate: this.rate }); },
@@ -1257,6 +1321,7 @@ body{background:var(--color-desk);color:var(--color-ink);font-family:var(--font-
       const c = T0.find('clip', clipId) || {};
       const okFile = (l) => !!(c[l] && c[l].file && !badFiles.has(c[l].file));
       const shown = [opts.lang || T0.lang].concat(T0.lang2 || [], T0.baseLang());
+      if (T0.media.voiceSource === 'browser') for (const l of shown) if (T0.media.hasVoice(l)) return { lang: l, file: false }; // người học chọn giọng máy
       for (const l of shown) { if (okFile(l)) return { lang: l, file: true }; if (T0.media.hasVoice(l)) return { lang: l, file: false }; }
       const any = T0.readerLangs().concat(Object.keys(c)).find(okFile);
       return any ? { lang: any, file: true } : { lang: opts.lang || T0.lang, file: false };
@@ -1278,22 +1343,54 @@ body{background:var(--color-desk);color:var(--color-ink);font-family:var(--font-
         if (!text) { T0.ui.toast(T0.s('no_voice')); return Promise.resolve(false); }
         return speak(text, Object.assign({}, opts, { lang, _token: token }));
       };
-      if (!x || !audio || badFiles.has(x.file)) return fallback().finally(() => token === playToken && T0.emit('t0:playend', { clipId }));
+      const forceTts = T0.media.voiceSource === 'browser' && T0.media.hasVoice(lang);
+      if (!x || !audio || badFiles.has(x.file) || forceTts) return fallback().finally(() => token === playToken && T0.emit('t0:playend', { clipId }));
       return new Promise((resolve) => {
-        const src = T0.asset(x.file);
+        const src = blobs.get(x.file) || T0.asset(x.file);
         let done = false;
-        const finish = (ok) => { if (done) return; done = true; clearTimeout(stopTimer); audio.removeEventListener('error', onErr); audio.removeEventListener('timeupdate', onTime); if (token === playToken) { T0.media.engine = null; opts.onEnd && opts.onEnd(); T0.emit('t0:playend', { clipId }); } resolve(ok); };
-        const onErr = () => { if (done) return; done = true; badFiles.add(x.file); audio.removeEventListener('timeupdate', onTime); fallback().then(resolve); };
-        const end = (x.start || 0) + (x.dur || 0);
-        const onTime = () => { if (x.dur && audio.currentTime >= end - 0.05) { audio.pause(); finish(true); } };
+        const finish = (ok) => { if (done) return; done = true; clearTimeout(stopTimer); audio.muted = false; audio.removeEventListener('error', onErr); audio.removeEventListener('timeupdate', onTime); audio.removeEventListener('progress', reseek); if (token === playToken) { T0.media.engine = null; opts.onEnd && opts.onEnd(); T0.emit('t0:playend', { clipId }); } resolve(ok); };
+        const onErr = () => { if (done) return; done = true; audio.muted = false; badFiles.add(x.file); audio.removeEventListener('timeupdate', onTime); audio.removeEventListener('progress', reseek); fallback().then(resolve); };
+        const s0 = x.start || 0, end = s0 + (x.dur || 0);
+        /* L06 (T5, P0): lần chạm đầu file chưa đủ dữ liệu để tua (máy chủ chưa trả vùng, metadata vừa về) – trình duyệt
+         * phát từ 0 s. Giữ im lặng (muted) và tua lại tới s0 mỗi khi có thêm dữ liệu, chỉ bật tiếng khi đã đúng đoạn. */
+        let fixSeek = s0 > 0.3;
+        const reseek = () => { if (!fixSeek || done) return; if (Math.abs(audio.currentTime - s0) > 0.4) { try { audio.currentTime = s0; } catch (e) { /* */ } } };
+        const onTime = () => {
+          if (fixSeek) {
+            if (audio.currentTime < s0 - 0.4 || (x.dur && audio.currentTime > end + 0.5)) { audio.muted = true; reseek(); return; }
+            fixSeek = false; audio.muted = false; audio.removeEventListener('progress', reseek);
+            if (x.dur) { clearTimeout(stopTimer); stopTimer = setTimeout(() => { if (!done) { audio.pause(); finish(true); } }, (Math.max(0, end - audio.currentTime) / (opts.rate || T0.media.rate)) * 1000 + 1500); }
+          }
+          if (x.dur && audio.currentTime >= end - 0.05) { audio.pause(); finish(true); }
+        };
         audio.addEventListener('error', onErr, { once: true });
         audio.addEventListener('timeupdate', onTime);
+        audio.addEventListener('progress', reseek);
         audio.onended = () => finish(true);
         const abs = new URL(src, location.href).href;
         if (audio.src !== abs) audio.src = src;
         audio.playbackRate = opts.rate || T0.media.rate;
+        const seekable = () => !!(audio.seekable && audio.seekable.length && audio.seekable.end(audio.seekable.length - 1) >= s0 + 0.05);
         const start = () => {
-          try { audio.currentTime = x.start || 0; } catch (e) { /* */ }
+          pendStart = null;
+          if (token !== playToken) { finish(false); return; } // đã dừng/chuyển clip trước khi metadata về
+          try { audio.currentTime = s0; } catch (e) { /* */ }
+          /* máy chủ không cho tua (không trả Range) -> tải cả tệp thành blob: (luôn tua được), giữ trong bộ nhớ theo tệp */
+          if (fixSeek && !seekable() && !/^blob:/.test(audio.src) && window.fetch && window.URL && URL.createObjectURL) {
+            try { audio.pause(); } catch (e) { /* */ }
+            fetch(audio.src).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => {
+              const u = blobs.get(x.file) || URL.createObjectURL(b); blobs.set(x.file, u);
+              if (token !== playToken || done) return;
+              pendStart = start; audio.addEventListener('loadedmetadata', start, { once: true });
+              audio.src = u; audio.load && audio.load();
+            }).catch(() => { if (token === playToken && !done) begin(); });
+            return;
+          }
+          begin();
+        };
+        const begin = () => {
+          if (fixSeek && Math.abs(audio.currentTime - s0) <= 0.4 && audio.seekable && audio.seekable.length && audio.seekable.end(audio.seekable.length - 1) >= s0) fixSeek = false;
+          audio.muted = fixSeek;
           T0.media.engine = 'file';
           opts.onSentence && opts.onSentence(0, clipText(clipId, lang, opts));
           const p = audio.play();
@@ -1301,20 +1398,137 @@ body{background:var(--color-desk);color:var(--color-ink);font-family:var(--font-
           if (x.dur) stopTimer = setTimeout(() => { if (!done) { audio.pause(); finish(true); } }, (x.dur / (opts.rate || T0.media.rate)) * 1000 + 1500);
         };
         if (audio.readyState >= 1 && audio.src === abs) start();
-        else audio.addEventListener('loadedmetadata', start, { once: true });
+        else { pendStart = start; audio.addEventListener('loadedmetadata', start, { once: true }); }
         audio.load && audio.readyState < 1 && audio.load();
       });
     },
     stop() {
       playToken++;
       clearTimeout(stopTimer);
-      if (audio) { try { audio.pause(); } catch (e) { /* */ } }
+      if (audio) { try { audio.pause(); audio.muted = false; } catch (e) { /* */ } if (pendStart) { audio.removeEventListener('loadedmetadata', pendStart); pendStart = null; } }
       if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* */ } }
       if (badge) badge.classList.remove('on');
       T0.media.engine = null;
     },
   };
   if (window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => {});
+
+  /* ---------------- v0.12 (Sửa chung, 20/12/2026): hàng đợi nghe, trình phát mini, tốc độ/nguồn giọng, tự lưu ---------------- */
+  Object.assign(STR, {
+    speed: { uz: 'Tezlik', ru: 'Скорость', vi: 'Tốc độ' },
+    vsrc: { uz: 'Ovoz manbai', ru: 'Источник голоса', vi: 'Nguồn giọng' },
+    vsrc_file: { uz: 'Yozilgan ovoz', ru: 'Запись', vi: 'Giọng thu' },
+    vsrc_browser: { uz: 'Brauzer ovozi', ru: 'Голос браузера', vi: 'Giọng máy' },
+    q_prev: { uz: 'Oldingi', ru: 'Назад', vi: 'Câu trước' }, q_next: { uz: 'Keyingi', ru: 'Далее', vi: 'Câu sau' },
+    q_play: { uz: 'Davom etish', ru: 'Продолжить', vi: 'Tiếp tục' }, q_pause: { uz: 'Pauza', ru: 'Пауза', vi: 'Tạm dừng' },
+    q_stop: { uz: 'To‘xtatish', ru: 'Стоп', vi: 'Dừng' },
+    edit_content: { uz: 'Tahrirlash (o‘qituvchi)', ru: 'Редактировать (учитель)', vi: 'Sửa (giáo viên)' },
+    autosaved: { uz: 'Avtomatik saqlandi', ru: 'Сохранено автоматически', vi: 'Đã tự lưu nháp' },
+  });
+  /* T0.media.queue(items, {onItem(i, item), onEnd(), gap}) – phát lần lượt; item = {clip?, text?, lang?, label?, el?}.
+   * Trả bộ điều khiển {play(), pause(), toggle(), next(), prev(), stop(), at(i), state(), items, on(fn)}; phát 't0:queue' {state}.
+   * Một hàng đợi tại một thời điểm: tạo hàng đợi mới thì hàng cũ dừng. */
+  let curQueue = null, inQ = false;
+  // lượt phát khác (chạm dòng, ghim nghe…) trong lúc hàng đợi chạy -> hàng đợi tạm dừng
+  T0.on('t0:play', () => { if (curQueue && !inQ && curQueue.state().playing) curQueue.pause(); });
+  T0.media.queue = function (items, opts = {}) {
+    if (curQueue) curQueue.stop();
+    const list = (items || []).filter((x) => x && (x.clip || x.text));
+    let i = 0, playing = false, tok = 0, stopped = false;
+    const subs = [];
+    const q = {
+      items: list,
+      state: () => ({ i, n: list.length, playing, stopped, item: list[i] || null }),
+      on(fn) { subs.push(fn); return () => { const k = subs.indexOf(fn); if (k >= 0) subs.splice(k, 1); }; },
+      play() { if (stopped || !list.length) return q; playing = true; run(); return q; },
+      pause() { playing = false; tok++; T0.media.stop(); emit(); return q; },
+      toggle() { return playing ? q.pause() : q.play(); },
+      at(k) { i = Math.max(0, Math.min(list.length - 1, k)); if (playing) run(); else emit(); return q; },
+      next() { if (i < list.length - 1) q.at(i + 1); else q.stop(); return q; },
+      prev() { return q.at(i - 1); },
+      stop() { if (stopped) return q; stopped = true; playing = false; tok++; T0.media.stop(); if (curQueue === q) curQueue = null; emit(); try { opts.onEnd && opts.onEnd(); } catch (e) { console.error(e); } return q; },
+    };
+    function emit() { const st = q.state(); subs.slice().forEach((f) => { try { f(st); } catch (e) { console.error(e); } }); T0.emit('t0:queue', st); }
+    async function run() {
+      const my = ++tok;
+      const it = list[i];
+      if (!it) { q.stop(); return; }
+      emit();
+      try { opts.onItem && opts.onItem(i, it); } catch (e) { console.error(e); }
+      inQ = true;
+      const pr = it.clip ? T0.media.play(it.clip, { anyLang: !it.lang, lang: it.lang, text: it.text || undefined }) : T0.media.speak(it.text, { lang: it.lang });
+      inQ = false;
+      await pr;
+      if (my !== tok || !playing || stopped) return;
+      await new Promise((r) => setTimeout(r, opts.gap != null ? opts.gap : 350));
+      if (my !== tok || !playing || stopped) return;
+      if (i < list.length - 1) { i++; run(); } else q.stop();
+    }
+    curQueue = q;
+    return q;
+  };
+  T0.media.currentQueue = () => curQueue;
+  /* T0.ui.speechControls({compact}) – chọn tốc độ (0,5–2×, T0.media.setRate) + nguồn giọng (giọng thu / giọng máy). */
+  const RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
+  T0.ui.speechControls = function (opts = {}) {
+    injectCss();
+    const sel = el('select', { class: 't0-sc-rate', 'aria-label': T0.s('speed'), title: T0.s('speed') });
+    RATES.forEach((r) => sel.append(new Option(r + '×', String(r))));
+    const src = el('button', { class: 't0-btn t0-sc-src', type: 'button' });
+    const box = el('div', { class: 't0-sc' + (opts.compact ? ' compact' : ''), role: 'group', 'aria-label': T0.s('speed') + ' · ' + T0.s('vsrc') }, el('span', { class: 't0-sc-ic', 'aria-hidden': 'true', text: '⏱' }), sel, src);
+    const sync = () => {
+      const r = T0.media.rate || 1; sel.value = String(RATES.includes(r) ? r : 1);
+      const b = T0.media.voiceSource === 'browser';
+      src.textContent = (b ? '🤖' : '🎙') + (opts.compact ? '' : ' ' + T0.s1(b ? 'vsrc_browser' : 'vsrc_file'));
+      const tt = T0.s('vsrc') + ': ' + T0.s(b ? 'vsrc_browser' : 'vsrc_file');
+      src.title = tt; src.setAttribute('aria-label', tt); src.setAttribute('aria-pressed', String(b));
+    };
+    sel.onchange = () => T0.media.setRate(+sel.value);
+    src.onclick = () => T0.media.setVoiceSource(T0.media.voiceSource === 'browser' ? 'file' : 'browser');
+    const offs = [T0.on('t0:rate', sync), T0.on('t0:voicesource', sync), T0.on('t0:lang', sync)];
+    box._off = () => offs.forEach((f) => f());
+    sync();
+    return box;
+  };
+  /* T0.ui.miniPlayer(queue, {title}) – thanh phát nổi ở đáy: ⏮ ▶/❚❚ ⏭ ■ + nhãn mục đang đọc + tốc độ. Tự gỡ khi hàng đợi dừng. */
+  let mini = null;
+  T0.ui.miniPlayer = function (q, opts = {}) {
+    injectCss();
+    if (mini) mini.remove();
+    const lab = el('span', { class: 't0-mini-l', 'aria-live': 'polite' });
+    const ttl = el('b', { class: 't0-mini-t', text: opts.title || '' });
+    const bt = (k, tx, fn) => el('button', { class: 't0-btn ghost', type: 'button', 'aria-label': T0.s1(k), title: T0.s1(k), onclick: fn, text: tx });
+    const pp = bt('q_pause', '❚❚', () => q.toggle());
+    const bar = el('div', { class: 't0-mini', 'data-t0-bottom-bar': '', role: 'region', 'aria-label': opts.title || T0.s1('q_play') },
+      el('div', { class: 't0-mini-i' }, ttl, lab),
+      el('div', { class: 't0-mini-c' }, bt('q_prev', '⏮', () => q.prev()), pp, bt('q_next', '⏭', () => q.next()), bt('q_stop', '■', () => q.stop()), T0.ui.speechControls({ compact: true })));
+    document.body.append(bar);
+    document.body.classList.add('t0-mini-on');
+    mini = bar;
+    const draw = (st) => {
+      if (st.stopped) { off(); const sc = bar.querySelector('.t0-sc'); if (sc && sc._off) sc._off(); bar.remove(); if (mini === bar) { mini = null; document.body.classList.remove('t0-mini-on'); } return; }
+      pp.textContent = st.playing ? '❚❚' : '▶'; pp.setAttribute('aria-label', T0.s1(st.playing ? 'q_pause' : 'q_play'));
+      const it = st.item || {};
+      lab.textContent = (st.i + 1) + ' / ' + st.n + (it.label ? ' · ' + String(it.label).slice(0, 90) : '');
+    };
+    const off = q.on(draw);
+    draw(q.state());
+    return bar;
+  };
+  /* T0.store.autosave(key, getValue, {delay}) – ghi T0.store 'draft:<key>' sau khi ngừng gõ; phát 't0:autosaved' {key}.
+   * Trả {touch() (gọi khi có thay đổi), flush(), stop(), get(), clear()}. */
+  T0.store.autosave = function (key, getValue, opts = {}) {
+    const k = 'draft:' + key; let tm = null, dead = false;
+    const flush = () => { clearTimeout(tm); tm = null; if (dead) return; let v; try { v = getValue(); } catch (e) { return; } T0.store.set(k, { v, t: Date.now() }); T0.emit('t0:autosaved', { key }); };
+    const onHide = () => { if (tm) flush(); };
+    window.addEventListener('pagehide', onHide);
+    return {
+      touch() { if (dead) return; clearTimeout(tm); tm = setTimeout(flush, opts.delay != null ? opts.delay : 700); },
+      flush, get: () => { const d = T0.store.get(k, null); return d && typeof d === 'object' && 'v' in d ? d.v : null; },
+      clear() { clearTimeout(tm); tm = null; T0.store.remove(k); },
+      stop() { if (tm) flush(); dead = true; window.removeEventListener('pagehide', onHide); },
+    };
+  };
 
   /* ---------------- gia sư ---------------- */
   function renderTpl(tpl, params, depth = 0) {
@@ -5151,6 +5365,16 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
   function baseHref() {
     try { return new URL(T0.asset('x'), location.href).href.replace(/x$/, ''); } catch (e) { return ''; }
   }
+  /* L07 (T5): chữ song ngữ như bản cũ – S.text của engine cũ: 'uz' | 'vi' | 'ru' | 'both' (uz+vi) | 'bothru' (uz+ru).
+   * Theo T0.shownLangs(): đang hiện kèm dòng gốc uz (T0.dual) và đọc vi/ru -> both/bothru. */
+  function textMode() {
+    const sh = T0.shownLangs ? T0.shownLangs() : [T0.lang];
+    const base = T0.baseLang ? T0.baseLang() : 'uz';
+    const tr = sh.find((l) => l !== base) || null;
+    if (base === 'uz' && sh.includes('uz') && tr) return tr === 'ru' ? 'bothru' : 'both';
+    return T0.lang;
+  }
+  const isTeacher = () => !!(T0.classroom && T0.classroom.isTeacher && T0.classroom.isTeacher());
   const safe = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
   // Mã chạy TRONG iframe. Nhận cấu hình từ <script type="application/json" id="cfg">.
@@ -5160,7 +5384,7 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
   var app=document.getElementById('app'), raf=0, t0=0;
   function post(){ try{ parent.postMessage({t0lg:cfg.id,h:Math.ceil(Math.max(app.scrollHeight,app.getBoundingClientRect().height))+8},'*'); }catch(e){} }
   function run(){
-    cancelAnimationFrame(raf); S.text=cfg.lang; S.audio=cfg.lang; document.documentElement.lang=cfg.lang;
+    cancelAnimationFrame(raf); S.text=cfg.text||cfg.lang; S.audio=cfg.lang; document.documentElement.lang=cfg.lang;
     document.documentElement.setAttribute('data-theme',cfg.theme);
     if(cfg.mode==='act'){ var f=ACT[cfg.entry.slice(4)]; app.innerHTML=''; if(f) f(app); else app.textContent='?'+cfg.entry; post(); return; }
     var m=/^VIDEOS\\.(\\w+)\\.scenes\\[(\\d+)\\]/.exec(cfg.entry), v=window.VIDEOS[m[1]], sc=v&&v.scenes[+m[2]];
@@ -5173,7 +5397,7 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
     else { t0=performance.now(); raf=requestAnimationFrame(fr); }
     app.onclick=function(){ if(!still){ cancelAnimationFrame(raf); t0=performance.now(); raf=requestAnimationFrame(fr); } };
   }
-  addEventListener('message',function(e){ var d=e.data||{}; if(d.t0lg!==cfg.id) return; if(d.lang) cfg.lang=d.lang; if(d.theme) cfg.theme=d.theme; run(); });
+  addEventListener('message',function(e){ var d=e.data||{}; if(d.t0lg!==cfg.id) return; if(d.lang) cfg.lang=d.lang; if(d.text) cfg.text=d.text; if(d.theme) cfg.theme=d.theme; run(); });
   if(window.ResizeObserver) new ResizeObserver(post).observe(app);
   new MutationObserver(function(){ setTimeout(post,30); }).observe(app,{childList:true,subtree:true,attributes:true});
   addEventListener('load',post);
@@ -5191,7 +5415,7 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
       el.append(box); return { unmount() { box.remove(); } };
     }
     const id = 'lg' + (++seq) + '_' + Date.now().toString(36);
-    const cfg = { id, mode: r.mode, entry: r.entry, lang: T0.lang, theme: theme(), min: opts.min || params.min || 0 };
+    const cfg = { id, mode: r.mode, entry: r.entry, lang: T0.lang, text: textMode(), theme: theme(), min: opts.min || params.min || 0 };
     const ru = Object.assign({}, B.ru, ruPairs(params));
     const doc = '<!doctype html><html lang="' + T0.lang + '" data-theme="' + cfg.theme + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
       + '<base href="' + baseHref().replace(/"/g, '&quot;') + '"><style>' + B.css
@@ -5206,15 +5430,18 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
     fr.setAttribute('title', String(params.code_ref));
     fr.srcdoc = doc;
     wrap.append(fr);
-    if (r.mode === 'act') wrap.append(T0.ui.el('span', { class: 't0lg-flag', text: T0.t(UI.flag) }));
+    // M05 (T5): nhãn "Mã cũ (tạm)" chỉ hiện cho giáo viên
+    const flag = r.mode === 'act' ? T0.ui.el('span', { class: 't0lg-flag', text: T0.t(UI.flag), hidden: !isTeacher() }) : null;
+    if (flag) wrap.append(flag);
+    const offT = T0.on('t0:teacher', () => { if (flag) flag.hidden = !isTeacher(); });
     el.append(wrap);
     const onMsg = (e) => { if (e.source !== fr.contentWindow || !e.data || e.data.t0lg !== id) return; if (r.mode === 'act' && e.data.h > 0) fr.style.height = (e.data.h + 4) + 'px'; };
     window.addEventListener('message', onMsg);
     const send = (o) => { try { fr.contentWindow && fr.contentWindow.postMessage(Object.assign({ t0lg: id }, o), '*'); } catch (e) {} };
-    const offLang = T0.on('t0:lang', () => { send({ lang: T0.lang }); const f = wrap.querySelector('.t0lg-flag'); if (f) f.textContent = T0.t(UI.flag); });
+    const offLang = T0.on('t0:lang', () => { send({ lang: T0.lang, text: textMode() }); const f = wrap.querySelector('.t0lg-flag'); if (f) f.textContent = T0.t(UI.flag); });
     const mo = new MutationObserver(() => send({ theme: theme() }));
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return { unmount() { window.removeEventListener('message', onMsg); offLang(); mo.disconnect(); wrap.remove(); }, frame: fr };
+    return { unmount() { window.removeEventListener('message', onMsg); offLang(); offT(); mo.disconnect(); wrap.remove(); }, frame: fr };
   }
 
   T0.legacy = { has, mount, parseRef, kinds: KINDS.slice() };
@@ -5378,7 +5605,7 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
     if (!isFinite(n)) return '—';
     const neg = n < 0; n = Math.abs(n);
     const [i, f] = String(+n.toFixed(6)).split('.');
-    const sep = T0.lang === 'vi' ? '.' : ' ';
+    const sep = '\u202F'; // M5 M01: nhóm nghìn bằng khoảng trắng hẹp không ngắt như sách in (325 146), mọi ngôn ngữ
     return (neg ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, sep) + (f ? ',' + f : '');
   }
   function frac(n, d) {
@@ -5749,14 +5976,24 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
 .sp-real video{display:block;width:100%;max-height:70vh;border-radius:var(--radius-md,10px);background:#000}
 .sp-real .sp-link{padding:26px 14px;text-align:center;border-radius:var(--radius-md,10px);background:var(--color-surface-2)}
 .sp.is-real .sp-anim{display:none}
-.sp:not(.is-real) .sp-real{display:none}`;
+.sp:not(.is-real) .sp-real{display:none}
+.sp-ctl2{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sp-ctl2 .t0-btn{min-height:36px;min-width:40px;padding:0 10px;font-size:var(--text-sm,14px);flex:none}
+.sp-ctl2 .sp-cc[aria-pressed="false"]{opacity:.55;text-decoration:line-through}
+.sp-time{margin-left:auto;font-size:var(--text-sm,14px);font-variant-numeric:tabular-nums;color:var(--color-ink-2);white-space:nowrap}
+.sp.no-cc .sp-nar{display:none}
+.sp:fullscreen{background:var(--color-surface);padding:16px;overflow:auto}
+.sp:fullscreen .sp-stage{min-height:50vh}`;
   function css() { if (!document.getElementById('sp-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'sp-css', textContent: CSS })); }
   const L = {
     anim: { uz: 'Animatsiya', ru: 'Анимация', vi: 'Hoạt hình' }, play: { uz: 'Ijro', ru: 'Пуск', vi: 'Phát' }, pause: { uz: 'To‘xtatish', ru: 'Пауза', vi: 'Dừng' },
     prev: { uz: 'Oldingi', ru: 'Назад', vi: 'Trước' }, next: { uz: 'Keyingi', ru: 'Далее', vi: 'Tiếp' }, snd: { uz: 'Ovoz', ru: 'Озвучка', vi: 'Giọng đọc' },
     open: { uz: 'Videoni ochish', ru: 'Открыть видео', vi: 'Mở video' }, replace: { uz: 'Videoni almashtirish', ru: 'Заменить видео', vi: 'Thay video' },
     scene: { uz: 'Sahna', ru: 'Сцена', vi: 'Cảnh' },
+    cc: { uz: 'Subtitrlar', ru: 'Субтитры', vi: 'Phụ đề' }, fs: { uz: 'To‘liq ekran', ru: 'Во весь экран', vi: 'Toàn màn hình' },
+    dur: { uz: 'Davomiylik', ru: 'Длительность', vi: 'Thời lượng' },
   };
+  const mmss = (ms) => { const t = Math.max(0, Math.round(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
   const tu = (o) => (T0.tUI ? T0.tUI(o) : T0.t(o));
   const bi = (o, opts) => (T0.ui.bi ? T0.ui.bi(o, opts) : T0.ui.el('div', { text: T0.t(o) }));
 
@@ -5789,7 +6026,16 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
       v.scenes.forEach((_, j) => dots.append(E('button', { type: 'button', onclick: () => go(j) }, String(j + 1))));
       const realBox = E('div', { class: 'sp-real' });
       const formBox = E('div', { class: 'sp-form' });
-      const animBox = E('div', { class: 'sp-anim' }, title, stage, nar, E('div', { class: 'sp-ctl' }, prev, play, next, mute, prog, num), dots);
+      /* V01 (B5): phụ đề bật/tắt (nhớ theo cuốn 'cc'), tốc độ + nguồn giọng (T0.ui.speechControls), toàn màn hình, thời lượng */
+      let cc = T0.store.get('cc', true) !== false;
+      const ccB = E('button', { class: 't0-btn sp-cc', type: 'button', text: 'CC' });
+      const fsB = E('button', { class: 't0-btn sp-fs', type: 'button', text: '⛶' });
+      const time = E('span', { class: 'sp-time' });
+      const canFs = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+      fsB.hidden = !canFs;
+      const sc = T0.ui.speechControls ? T0.ui.speechControls({ compact: true }) : null;
+      const ctl2 = E('div', { class: 'sp-ctl2' }, ccB, sc, fsB, time);
+      const animBox = E('div', { class: 'sp-anim' }, title, stage, nar, E('div', { class: 'sp-ctl' }, prev, play, next, mute, prog, num), ctl2, dots);
       root.append(vm, realBox, animBox, formBox);
 
       function labels() {
@@ -5799,8 +6045,26 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
         play.textContent = playing ? '❚❚' : '▶';
         play.setAttribute('aria-label', T0.t(playing ? L.pause : L.play));
         prog.setAttribute('aria-label', T0.t(L.scene));
+        ccB.setAttribute('aria-pressed', String(cc)); ccB.title = tu(L.cc); ccB.setAttribute('aria-label', tu(L.cc));
+        fsB.title = tu(L.fs); fsB.setAttribute('aria-label', tu(L.fs));
+        root.classList.toggle('no-cc', !cc);
       }
-      function setBar(frac) { fill.style.width = (Math.min(1, (i + Math.max(0, Math.min(1, frac))) / n) * 100).toFixed(2) + '%'; }
+      // thời lượng ước tính của từng cảnh (clip thu sẵn / ước lượng theo chữ, ≥ min_seconds), theo tốc độ đang chọn
+      function sceneMs(k) {
+        const sc = v.scenes[k], nr = sc.narration || {}, rate = T0.media.rate || 1;
+        const pk = nr.audio_ref && T0.media.pickLang ? T0.media.pickLang(nr.audio_ref) : null;
+        const clip = pk && pk.file && T0.media.clipDur ? (T0.media.clipDur(nr.audio_ref, pk.lang) || 0) * 1000 / rate : 0;
+        const est = (T0.media.estimate ? T0.media.estimate(T0.t(nr)) : 6500) / (clip ? 1 : rate);
+        return Math.max((sc.min_seconds || 0) * 1000, clip ? clip + 700 : est);
+      }
+      function setTime(frac) {
+        let tot = 0, before = 0;
+        for (let k = 0; k < n; k++) { const ms = sceneMs(k); if (k < i) before += ms; tot += ms; }
+        const now = before + sceneMs(i) * Math.max(0, Math.min(1, frac || 0));
+        time.textContent = mmss(now) + ' / ' + mmss(tot);
+        time.title = tu(L.dur);
+      }
+      function setBar(frac) { setTime(frac); fill.style.width = (Math.min(1, (i + Math.max(0, Math.min(1, frac))) / n) * 100).toFixed(2) + '%'; }
       function render() {
         const sc = v.scenes[i];
         title.innerHTML = ''; title.append(bi(sc.title || v.title, { tags: false }));
@@ -5889,6 +6153,13 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
       };
       prev.onclick = () => go(i - 1); next.onclick = () => go(i + 1);
       mute.onclick = () => { snd = !snd; T0.store.set('snd', snd); labels(); if (playing) { setPlaying(false); setPlaying(true); runScene(); } };
+      ccB.onclick = () => { cc = !cc; T0.store.set('cc', cc); labels(); fitSoon(); };
+      fsB.onclick = () => {
+        const d = document;
+        if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+        else { const f = root.requestFullscreen || root.webkitRequestFullscreen; if (f) Promise.resolve(f.call(root)).catch(() => {}); }
+      };
+      const offR = T0.on('t0:rate', () => { setBar(0); const vd = realBox.querySelector('video'); if (vd) vd.playbackRate = T0.media.rate || 1; if (playing) { setPlaying(false); setPlaying(true); runScene(); } });
       prog.onclick = (e) => { const r = prog.getBoundingClientRect(); go(Math.floor(((e.clientX - r.left) / Math.max(1, r.width)) * n)); };
       prog.onkeydown = (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); } };
 
@@ -5914,7 +6185,8 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
       }
       function syncReal() {
         const a = avail();
-        const teacher = !!(C() && C().isTeacher && C().isTeacher() && C().mediaForm);
+        const FF = (T0.features && T0.features.features) || {};
+        const teacher = !!(C() && C().isTeacher && C().isTeacher() && C().mediaForm) && FF.teacher_media_replace !== false; // M5 V07: cờ tắt thì không có "Thay video" 
         if (mode == null || (mode !== 'anim' && !a.includes(mode))) mode = prefMode(a);
         vm.innerHTML = '';
         if (a.length) {
@@ -5947,7 +6219,7 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
       const auto = params.autoplay != null ? !!params.autoplay : !!el.closest('.t0-modal');
       if (auto && !root.classList.contains('is-real')) { setPlaying(true); runScene(); } else labels();
       return {
-        unmount() { dead = true; fitT.forEach(clearTimeout); window.removeEventListener('resize', onRz); setPlaying(false); off(); offM(); const vd = realBox.querySelector('video'); if (vd) vd.pause(); visual && visual.unmount && visual.unmount(); root.remove(); },
+        unmount() { dead = true; fitT.forEach(clearTimeout); window.removeEventListener('resize', onRz); setPlaying(false); off(); offM(); offR(); if (sc && sc._off) sc._off(); const vd = realBox.querySelector('video'); if (vd) vd.pause(); visual && visual.unmount && visual.unmount(); root.remove(); },
         show: (k) => go(k), play: () => { if (!playing) play.click(); }, pause: () => setPlaying(false),
         state: () => ({ i, n, playing, snd, mode, dur }),
       };
@@ -6313,11 +6585,22 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
 .sd-ctl{display:flex;gap:var(--space-2,8px);align-items:center;flex-wrap:wrap}
 .sd-ctl .t0-btn{min-width:var(--touch-min,44px);min-height:var(--touch-min,44px)}
 .sd-prog{flex:1 1 80px;height:6px;border-radius:3px;background:var(--color-line);overflow:hidden;min-width:60px}.sd-prog i{display:block;height:100%;width:0;background:var(--color-accent);transition:width .3s}
-.sd-n{font-weight:700;font-size:var(--text-sm,14px);font-variant-numeric:tabular-nums}`;
+.sd-n{font-weight:700;font-size:var(--text-sm,14px);font-variant-numeric:tabular-nums}
+.sd-cap .t0-bi{flex:1}
+.sd-vm{display:flex;gap:6px;flex-wrap:wrap}
+.sd-vm:empty{display:none}
+.sd-vm .t0-btn{min-height:36px;font-size:var(--text-sm,14px);padding:0 12px}
+.sd-vm .t0-btn[aria-pressed="true"]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+.sd-real video{display:block;width:100%;max-height:70vh;border-radius:var(--radius-md,10px);background:#000}
+.sd-real .sd-link{padding:26px 14px;text-align:center;border-radius:var(--radius-md,10px);background:var(--color-surface-2)}
+.sd.is-real>.dscr,.sd.is-real>.sd-cap,.sd.is-real>.sd-ctl{display:none}
+.sd:not(.is-real)>.sd-real{display:none}`;
   function css() { if (!document.getElementById('sd-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'sd-css', textContent: STYLE })); }
   const Lb = {
     restart: { uz: 'Boshidan', ru: 'С начала', vi: 'Về đầu' }, prev: { uz: 'Oldingi qadam', ru: 'Предыдущий шаг', vi: 'Bước trước' }, next: { uz: 'Keyingi qadam', ru: 'Следующий шаг', vi: 'Bước sau' },
     play: { uz: 'Ijro', ru: 'Пуск', vi: 'Phát' }, pause: { uz: 'To‘xtatish', ru: 'Пауза', vi: 'Dừng' }, sound: { uz: 'Ovoz', ru: 'Звук', vi: 'Tiếng' },
+    demo: { uz: 'Namoyish', ru: 'Демонстрация', vi: 'Demo' }, replace: { uz: 'Videoga almashtirish', ru: 'Заменить видео', vi: 'Thay bằng video' },
+    open: { uz: 'Videoni ochish', ru: 'Открыть видео', vi: 'Mở video' },
     left: { uz: 'Chap', ru: 'Левая', vi: 'Trái' }, right: { uz: 'O‘ng', ru: 'Правая', vi: 'Phải' }, nostage: { uz: 'Ekran namunasi topilmadi', ru: 'Шаблон экрана не найден', vi: 'Không tìm thấy mẫu màn hình' },
   };
   const COL = { events: '#C99700', motion: '#3D74D9', looks: '#7A52D6', sound: '#B845B8', control: '#D98A00', sensing: '#2C96C2', pen: '#0E9A6C', operators: '#3F9E3F', variables: '#D9741A' };
@@ -6509,7 +6792,7 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
       el.append(root);
       if (!S) { root.append(E('div', { class: 't0-unsupported', text: T0.t(Lb.nostage) + ': ' + (D.stage || D.stage_template_ref || '?') })); return { unmount() { root.remove(); } }; }
       const scr = E('div', { class: 'dscr', role: 'img' });
-      const cap = E('p', { class: 'sd-cap', 'aria-live': 'polite' });
+      const cap = E('div', { class: 'sd-cap', 'aria-live': 'polite' });
       const bR = E('button', { class: 't0-btn', type: 'button' }, '⟲');
       const bP = E('button', { class: 't0-btn', type: 'button' }, '‹');
       const bPl = E('button', { class: 't0-btn primary', type: 'button' });
@@ -6538,7 +6821,8 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
       function showCap(k) {
         const c = capOf(k); cap.innerHTML = '';
         if (c == null) return;
-        cap.append(E('span', { class: 'sd-no', text: String(caps.indexOf(c) + 1) }), E('span', { text: tx(steps[c].t) }));
+        const t = steps[c].t; // L08 (I5): phụ đề song ngữ theo T0.shownLangs
+        cap.append(E('span', { class: 'sd-no', text: String(caps.indexOf(c) + 1) }), t && typeof t === 'object' && T0.ui.bi ? T0.ui.bi(t) : E('span', { text: tx(t) }));
       }
       function stopAll() { token++; eng.cancel(); T0.media.stop(); }
       async function goto(k) {
@@ -6584,9 +6868,51 @@ textarea.exc-in{width:100%;min-height:88px;padding:8px 10px;line-height:var(--lh
       bP.onclick = () => { const cur = capOf(Math.max(0, i)); const pv = caps.filter((x) => x < cur).pop(); seg(pv == null ? 0 : pv); };
       bS.onclick = () => { snd = !snd; T0.store.set('sd:snd', snd); if (!snd) T0.media.stop(); ui(); };
       const off = T0.on('t0:lang', () => { const was = playing; const at = Math.max(0, i + 1); playing = false; goto(at).then(() => { if (was) play(); }); });
-      goto(0).then(() => { if (D.autoplay) play(); });
+      /* T01 (I5): video thật của GV thay demo – dùng chung T0.classroom.mediaFor/mediaAvail/mediaForm như scene_player
+       * (db media/<id sim>); cờ teacher_media_replace. */
+      const vid = sim && sim.id;
+      const C = () => T0.classroom || null;
+      const vm = E('div', { class: 'sd-vm' }), realBox = E('div', { class: 'sd-real' }), formBox = E('div', { class: 'sd-form' });
+      root.prepend(vm); root.append(realBox, formBox);
+      let mode = null, realKey = '', formOpen = false;
+      const LN = (l) => (l === 'all' ? T0.LANGS.map((x) => x.toUpperCase()).join('·') : l.toUpperCase());
+      function avail() { try { const c = C(); if (!vid || !c || !c.mediaAvail) return []; const a = c.mediaAvail(vid) || []; if (a.length) return a; const m = c.mediaFor && c.mediaFor(vid); return m && m.src ? [m.lang || 'all'] : []; } catch (e) { return []; } }
+      function syncReal() {
+        if (!vid) return;
+        const FF = (T0.features && T0.features.features) || {};
+        const a = avail();
+        const teacher = !!(C() && C().isTeacher && C().isTeacher() && C().mediaForm) && FF.teacher_media_replace === true;
+        if (mode == null || (mode !== 'demo' && !a.includes(mode))) { const p = T0.store.get('vpref', null); mode = p === 'anim' ? 'demo' : [T0.lang, T0.lang2, 'all'].find((l) => l && a.includes(l)) || a[0] || 'demo'; }
+        vm.innerHTML = '';
+        if (a.length) {
+          a.forEach((l) => vm.append(E('button', { class: 't0-btn', type: 'button', 'aria-pressed': String(mode === l), onclick: () => { mode = l; syncReal(); } }, '▶ ' + LN(l))));
+          vm.append(E('button', { class: 't0-btn', type: 'button', 'aria-pressed': String(mode === 'demo'), onclick: () => { mode = 'demo'; syncReal(); } }, '🖱 ' + T0.t(Lb.demo)));
+        }
+        if (teacher) vm.append(E('button', { class: 't0-btn', type: 'button', 'data-vm': 'edit', 'aria-expanded': String(formOpen), onclick: toggleForm }, '🎬 ' + T0.t(Lb.replace)));
+        const on = mode !== 'demo' && a.includes(mode);
+        root.classList.toggle('is-real', on);
+        if (on) {
+          if (playing) setPlaying(false);
+          const m = C().mediaFor(vid, mode); const key = mode + '|' + (m && m.src);
+          if (key !== realKey) {
+            realKey = key; realBox.innerHTML = '';
+            if (m && m.src) realBox.append(m.direct === false ? E('div', { class: 'sd-link' }, E('a', { class: 't0-btn primary', href: m.src, target: '_blank', rel: 'noopener' }, '▶ ' + T0.t(Lb.open))) : E('video', { src: m.src, controls: true, playsinline: true, preload: 'metadata' }));
+          }
+        } else { realKey = ''; const vd = realBox.querySelector('video'); if (vd) vd.pause(); realBox.innerHTML = ''; }
+      }
+      function toggleForm() {
+        formOpen = !formOpen; formBox.innerHTML = '';
+        if (formOpen) formBox.append(C().mediaForm(vid, { lang: mode && mode !== 'demo' ? mode : T0.lang, onDone: (l) => { formOpen = false; formBox.innerHTML = ''; mode = l || null; syncReal(); } }));
+        syncReal();
+      }
+      const offM = T0.on('t0:mediaoverride', syncReal), offT = T0.on('t0:teacher', syncReal);
+      syncReal();
+      // D01 (I5): tự chạy khi mở trong hộp (từ ghim) hoặc khi bên gọi truyền {autoplay:true}; params.autoplay=false thì không
+      const auto = ctx && ctx.autoplay != null ? !!ctx.autoplay : D.autoplay != null ? !!D.autoplay : !!el.closest('.t0-modal');
+      goto(0).then(() => { if (auto && !root.classList.contains('is-real') && root.isConnected) play(); });
       return {
-        unmount() { playing = false; stopAll(); off(); root.remove(); },
+        unmount() { playing = false; stopAll(); off(); offM(); offT(); const vd = realBox.querySelector('video'); if (vd) vd.pause(); root.remove(); },
+        get playing() { return playing; },
         /* cho kiểm tra tự động */
         goto, get index() { return i; }, steps: steps.length, captions: caps.length,
       };
@@ -8103,6 +8429,7 @@ window.T0_SIM_PRESETS["sim.screen_demo"] = {"desk":{"bg":"desk","els":[{"id":"ic
         if (!st.teacher && cfg().detect.includes('user.canEdit')) { try { st.teacher = !!(await user.canEdit()); } catch (e) { /* */ } }
       }
       if (cfg().detect.includes('window.__TEACH') && window.__TEACH) st.teacher = true;
+      if (st.teacher) T0.emit('t0:teacher', { teacher: true });
       if (!st.db) return;
       st.connected = true;
       // hw/: đăng ký một lần cho mỗi cuốn
@@ -8110,6 +8437,12 @@ window.T0_SIM_PRESETS["sim.screen_demo"] = {"desk":{"bg":"desk","els":[{"id":"ic
         if (st !== state) return;
         const h = {}; q.docs.forEach((d) => { h[d.id] = d.data(); });
         st.hw = h; T0.store.set('cls:hw', h); T0.emit('t0:hw', { hw: h }); renderBar(); refreshButton();
+      }, () => {}));
+      // edit/: GV sửa câu hỏi/khối (T01)
+      st.unsub.push(st.db.collection('edit').onSnapshot((q) => {
+        if (st !== state) return;
+        const m = {}; q.docs.forEach((d) => { m[d.id.replace(/~([0-9a-f]{2})/g, (x, h) => String.fromCharCode(parseInt(h, 16)))] = d.data(); });
+        applyAll(m);
       }, () => {}));
       // media/: video thật GV gắn
       st.unsub.push(st.db.collection(cfg().media).onSnapshot((q) => {
@@ -8154,6 +8487,10 @@ window.T0_SIM_PRESETS["sim.screen_demo"] = {"desk":{"bg":"desk","els":[{"id":"ic
 .t0c-vform{display:grid;gap:8px;margin-top:var(--space-2,8px);padding:var(--space-3,12px);border:1px dashed var(--color-line);border-radius:var(--radius-md,10px);background:var(--color-surface-2)}
 .t0c-vform .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .t0c-vform .r .t0c-in{flex:1 1 200px}
+.t0c-edit{display:grid;gap:6px}
+.t0c-edit .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.t0c-edrow{display:flex;align-items:center;gap:8px;font-weight:600;min-height:var(--touch-min,44px)}
+.t0c-edrow input{width:22px;height:22px}
 .t0c-in{font:inherit;font-size:var(--text-ui,15px);min-height:var(--touch-min,44px);padding:6px 10px;border:1px solid var(--color-line);border-radius:var(--radius-sm,8px);background:var(--color-surface);color:var(--color-ink);min-width:0;max-width:100%;box-sizing:border-box}
 textarea.t0c-in{width:100%}
 .t0c-vtw{overflow-x:auto;margin-top:var(--space-3,12px)}
@@ -8691,10 +9028,165 @@ body.t0c-has-bar .t0c-fab{display:none}
   C.syncMediaButton = syncMgrBtn;
   T0.on('t0:mediaoverride', () => syncMgrBtn());
 
+
+  /* ---------------- v0.12 (Sửa chung): GV sửa nội dung (A5/B5 T01) + xuất bài làm (T5 W06) ----------------
+   * db edit/<id> = {hidden?:bool, set:{'<đường dẫn>': giá trị}, by, ts} – chỉ GV ghi (quy tắc 'edit' đã có trong dbRules).
+   * Đường dẫn trong đối tượng: 'prompt.vi', 'items.0.answer', 'options.2.uz'… Áp vào T0.book trong bộ nhớ (giữ bản gốc ở _orig)
+   * khi nạp và mỗi lần db đổi; phát 't0:contentedit' {id}. Không có db: lưu ở trình duyệt (t0:<book>:cls:edit).
+   * API: C.canEdit(), C.editBlock(id|đối tượng), C.edits(), C.exportWork({format}) ; sự kiện 't0:teacher' khi biết là GV. */
+  const ES = {
+    edit: { uz: 'Tahrirlash', ru: 'Редактирование', vi: 'Sửa nội dung' },
+    hide: { uz: 'O‘quvchilardan yashirish', ru: 'Скрыть от учеников', vi: 'Ẩn với học sinh' },
+    restore: { uz: 'Asl holiga qaytarish', ru: 'Вернуть исходное', vi: 'Khôi phục bản gốc' },
+    lang_note: { uz: 'Tahrir tili', ru: 'Язык правки', vi: 'Đang sửa tiếng' },
+    local: { uz: 'Faqat shu brauzerda saqlanadi (db yo‘q)', ru: 'Сохраняется только в этом браузере (нет db)', vi: 'Chỉ lưu ở trình duyệt này (chưa có db)' },
+    exp: { uz: 'Ishlarni yuklab olish', ru: 'Скачать работы', vi: 'Tải bài làm về máy' },
+    exp_none: { uz: 'Hali javoblar yo‘q', ru: 'Ответов пока нет', vi: 'Chưa có bài làm nào' },
+    exp_done: { uz: 'Fayl tayyor', ru: 'Файл готов', vi: 'Đã tạo tệp' },
+    answer: { uz: 'Javob', ru: 'Ответ', vi: 'Đáp án' }, hint: { uz: 'Ishora', ru: 'Подсказка', vi: 'Gợi ý' },
+    result: { uz: 'Natija', ru: 'Результат', vi: 'Kết quả' }, date: { uz: 'Sana', ru: 'Дата', vi: 'Ngày' },
+  };
+  const es = (k) => (T0.tUI ? T0.tUI(ES[k]) : T0.t(ES[k]));
+  C.canEdit = () => !!(state && state.teacher);
+  const EDIT_KEYS = ['title', 'prompt', 'question', 'text', 'paras', 'items', 'options', 'answer', 'hint', 'hints', 'explain', 'feedback', 'caption', 'body', 'lines', 'need', 'steps', 'statement', 'label'];
+  const isI18n = (o) => o && typeof o === 'object' && !Array.isArray(o) && T0.LANGS.some((l) => typeof o[l] === 'string');
+  function editTarget(x) {
+    if (x && typeof x === 'object') return { id: x.id, obj: x, kind: x.kind ? 'exercise' : 'block' };
+    const ex = T0.find('exercise', x); if (ex) return { id: x, obj: ex, kind: 'exercise' };
+    const fb = T0.blocks && T0.blocks.findBlock && T0.blocks.findBlock(x); if (fb) return { id: x, obj: fb.block || fb, kind: 'block' };
+    const fig = T0.find('figure', x); if (fig) return { id: x, obj: fig, kind: 'figure' };
+    return null;
+  }
+  // các trường chữ sửa được: [{path, label, value, multi}] – chuỗi i18n sửa theo ngôn ngữ đang đọc, chuỗi trơn sửa thẳng
+  function editFields(obj, lang) {
+    const out = [];
+    const walk = (v, path, label, depth) => {
+      if (out.length >= 60 || v == null || depth > 4) return;
+      if (isI18n(v)) { out.push({ path: path + '.' + lang, label, value: v[lang] != null ? v[lang] : '', multi: String(v[lang] || v.uz || '').length > 70 }); return; }
+      if (typeof v === 'string' || typeof v === 'number') { if (/answer|label|hint/.test(path)) out.push({ path, label, value: String(v), multi: false }); return; }
+      if (Array.isArray(v)) { v.forEach((x, i) => walk(x, path + '.' + i, label + ' ' + (i + 1), depth + 1)); return; }
+      if (typeof v === 'object') EDIT_KEYS.forEach((k) => { if (k in v) walk(v[k], path ? path + '.' + k : k, (label ? label + ' · ' : '') + k, depth + 1); });
+    };
+    EDIT_KEYS.forEach((k) => { if (k in obj) walk(obj[k], k, k, 0); });
+    if (Number.isInteger(obj.correct)) out.push({ path: 'correct', label: 'correct (0…)', value: String(obj.correct), multi: false });
+    (obj.items || []).forEach((it, i) => { if (it && Number.isInteger(it.correct)) out.push({ path: 'items.' + i + '.correct', label: 'items ' + (i + 1) + ' · correct (0…)', value: String(it.correct), multi: false }); });
+    return out;
+  }
+  function getPath(o, path) { return path.split('.').reduce((a, k) => (a == null ? undefined : a[k]), o); }
+  function setPath(o, path, val) {
+    const ks = path.split('.'); let a = o;
+    for (let i = 0; i < ks.length - 1; i++) { if (a[ks[i]] == null) a[ks[i]] = /^\d+$/.test(ks[i + 1]) ? [] : {}; a = a[ks[i]]; }
+    const last = ks[ks.length - 1];
+    a[last] = typeof a[last] === 'number' && /^-?\d+$/.test(val) ? +val : val;
+  }
+  const editKey = () => 't0:' + ((T0.book && T0.book.book_id) || '_') + ':cls:edit';
+  function localEdits() { try { return JSON.parse(localStorage.getItem(editKey()) || '{}') || {}; } catch (e) { return {}; } }
+  function applyEdit(id, e) {
+    const tg = editTarget(id); if (!tg) return;
+    const o = tg.obj; o._orig = o._orig || {};
+    // trả lại bản gốc các đường dẫn đã sửa trước đó
+    Object.keys(o._orig).forEach((p) => { if (!e || !e.set || !(p in e.set)) { setPath(o, p, o._orig[p]); delete o._orig[p]; } });
+    if (e && e.set) Object.entries(e.set).forEach(([p, v]) => { if (!(p in o._orig)) o._orig[p] = getPath(o, p); setPath(o, p, v); });
+    o._hidden = !!(e && e.hidden);
+    T0.emit('t0:contentedit', { id });
+  }
+  function applyAll(map) {
+    const prev = state.edits || {};
+    state.edits = map || {};
+    new Set(Object.keys(prev).concat(Object.keys(state.edits))).forEach((id) => { if (JSON.stringify(prev[id]) !== JSON.stringify(state.edits[id])) applyEdit(id, state.edits[id]); });
+  }
+  C.edits = () => (state && state.edits) || {};
+  async function saveEdit(id, e) {
+    const p = 'edit/' + seg(id);
+    const map = Object.assign({}, state.edits || {});
+    if (e) map[id] = e; else delete map[id];
+    applyAll(map);
+    if (state.db) { if (e) await queue(p, () => state.db.doc(p).set(e)); else await queue(p, () => state.db.doc(p).delete()); }
+    else { try { localStorage.setItem(editKey(), JSON.stringify(map)); } catch (x) { /* */ } }
+  }
+  C.editBlock = function (x) {
+    css();
+    const tg = editTarget(x);
+    if (!tg) { T0.ui.toast(T0.s('not_found') + ': ' + x); return null; }
+    const lang = T0.lang;
+    const cur = (state.edits || {})[tg.id] || {};
+    const box = E('div', { class: 't0c-edit' });
+    const hid = E('input', { type: 'checkbox', id: 't0c-hid' }); hid.checked = !!cur.hidden;
+    box.append(E('label', { class: 't0c-edrow', for: 't0c-hid' }, hid, ' ' + es('hide')));
+    box.append(E('p', { class: 't0c-note', text: es('lang_note') + ': ' + lang.toUpperCase() + ' · ' + tg.kind + ' ' + tg.id }));
+    const inputs = [];
+    editFields(tg.obj, lang).forEach((f) => {
+      const orig = tg.obj._orig && f.path in tg.obj._orig ? tg.obj._orig[f.path] : getPath(tg.obj, f.path);
+      const inp = E(f.multi ? 'textarea' : 'input', { class: 't0c-in', 'data-path': f.path, 'aria-label': f.label, rows: f.multi ? '3' : null });
+      inp.value = f.value;
+      inputs.push({ inp, path: f.path, orig: orig == null ? '' : String(orig) });
+      box.append(E('label', { class: 't0c-note', text: f.label }), inp);
+    });
+    if (!state.db) box.append(E('p', { class: 't0c-note', text: es('local') }));
+    const msg = E('div', { class: 't0c-note', role: 'status' });
+    const save = async () => {
+      const set = {};
+      inputs.forEach(({ inp, path, orig }) => { if (inp.value !== orig) set[path] = inp.value; });
+      const e = Object.keys(set).length || hid.checked ? { set, hidden: hid.checked, by: state.uid || null, ts: Date.now() } : null;
+      try { await saveEdit(tg.id, e); msg.textContent = T0.s('saved'); setTimeout(() => m.close(), 400); } catch (err) { msg.textContent = s('save_fail'); }
+    };
+    const rst = async () => { try { await saveEdit(tg.id, null); m.close(); } catch (err) { msg.textContent = s('save_fail'); } };
+    box.append(E('div', { class: 'r' }, T0.ui.button(T0.s('save'), save, 'primary'), T0.ui.button(es('restore'), rst)), msg);
+    const m = T0.ui.modal(box, { title: '✎ ' + es('edit') });
+    return m;
+  };
+  /* T5 W06: xuất bài làm (vở + bài tập) thành tệp HTML (hoặc JSON) – capability downloads nếu có, không thì tải qua trình duyệt */
+  C.exportWork = async function (opts = {}) {
+    const b = T0.book; if (!b) return null;
+    const pr = b.profile || {};
+    const rows = [];
+    (b.exercises || []).forEach((ex) => {
+      const v = T0.answers && T0.answers.get ? T0.answers.get(ex.id) : {};
+      const d = T0.store.get('draft:ex:' + ex.id, null);
+      const res = T0.store.get('res:' + ex.id, null);
+      const vals = Object.entries(v || {}).filter(([, x]) => x != null && String(x).trim() !== '');
+      const dv = d && Array.isArray(d.v) ? d.v.filter((x) => x && String(x).trim()) : [];
+      if (!vals.length && !dv.length && !res) return;
+      rows.push({ id: ex.id, no: ex.no || '', page: ex.page || '', prompt: T0.t(ex.prompt) || T0.t(ex.title) || '', answers: vals.length ? vals.map(([k, x]) => k + ': ' + x) : dv, ok: res ? res.ok : null, score: res ? res.score : null, t: res ? res.t : null });
+    });
+    const ink = Object.keys((() => { try { return localStorage; } catch (e) { return {}; } })()).filter((k) => k.startsWith(T0.store.prefix() + 'ink:')).length;
+    if (!rows.length && !ink) { T0.ui.toast(es('exp_none')); return null; }
+    let name = '';
+    try { if (state && state.user && state.user.name) name = (await state.user.name()) || ''; } catch (e) { /* */ }
+    const title = T0.t(pr.title) + (pr.grade != null ? ' ' + pr.grade : '');
+    const stamp = new Date().toISOString().slice(0, 10);
+    const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const json = { book: b.book_id, title, name, date: stamp, lang: T0.lang, rows, ink_pages: ink };
+    let filename, data;
+    if (opts.format === 'json') { filename = b.book_id + '-bai-lam-' + stamp + '.json'; data = JSON.stringify(json, null, 1); }
+    else {
+      filename = b.book_id + '-bai-lam-' + stamp + '.html';
+      data = '<!doctype html><html lang="' + T0.lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title>' +
+        '<style>body{font:15px/1.5 system-ui,sans-serif;margin:24px;color:#1b2530}table{border-collapse:collapse;width:100%}td,th{border:1px solid #c9d2da;padding:6px 8px;vertical-align:top;text-align:left}th{background:#eef3f7}.ok{color:#1d7a3a}.bad{color:#b3261e}</style></head><body>' +
+        '<h1>' + esc(title) + '</h1><p>' + esc(es('date')) + ': ' + stamp + (name ? ' · ' + esc(name) : '') + '</p><table><tr><th>#</th><th>' + esc(T0.s('exercise')) + '</th><th>' + esc(es('answer')) + '</th><th>' + esc(es('result')) + '</th></tr>' +
+        rows.map((r) => '<tr><td>' + esc(r.no || r.id) + (r.page ? '<br><small>p. ' + esc(r.page) + '</small>' : '') + '</td><td>' + esc(r.prompt) + '</td><td>' + r.answers.map(esc).join('<br>') + '</td><td class="' + (r.ok === true ? 'ok' : r.ok === false ? 'bad' : '') + '">' + (r.ok === true ? '✓' : r.ok === false ? '✗' : '–') + (r.score != null ? ' ' + Math.round(r.score * 100) + '%' : '') + '</td></tr>').join('') +
+        '</table>' + (ink ? '<p>✎ ' + ink + ' ' + esc(T0.t({ uz: 'sahifada chizmalar bor', ru: 'страниц с рисунками', vi: 'trang có nét vẽ' })) + '</p>' : '') + '</body></html>';
+    }
+    let dl = null;
+    try { dl = window.claude && window.claude.use ? await Promise.race([window.claude.use('downloads'), new Promise((r) => setTimeout(() => r(null), 3000))]) : null; } catch (e) { dl = null; }
+    if (dl && typeof dl.save === 'function') { try { await dl.save({ filename, data }); T0.ui.toast(es('exp_done')); return { filename, via: 'downloads' }; } catch (e) { /* dùng cách dưới */ } }
+    try {
+      const url = URL.createObjectURL(new Blob([data], { type: opts.format === 'json' ? 'application/json' : 'text/html' }));
+      const a = E('a', { href: url, download: filename }); document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      T0.ui.toast(es('exp_done') + ': ' + filename);
+    } catch (e) { T0.ui.toast(s('save_fail')); return null; }
+    return { filename, via: 'blob', rows: rows.length };
+  };
+  C.exportLabel = () => es('exp');
+
   /* ---------------- vòng đời ---------------- */
   function init() {
     if (state) { state.unsub.forEach((u) => { try { u(); } catch (e) { /* */ } }); Object.values(state.pend).forEach(clearTimeout); }
     state = fresh();
+    state.edits = {};
+    try { applyAll(localEdits()); } catch (e) { console.error(e); } // sửa của GV lưu cục bộ (khi chưa có db); db ghi đè khi kết nối
+    if (state.teacher) setTimeout(() => T0.emit('t0:teacher', { teacher: true }), 0);
     if (!C.enabled()) { if (btn) btn.hidden = true; renderBar(); return; }
     if (!btn) { const host = document.getElementById('t0-tools'); C.mountButton(host || null); } else refreshButton();
     renderBar();
@@ -11046,10 +11538,12 @@ window.T0_SAMPLES["biologiya5"]={book:{"schema_version":"0.9.0","book_id":"biolo
 
   function renderTop() {
     const p = T0.book.profile || {};
-    $('t0-title-t').textContent = T0.tUI(p.title) + (p.grade != null ? ' · ' + p.grade : '');
+    // G11 (B5): không lặp lớp khi tên sách đã có số lớp; dòng phụ không lộ mã sách
+    const tt = T0.tUI(p.title);
+    $('t0-title-t').textContent = tt + (p.grade != null && !new RegExp('(^|\\D)' + p.grade + '(\\D|$)').test(tt) ? ' · ' + p.grade : '');
     renderLang();
     const lt = { uz: 'sinf', ru: 'класс', vi: 'lớp' };
-    $('t0-title-s').textContent = (T0.book.book_id) + ' · ' + (p.grade != null ? p.grade + ' ' + lt[T0.lang] : '');
+    $('t0-title-s').textContent = p.grade != null ? p.grade + ' ' + (lt[T0.lang] || lt.uz) : '';
     const nav = $('t0-modes'); nav.innerHTML = '';
     const av = T0.availableModes();
     nav.hidden = av.length < 2;

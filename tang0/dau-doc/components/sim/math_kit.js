@@ -76,7 +76,7 @@
     if (!isFinite(n)) return '—';
     const neg = n < 0; n = Math.abs(n);
     const [i, f] = String(+n.toFixed(6)).split('.');
-    const sep = T0.lang === 'vi' ? '.' : ' ';
+    const sep = '\u202F'; // M5 M01: nhóm nghìn bằng khoảng trắng hẹp không ngắt như sách in (325 146), mọi ngôn ngữ
     return (neg ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, sep) + (f ? ',' + f : '');
   }
   function frac(n, d) {

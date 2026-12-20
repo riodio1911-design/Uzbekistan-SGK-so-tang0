@@ -155,10 +155,12 @@ body{background:var(--color-desk);color:var(--color-ink);font-family:var(--font-
 
   function renderTop() {
     const p = T0.book.profile || {};
-    $('t0-title-t').textContent = T0.tUI(p.title) + (p.grade != null ? ' · ' + p.grade : '');
+    // G11 (B5): không lặp lớp khi tên sách đã có số lớp; dòng phụ không lộ mã sách
+    const tt = T0.tUI(p.title);
+    $('t0-title-t').textContent = tt + (p.grade != null && !new RegExp('(^|\\D)' + p.grade + '(\\D|$)').test(tt) ? ' · ' + p.grade : '');
     renderLang();
     const lt = { uz: 'sinf', ru: 'класс', vi: 'lớp' };
-    $('t0-title-s').textContent = (T0.book.book_id) + ' · ' + (p.grade != null ? p.grade + ' ' + lt[T0.lang] : '');
+    $('t0-title-s').textContent = p.grade != null ? p.grade + ' ' + (lt[T0.lang] || lt.uz) : '';
     const nav = $('t0-modes'); nav.innerHTML = '';
     const av = T0.availableModes();
     nav.hidden = av.length < 2;

@@ -304,6 +304,7 @@
         if (!st.teacher && cfg().detect.includes('user.canEdit')) { try { st.teacher = !!(await user.canEdit()); } catch (e) { /* */ } }
       }
       if (cfg().detect.includes('window.__TEACH') && window.__TEACH) st.teacher = true;
+      if (st.teacher) T0.emit('t0:teacher', { teacher: true });
       if (!st.db) return;
       st.connected = true;
       // hw/: đăng ký một lần cho mỗi cuốn
@@ -311,6 +312,12 @@
         if (st !== state) return;
         const h = {}; q.docs.forEach((d) => { h[d.id] = d.data(); });
         st.hw = h; T0.store.set('cls:hw', h); T0.emit('t0:hw', { hw: h }); renderBar(); refreshButton();
+      }, () => {}));
+      // edit/: GV sửa câu hỏi/khối (T01)
+      st.unsub.push(st.db.collection('edit').onSnapshot((q) => {
+        if (st !== state) return;
+        const m = {}; q.docs.forEach((d) => { m[d.id.replace(/~([0-9a-f]{2})/g, (x, h) => String.fromCharCode(parseInt(h, 16)))] = d.data(); });
+        applyAll(m);
       }, () => {}));
       // media/: video thật GV gắn
       st.unsub.push(st.db.collection(cfg().media).onSnapshot((q) => {
@@ -355,6 +362,10 @@
 .t0c-vform{display:grid;gap:8px;margin-top:var(--space-2,8px);padding:var(--space-3,12px);border:1px dashed var(--color-line);border-radius:var(--radius-md,10px);background:var(--color-surface-2)}
 .t0c-vform .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .t0c-vform .r .t0c-in{flex:1 1 200px}
+.t0c-edit{display:grid;gap:6px}
+.t0c-edit .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.t0c-edrow{display:flex;align-items:center;gap:8px;font-weight:600;min-height:var(--touch-min,44px)}
+.t0c-edrow input{width:22px;height:22px}
 .t0c-in{font:inherit;font-size:var(--text-ui,15px);min-height:var(--touch-min,44px);padding:6px 10px;border:1px solid var(--color-line);border-radius:var(--radius-sm,8px);background:var(--color-surface);color:var(--color-ink);min-width:0;max-width:100%;box-sizing:border-box}
 textarea.t0c-in{width:100%}
 .t0c-vtw{overflow-x:auto;margin-top:var(--space-3,12px)}
@@ -892,10 +903,165 @@ body.t0c-has-bar .t0c-fab{display:none}
   C.syncMediaButton = syncMgrBtn;
   T0.on('t0:mediaoverride', () => syncMgrBtn());
 
+
+  /* ---------------- v0.12 (Sửa chung): GV sửa nội dung (A5/B5 T01) + xuất bài làm (T5 W06) ----------------
+   * db edit/<id> = {hidden?:bool, set:{'<đường dẫn>': giá trị}, by, ts} – chỉ GV ghi (quy tắc 'edit' đã có trong dbRules).
+   * Đường dẫn trong đối tượng: 'prompt.vi', 'items.0.answer', 'options.2.uz'… Áp vào T0.book trong bộ nhớ (giữ bản gốc ở _orig)
+   * khi nạp và mỗi lần db đổi; phát 't0:contentedit' {id}. Không có db: lưu ở trình duyệt (t0:<book>:cls:edit).
+   * API: C.canEdit(), C.editBlock(id|đối tượng), C.edits(), C.exportWork({format}) ; sự kiện 't0:teacher' khi biết là GV. */
+  const ES = {
+    edit: { uz: 'Tahrirlash', ru: 'Редактирование', vi: 'Sửa nội dung' },
+    hide: { uz: 'O‘quvchilardan yashirish', ru: 'Скрыть от учеников', vi: 'Ẩn với học sinh' },
+    restore: { uz: 'Asl holiga qaytarish', ru: 'Вернуть исходное', vi: 'Khôi phục bản gốc' },
+    lang_note: { uz: 'Tahrir tili', ru: 'Язык правки', vi: 'Đang sửa tiếng' },
+    local: { uz: 'Faqat shu brauzerda saqlanadi (db yo‘q)', ru: 'Сохраняется только в этом браузере (нет db)', vi: 'Chỉ lưu ở trình duyệt này (chưa có db)' },
+    exp: { uz: 'Ishlarni yuklab olish', ru: 'Скачать работы', vi: 'Tải bài làm về máy' },
+    exp_none: { uz: 'Hali javoblar yo‘q', ru: 'Ответов пока нет', vi: 'Chưa có bài làm nào' },
+    exp_done: { uz: 'Fayl tayyor', ru: 'Файл готов', vi: 'Đã tạo tệp' },
+    answer: { uz: 'Javob', ru: 'Ответ', vi: 'Đáp án' }, hint: { uz: 'Ishora', ru: 'Подсказка', vi: 'Gợi ý' },
+    result: { uz: 'Natija', ru: 'Результат', vi: 'Kết quả' }, date: { uz: 'Sana', ru: 'Дата', vi: 'Ngày' },
+  };
+  const es = (k) => (T0.tUI ? T0.tUI(ES[k]) : T0.t(ES[k]));
+  C.canEdit = () => !!(state && state.teacher);
+  const EDIT_KEYS = ['title', 'prompt', 'question', 'text', 'paras', 'items', 'options', 'answer', 'hint', 'hints', 'explain', 'feedback', 'caption', 'body', 'lines', 'need', 'steps', 'statement', 'label'];
+  const isI18n = (o) => o && typeof o === 'object' && !Array.isArray(o) && T0.LANGS.some((l) => typeof o[l] === 'string');
+  function editTarget(x) {
+    if (x && typeof x === 'object') return { id: x.id, obj: x, kind: x.kind ? 'exercise' : 'block' };
+    const ex = T0.find('exercise', x); if (ex) return { id: x, obj: ex, kind: 'exercise' };
+    const fb = T0.blocks && T0.blocks.findBlock && T0.blocks.findBlock(x); if (fb) return { id: x, obj: fb.block || fb, kind: 'block' };
+    const fig = T0.find('figure', x); if (fig) return { id: x, obj: fig, kind: 'figure' };
+    return null;
+  }
+  // các trường chữ sửa được: [{path, label, value, multi}] – chuỗi i18n sửa theo ngôn ngữ đang đọc, chuỗi trơn sửa thẳng
+  function editFields(obj, lang) {
+    const out = [];
+    const walk = (v, path, label, depth) => {
+      if (out.length >= 60 || v == null || depth > 4) return;
+      if (isI18n(v)) { out.push({ path: path + '.' + lang, label, value: v[lang] != null ? v[lang] : '', multi: String(v[lang] || v.uz || '').length > 70 }); return; }
+      if (typeof v === 'string' || typeof v === 'number') { if (/answer|label|hint/.test(path)) out.push({ path, label, value: String(v), multi: false }); return; }
+      if (Array.isArray(v)) { v.forEach((x, i) => walk(x, path + '.' + i, label + ' ' + (i + 1), depth + 1)); return; }
+      if (typeof v === 'object') EDIT_KEYS.forEach((k) => { if (k in v) walk(v[k], path ? path + '.' + k : k, (label ? label + ' · ' : '') + k, depth + 1); });
+    };
+    EDIT_KEYS.forEach((k) => { if (k in obj) walk(obj[k], k, k, 0); });
+    if (Number.isInteger(obj.correct)) out.push({ path: 'correct', label: 'correct (0…)', value: String(obj.correct), multi: false });
+    (obj.items || []).forEach((it, i) => { if (it && Number.isInteger(it.correct)) out.push({ path: 'items.' + i + '.correct', label: 'items ' + (i + 1) + ' · correct (0…)', value: String(it.correct), multi: false }); });
+    return out;
+  }
+  function getPath(o, path) { return path.split('.').reduce((a, k) => (a == null ? undefined : a[k]), o); }
+  function setPath(o, path, val) {
+    const ks = path.split('.'); let a = o;
+    for (let i = 0; i < ks.length - 1; i++) { if (a[ks[i]] == null) a[ks[i]] = /^\d+$/.test(ks[i + 1]) ? [] : {}; a = a[ks[i]]; }
+    const last = ks[ks.length - 1];
+    a[last] = typeof a[last] === 'number' && /^-?\d+$/.test(val) ? +val : val;
+  }
+  const editKey = () => 't0:' + ((T0.book && T0.book.book_id) || '_') + ':cls:edit';
+  function localEdits() { try { return JSON.parse(localStorage.getItem(editKey()) || '{}') || {}; } catch (e) { return {}; } }
+  function applyEdit(id, e) {
+    const tg = editTarget(id); if (!tg) return;
+    const o = tg.obj; o._orig = o._orig || {};
+    // trả lại bản gốc các đường dẫn đã sửa trước đó
+    Object.keys(o._orig).forEach((p) => { if (!e || !e.set || !(p in e.set)) { setPath(o, p, o._orig[p]); delete o._orig[p]; } });
+    if (e && e.set) Object.entries(e.set).forEach(([p, v]) => { if (!(p in o._orig)) o._orig[p] = getPath(o, p); setPath(o, p, v); });
+    o._hidden = !!(e && e.hidden);
+    T0.emit('t0:contentedit', { id });
+  }
+  function applyAll(map) {
+    const prev = state.edits || {};
+    state.edits = map || {};
+    new Set(Object.keys(prev).concat(Object.keys(state.edits))).forEach((id) => { if (JSON.stringify(prev[id]) !== JSON.stringify(state.edits[id])) applyEdit(id, state.edits[id]); });
+  }
+  C.edits = () => (state && state.edits) || {};
+  async function saveEdit(id, e) {
+    const p = 'edit/' + seg(id);
+    const map = Object.assign({}, state.edits || {});
+    if (e) map[id] = e; else delete map[id];
+    applyAll(map);
+    if (state.db) { if (e) await queue(p, () => state.db.doc(p).set(e)); else await queue(p, () => state.db.doc(p).delete()); }
+    else { try { localStorage.setItem(editKey(), JSON.stringify(map)); } catch (x) { /* */ } }
+  }
+  C.editBlock = function (x) {
+    css();
+    const tg = editTarget(x);
+    if (!tg) { T0.ui.toast(T0.s('not_found') + ': ' + x); return null; }
+    const lang = T0.lang;
+    const cur = (state.edits || {})[tg.id] || {};
+    const box = E('div', { class: 't0c-edit' });
+    const hid = E('input', { type: 'checkbox', id: 't0c-hid' }); hid.checked = !!cur.hidden;
+    box.append(E('label', { class: 't0c-edrow', for: 't0c-hid' }, hid, ' ' + es('hide')));
+    box.append(E('p', { class: 't0c-note', text: es('lang_note') + ': ' + lang.toUpperCase() + ' · ' + tg.kind + ' ' + tg.id }));
+    const inputs = [];
+    editFields(tg.obj, lang).forEach((f) => {
+      const orig = tg.obj._orig && f.path in tg.obj._orig ? tg.obj._orig[f.path] : getPath(tg.obj, f.path);
+      const inp = E(f.multi ? 'textarea' : 'input', { class: 't0c-in', 'data-path': f.path, 'aria-label': f.label, rows: f.multi ? '3' : null });
+      inp.value = f.value;
+      inputs.push({ inp, path: f.path, orig: orig == null ? '' : String(orig) });
+      box.append(E('label', { class: 't0c-note', text: f.label }), inp);
+    });
+    if (!state.db) box.append(E('p', { class: 't0c-note', text: es('local') }));
+    const msg = E('div', { class: 't0c-note', role: 'status' });
+    const save = async () => {
+      const set = {};
+      inputs.forEach(({ inp, path, orig }) => { if (inp.value !== orig) set[path] = inp.value; });
+      const e = Object.keys(set).length || hid.checked ? { set, hidden: hid.checked, by: state.uid || null, ts: Date.now() } : null;
+      try { await saveEdit(tg.id, e); msg.textContent = T0.s('saved'); setTimeout(() => m.close(), 400); } catch (err) { msg.textContent = s('save_fail'); }
+    };
+    const rst = async () => { try { await saveEdit(tg.id, null); m.close(); } catch (err) { msg.textContent = s('save_fail'); } };
+    box.append(E('div', { class: 'r' }, T0.ui.button(T0.s('save'), save, 'primary'), T0.ui.button(es('restore'), rst)), msg);
+    const m = T0.ui.modal(box, { title: '✎ ' + es('edit') });
+    return m;
+  };
+  /* T5 W06: xuất bài làm (vở + bài tập) thành tệp HTML (hoặc JSON) – capability downloads nếu có, không thì tải qua trình duyệt */
+  C.exportWork = async function (opts = {}) {
+    const b = T0.book; if (!b) return null;
+    const pr = b.profile || {};
+    const rows = [];
+    (b.exercises || []).forEach((ex) => {
+      const v = T0.answers && T0.answers.get ? T0.answers.get(ex.id) : {};
+      const d = T0.store.get('draft:ex:' + ex.id, null);
+      const res = T0.store.get('res:' + ex.id, null);
+      const vals = Object.entries(v || {}).filter(([, x]) => x != null && String(x).trim() !== '');
+      const dv = d && Array.isArray(d.v) ? d.v.filter((x) => x && String(x).trim()) : [];
+      if (!vals.length && !dv.length && !res) return;
+      rows.push({ id: ex.id, no: ex.no || '', page: ex.page || '', prompt: T0.t(ex.prompt) || T0.t(ex.title) || '', answers: vals.length ? vals.map(([k, x]) => k + ': ' + x) : dv, ok: res ? res.ok : null, score: res ? res.score : null, t: res ? res.t : null });
+    });
+    const ink = Object.keys((() => { try { return localStorage; } catch (e) { return {}; } })()).filter((k) => k.startsWith(T0.store.prefix() + 'ink:')).length;
+    if (!rows.length && !ink) { T0.ui.toast(es('exp_none')); return null; }
+    let name = '';
+    try { if (state && state.user && state.user.name) name = (await state.user.name()) || ''; } catch (e) { /* */ }
+    const title = T0.t(pr.title) + (pr.grade != null ? ' ' + pr.grade : '');
+    const stamp = new Date().toISOString().slice(0, 10);
+    const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const json = { book: b.book_id, title, name, date: stamp, lang: T0.lang, rows, ink_pages: ink };
+    let filename, data;
+    if (opts.format === 'json') { filename = b.book_id + '-bai-lam-' + stamp + '.json'; data = JSON.stringify(json, null, 1); }
+    else {
+      filename = b.book_id + '-bai-lam-' + stamp + '.html';
+      data = '<!doctype html><html lang="' + T0.lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title>' +
+        '<style>body{font:15px/1.5 system-ui,sans-serif;margin:24px;color:#1b2530}table{border-collapse:collapse;width:100%}td,th{border:1px solid #c9d2da;padding:6px 8px;vertical-align:top;text-align:left}th{background:#eef3f7}.ok{color:#1d7a3a}.bad{color:#b3261e}</style></head><body>' +
+        '<h1>' + esc(title) + '</h1><p>' + esc(es('date')) + ': ' + stamp + (name ? ' · ' + esc(name) : '') + '</p><table><tr><th>#</th><th>' + esc(T0.s('exercise')) + '</th><th>' + esc(es('answer')) + '</th><th>' + esc(es('result')) + '</th></tr>' +
+        rows.map((r) => '<tr><td>' + esc(r.no || r.id) + (r.page ? '<br><small>p. ' + esc(r.page) + '</small>' : '') + '</td><td>' + esc(r.prompt) + '</td><td>' + r.answers.map(esc).join('<br>') + '</td><td class="' + (r.ok === true ? 'ok' : r.ok === false ? 'bad' : '') + '">' + (r.ok === true ? '✓' : r.ok === false ? '✗' : '–') + (r.score != null ? ' ' + Math.round(r.score * 100) + '%' : '') + '</td></tr>').join('') +
+        '</table>' + (ink ? '<p>✎ ' + ink + ' ' + esc(T0.t({ uz: 'sahifada chizmalar bor', ru: 'страниц с рисунками', vi: 'trang có nét vẽ' })) + '</p>' : '') + '</body></html>';
+    }
+    let dl = null;
+    try { dl = window.claude && window.claude.use ? await Promise.race([window.claude.use('downloads'), new Promise((r) => setTimeout(() => r(null), 3000))]) : null; } catch (e) { dl = null; }
+    if (dl && typeof dl.save === 'function') { try { await dl.save({ filename, data }); T0.ui.toast(es('exp_done')); return { filename, via: 'downloads' }; } catch (e) { /* dùng cách dưới */ } }
+    try {
+      const url = URL.createObjectURL(new Blob([data], { type: opts.format === 'json' ? 'application/json' : 'text/html' }));
+      const a = E('a', { href: url, download: filename }); document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      T0.ui.toast(es('exp_done') + ': ' + filename);
+    } catch (e) { T0.ui.toast(s('save_fail')); return null; }
+    return { filename, via: 'blob', rows: rows.length };
+  };
+  C.exportLabel = () => es('exp');
+
   /* ---------------- vòng đời ---------------- */
   function init() {
     if (state) { state.unsub.forEach((u) => { try { u(); } catch (e) { /* */ } }); Object.values(state.pend).forEach(clearTimeout); }
     state = fresh();
+    state.edits = {};
+    try { applyAll(localEdits()); } catch (e) { console.error(e); } // sửa của GV lưu cục bộ (khi chưa có db); db ghi đè khi kết nối
+    if (state.teacher) setTimeout(() => T0.emit('t0:teacher', { teacher: true }), 0);
     if (!C.enabled()) { if (btn) btn.hidden = true; renderBar(); return; }
     if (!btn) { const host = document.getElementById('t0-tools'); C.mountButton(host || null); } else refreshButton();
     renderBar();

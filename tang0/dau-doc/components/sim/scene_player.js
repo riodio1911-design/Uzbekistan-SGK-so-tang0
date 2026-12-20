@@ -35,14 +35,24 @@
 .sp-real video{display:block;width:100%;max-height:70vh;border-radius:var(--radius-md,10px);background:#000}
 .sp-real .sp-link{padding:26px 14px;text-align:center;border-radius:var(--radius-md,10px);background:var(--color-surface-2)}
 .sp.is-real .sp-anim{display:none}
-.sp:not(.is-real) .sp-real{display:none}`;
+.sp:not(.is-real) .sp-real{display:none}
+.sp-ctl2{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sp-ctl2 .t0-btn{min-height:36px;min-width:40px;padding:0 10px;font-size:var(--text-sm,14px);flex:none}
+.sp-ctl2 .sp-cc[aria-pressed="false"]{opacity:.55;text-decoration:line-through}
+.sp-time{margin-left:auto;font-size:var(--text-sm,14px);font-variant-numeric:tabular-nums;color:var(--color-ink-2);white-space:nowrap}
+.sp.no-cc .sp-nar{display:none}
+.sp:fullscreen{background:var(--color-surface);padding:16px;overflow:auto}
+.sp:fullscreen .sp-stage{min-height:50vh}`;
   function css() { if (!document.getElementById('sp-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'sp-css', textContent: CSS })); }
   const L = {
     anim: { uz: 'Animatsiya', ru: 'Анимация', vi: 'Hoạt hình' }, play: { uz: 'Ijro', ru: 'Пуск', vi: 'Phát' }, pause: { uz: 'To‘xtatish', ru: 'Пауза', vi: 'Dừng' },
     prev: { uz: 'Oldingi', ru: 'Назад', vi: 'Trước' }, next: { uz: 'Keyingi', ru: 'Далее', vi: 'Tiếp' }, snd: { uz: 'Ovoz', ru: 'Озвучка', vi: 'Giọng đọc' },
     open: { uz: 'Videoni ochish', ru: 'Открыть видео', vi: 'Mở video' }, replace: { uz: 'Videoni almashtirish', ru: 'Заменить видео', vi: 'Thay video' },
     scene: { uz: 'Sahna', ru: 'Сцена', vi: 'Cảnh' },
+    cc: { uz: 'Subtitrlar', ru: 'Субтитры', vi: 'Phụ đề' }, fs: { uz: 'To‘liq ekran', ru: 'Во весь экран', vi: 'Toàn màn hình' },
+    dur: { uz: 'Davomiylik', ru: 'Длительность', vi: 'Thời lượng' },
   };
+  const mmss = (ms) => { const t = Math.max(0, Math.round(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
   const tu = (o) => (T0.tUI ? T0.tUI(o) : T0.t(o));
   const bi = (o, opts) => (T0.ui.bi ? T0.ui.bi(o, opts) : T0.ui.el('div', { text: T0.t(o) }));
 
@@ -75,7 +85,16 @@
       v.scenes.forEach((_, j) => dots.append(E('button', { type: 'button', onclick: () => go(j) }, String(j + 1))));
       const realBox = E('div', { class: 'sp-real' });
       const formBox = E('div', { class: 'sp-form' });
-      const animBox = E('div', { class: 'sp-anim' }, title, stage, nar, E('div', { class: 'sp-ctl' }, prev, play, next, mute, prog, num), dots);
+      /* V01 (B5): phụ đề bật/tắt (nhớ theo cuốn 'cc'), tốc độ + nguồn giọng (T0.ui.speechControls), toàn màn hình, thời lượng */
+      let cc = T0.store.get('cc', true) !== false;
+      const ccB = E('button', { class: 't0-btn sp-cc', type: 'button', text: 'CC' });
+      const fsB = E('button', { class: 't0-btn sp-fs', type: 'button', text: '⛶' });
+      const time = E('span', { class: 'sp-time' });
+      const canFs = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+      fsB.hidden = !canFs;
+      const sc = T0.ui.speechControls ? T0.ui.speechControls({ compact: true }) : null;
+      const ctl2 = E('div', { class: 'sp-ctl2' }, ccB, sc, fsB, time);
+      const animBox = E('div', { class: 'sp-anim' }, title, stage, nar, E('div', { class: 'sp-ctl' }, prev, play, next, mute, prog, num), ctl2, dots);
       root.append(vm, realBox, animBox, formBox);
 
       function labels() {
@@ -85,8 +104,26 @@
         play.textContent = playing ? '❚❚' : '▶';
         play.setAttribute('aria-label', T0.t(playing ? L.pause : L.play));
         prog.setAttribute('aria-label', T0.t(L.scene));
+        ccB.setAttribute('aria-pressed', String(cc)); ccB.title = tu(L.cc); ccB.setAttribute('aria-label', tu(L.cc));
+        fsB.title = tu(L.fs); fsB.setAttribute('aria-label', tu(L.fs));
+        root.classList.toggle('no-cc', !cc);
       }
-      function setBar(frac) { fill.style.width = (Math.min(1, (i + Math.max(0, Math.min(1, frac))) / n) * 100).toFixed(2) + '%'; }
+      // thời lượng ước tính của từng cảnh (clip thu sẵn / ước lượng theo chữ, ≥ min_seconds), theo tốc độ đang chọn
+      function sceneMs(k) {
+        const sc = v.scenes[k], nr = sc.narration || {}, rate = T0.media.rate || 1;
+        const pk = nr.audio_ref && T0.media.pickLang ? T0.media.pickLang(nr.audio_ref) : null;
+        const clip = pk && pk.file && T0.media.clipDur ? (T0.media.clipDur(nr.audio_ref, pk.lang) || 0) * 1000 / rate : 0;
+        const est = (T0.media.estimate ? T0.media.estimate(T0.t(nr)) : 6500) / (clip ? 1 : rate);
+        return Math.max((sc.min_seconds || 0) * 1000, clip ? clip + 700 : est);
+      }
+      function setTime(frac) {
+        let tot = 0, before = 0;
+        for (let k = 0; k < n; k++) { const ms = sceneMs(k); if (k < i) before += ms; tot += ms; }
+        const now = before + sceneMs(i) * Math.max(0, Math.min(1, frac || 0));
+        time.textContent = mmss(now) + ' / ' + mmss(tot);
+        time.title = tu(L.dur);
+      }
+      function setBar(frac) { setTime(frac); fill.style.width = (Math.min(1, (i + Math.max(0, Math.min(1, frac))) / n) * 100).toFixed(2) + '%'; }
       function render() {
         const sc = v.scenes[i];
         title.innerHTML = ''; title.append(bi(sc.title || v.title, { tags: false }));
@@ -175,6 +212,13 @@
       };
       prev.onclick = () => go(i - 1); next.onclick = () => go(i + 1);
       mute.onclick = () => { snd = !snd; T0.store.set('snd', snd); labels(); if (playing) { setPlaying(false); setPlaying(true); runScene(); } };
+      ccB.onclick = () => { cc = !cc; T0.store.set('cc', cc); labels(); fitSoon(); };
+      fsB.onclick = () => {
+        const d = document;
+        if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+        else { const f = root.requestFullscreen || root.webkitRequestFullscreen; if (f) Promise.resolve(f.call(root)).catch(() => {}); }
+      };
+      const offR = T0.on('t0:rate', () => { setBar(0); const vd = realBox.querySelector('video'); if (vd) vd.playbackRate = T0.media.rate || 1; if (playing) { setPlaying(false); setPlaying(true); runScene(); } });
       prog.onclick = (e) => { const r = prog.getBoundingClientRect(); go(Math.floor(((e.clientX - r.left) / Math.max(1, r.width)) * n)); };
       prog.onkeydown = (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); } };
 
@@ -200,7 +244,8 @@
       }
       function syncReal() {
         const a = avail();
-        const teacher = !!(C() && C().isTeacher && C().isTeacher() && C().mediaForm);
+        const FF = (T0.features && T0.features.features) || {};
+        const teacher = !!(C() && C().isTeacher && C().isTeacher() && C().mediaForm) && FF.teacher_media_replace !== false; // M5 V07: cờ tắt thì không có "Thay video" 
         if (mode == null || (mode !== 'anim' && !a.includes(mode))) mode = prefMode(a);
         vm.innerHTML = '';
         if (a.length) {
@@ -233,7 +278,7 @@
       const auto = params.autoplay != null ? !!params.autoplay : !!el.closest('.t0-modal');
       if (auto && !root.classList.contains('is-real')) { setPlaying(true); runScene(); } else labels();
       return {
-        unmount() { dead = true; fitT.forEach(clearTimeout); window.removeEventListener('resize', onRz); setPlaying(false); off(); offM(); const vd = realBox.querySelector('video'); if (vd) vd.pause(); visual && visual.unmount && visual.unmount(); root.remove(); },
+        unmount() { dead = true; fitT.forEach(clearTimeout); window.removeEventListener('resize', onRz); setPlaying(false); off(); offM(); offR(); if (sc && sc._off) sc._off(); const vd = realBox.querySelector('video'); if (vd) vd.pause(); visual && visual.unmount && visual.unmount(); root.remove(); },
         show: (k) => go(k), play: () => { if (!playing) play.click(); }, pause: () => setPlaying(false),
         state: () => ({ i, n, playing, snd, mode, dur }),
       };

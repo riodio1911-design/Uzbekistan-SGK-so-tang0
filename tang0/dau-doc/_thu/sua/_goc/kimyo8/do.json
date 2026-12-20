@@ -1,0 +1,134 @@
+{
+ "390": {
+  "s1": {
+   "mode": "pin",
+   "lang": "vi",
+   "lang2": "",
+   "top": "Kimyo · Hóa học · 8 kimyo8 · 8 lớp Bài về nhà Kimyo 8 O‘zb Việt Рус Việt+Рус Рус+Việt UZ",
+   "pins": 5,
+   "tr": 5,
+   "robo": 1,
+   "overflow": 0,
+   "bar": "Oldingi sahifa · Trang trước|Keyingi sahifa · Trang sau|UZ|RU|Tarjima joylarini ko‘rsatish · Hiện vùng có bản dịch|Belgilar · Ghim|Kichiklashtirish · Thu nhỏ|Kattalashtirish · Phóng to|Sahifalar lentasi · Hình thu nhỏ các trang|Tarjima · Bản dịch"
+  },
+  "s2": {
+   "p": 13,
+   "btn": 6,
+   "txt": "Tarjima · Bản dịch × TRANG 5 I BOB. 7- SINF KIMYO KURSINING ASOSIY TUSHUNCHALARINI TAKRORLASH CHƯƠNG I. ÔN TẬP CÁC KHÁI NIỆM CƠ BẢN CỦA HOÁ HỌC LỚP 7 8-sinf kimyosini yaxshi o‘zlashtirish uchun avval "
+  },
+  "s3": "1-§. DASTLABKI KIMYOVIY TUSHUNCHA VA QONUNLAR § 1. CÁC KHÁI NIỆM VÀ ĐỊNH LUẬT HOÁ HỌC MỞ ĐẦU 🔊 Tinglash · Nghe Yopish · Đóng",
+  "s4-video": {
+   "page": "#p1",
+   "title": "▶ Kitob bilan tanishuv · Giới thiệu cuốn sách",
+   "svg": 1,
+   "btn": 13,
+   "uns": 0,
+   "txt": "▶ Kitob bilan tanishuv · Giới thiệu cuốn sách Xush kelibsiz! Chào mừng các em! pages/p001.jpg – Topilmadi · Không tìm thấy Bu – 8-sinf kimyo darsligi. Muqovada atom tasvirlangan: bu yil moddalarning x",
+   "ov": 0
+  },
+  "s5-baitap": {
+   "page": "#p5",
+   "title": "Topshiriq · Bài tập",
+   "svg": 1,
+   "btn": 24,
+   "uns": 0,
+   "txt": "Topshiriq · Bài tập Bài 1. Các khái niệm và định luật hoá học cơ bản 1.Nguyên tử lưu huỳnh nặng 5,312·10⁻²³ g. Nguyên tử khối của nó là bao nhiêu? (1 đvC = 1,66·10⁻²⁴ g) A 16 B 32 C 3,2 D 64 2.Phân tử",
+   "ov": 0
+  },
+  "s6-hinh": {
+   "page": "#p1",
+   "title": "Mô hình nguyên tử",
+   "svg": 1,
+   "btn": 11,
+   "uns": 0,
+   "txt": "Mô hình nguyên tử Hình trên bìa vẽ mô hình đơn giản của nguyên tử: hạt nhân ở giữa, các electron chuyển động xung quanh. Hoá học 8 bắt đầu chính từ cấu tạo nguyên tử. pages/p001.jpg – Topilmadi · Khôn",
+   "ov": 0
+  },
+  "s7": {
+   "panel": true,
+   "tabs": 3,
+   "chips": 4
+  },
+  "s8": [
+   "uz",
+   "vi",
+   "ru",
+   "vi+ru",
+   "ru+vi"
+  ],
+  "s9": {
+   "pin": {
+    "txt": 6095,
+    "uns": 0,
+    "ov": 0
+   }
+  },
+  "errs": []
+ },
+ "1280": {
+  "s1": {
+   "mode": "pin",
+   "lang": "vi",
+   "lang2": "",
+   "top": "Kimyo · Hóa học · 8 kimyo8 · 8 lớp Bài về nhà Kimyo 8 O‘zb Việt Рус Việt+Рус Рус+Việt UZ",
+   "pins": 5,
+   "tr": 12,
+   "robo": 1,
+   "overflow": 0,
+   "bar": "Oldingi sahifa · Trang trước|Keyingi sahifa · Trang sau|UZ|RU|Tarjima joylarini ko‘rsatish · Hiện vùng có bản dịch|Belgilar · Ghim|Kichiklashtirish · Thu nhỏ|Kattalashtirish · Phóng to|Sahifalar lentasi · Hình thu nhỏ các trang|Tarjima · Bản dịch"
+  },
+  "s2": {
+   "p": 22,
+   "btn": 6,
+   "txt": "Tarjima · Bản dịch × TRANG 4 Har bir bobda masala yechish namunalari bor. Nazariya atrofimizdagi hodisalar bilan bog‘lab tushuntirilgan. Mỗi chương đều có bài giải mẫu. Lí thuyết được gắn với các hiện"
+  },
+  "s3": "Mavzular zavodlardagi jarayonlar, tabiiy boyliklarni qayta ishlash va kundalik hayot misollari orqali tushuntiriladi. Các bài được giải thích qua quá trình trong nhà máy, việc chế biến tài nguyên và v",
+  "s4-video": {
+   "page": "#p1",
+   "title": "▶ Kitob bilan tanishuv · Giới thiệu cuốn sách",
+   "svg": 1,
+   "btn": 13,
+   "uns": 0,
+   "txt": "▶ Kitob bilan tanishuv · Giới thiệu cuốn sách Xush kelibsiz! Chào mừng các em! pages/p001.jpg – Topilmadi · Không tìm thấy Bu – 8-sinf kimyo darsligi. Muqovada atom tasvirlangan: bu yil moddalarning x",
+   "ov": 0
+  },
+  "s5-baitap": {
+   "page": "#p5",
+   "title": "Topshiriq · Bài tập",
+   "svg": 1,
+   "btn": 24,
+   "uns": 0,
+   "txt": "Topshiriq · Bài tập Bài 1. Các khái niệm và định luật hoá học cơ bản 1.Nguyên tử lưu huỳnh nặng 5,312·10⁻²³ g. Nguyên tử khối của nó là bao nhiêu? (1 đvC = 1,66·10⁻²⁴ g) A 16 B 32 C 3,2 D 64 2.Phân tử",
+   "ov": 0
+  },
+  "s6-hinh": {
+   "page": "#p1",
+   "title": "Mô hình nguyên tử",
+   "svg": 1,
+   "btn": 11,
+   "uns": 0,
+   "txt": "Mô hình nguyên tử Hình trên bìa vẽ mô hình đơn giản của nguyên tử: hạt nhân ở giữa, các electron chuyển động xung quanh. Hoá học 8 bắt đầu chính từ cấu tạo nguyên tử. pages/p001.jpg – Topilmadi · Khôn",
+   "ov": 0
+  },
+  "s7": {
+   "panel": true,
+   "tabs": 3,
+   "chips": 4
+  },
+  "s8": [
+   "uz",
+   "vi",
+   "ru",
+   "vi+ru",
+   "ru+vi"
+  ],
+  "s9": {
+   "pin": {
+    "txt": 6117,
+    "uns": 0,
+    "ov": 0
+   }
+  },
+  "errs": []
+ }
+}

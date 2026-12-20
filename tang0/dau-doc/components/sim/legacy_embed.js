@@ -53,6 +53,16 @@
   function baseHref() {
     try { return new URL(T0.asset('x'), location.href).href.replace(/x$/, ''); } catch (e) { return ''; }
   }
+  /* L07 (T5): chữ song ngữ như bản cũ – S.text của engine cũ: 'uz' | 'vi' | 'ru' | 'both' (uz+vi) | 'bothru' (uz+ru).
+   * Theo T0.shownLangs(): đang hiện kèm dòng gốc uz (T0.dual) và đọc vi/ru -> both/bothru. */
+  function textMode() {
+    const sh = T0.shownLangs ? T0.shownLangs() : [T0.lang];
+    const base = T0.baseLang ? T0.baseLang() : 'uz';
+    const tr = sh.find((l) => l !== base) || null;
+    if (base === 'uz' && sh.includes('uz') && tr) return tr === 'ru' ? 'bothru' : 'both';
+    return T0.lang;
+  }
+  const isTeacher = () => !!(T0.classroom && T0.classroom.isTeacher && T0.classroom.isTeacher());
   const safe = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
   // Mã chạy TRONG iframe. Nhận cấu hình từ <script type="application/json" id="cfg">.
@@ -62,7 +72,7 @@
   var app=document.getElementById('app'), raf=0, t0=0;
   function post(){ try{ parent.postMessage({t0lg:cfg.id,h:Math.ceil(Math.max(app.scrollHeight,app.getBoundingClientRect().height))+8},'*'); }catch(e){} }
   function run(){
-    cancelAnimationFrame(raf); S.text=cfg.lang; S.audio=cfg.lang; document.documentElement.lang=cfg.lang;
+    cancelAnimationFrame(raf); S.text=cfg.text||cfg.lang; S.audio=cfg.lang; document.documentElement.lang=cfg.lang;
     document.documentElement.setAttribute('data-theme',cfg.theme);
     if(cfg.mode==='act'){ var f=ACT[cfg.entry.slice(4)]; app.innerHTML=''; if(f) f(app); else app.textContent='?'+cfg.entry; post(); return; }
     var m=/^VIDEOS\\.(\\w+)\\.scenes\\[(\\d+)\\]/.exec(cfg.entry), v=window.VIDEOS[m[1]], sc=v&&v.scenes[+m[2]];
@@ -75,7 +85,7 @@
     else { t0=performance.now(); raf=requestAnimationFrame(fr); }
     app.onclick=function(){ if(!still){ cancelAnimationFrame(raf); t0=performance.now(); raf=requestAnimationFrame(fr); } };
   }
-  addEventListener('message',function(e){ var d=e.data||{}; if(d.t0lg!==cfg.id) return; if(d.lang) cfg.lang=d.lang; if(d.theme) cfg.theme=d.theme; run(); });
+  addEventListener('message',function(e){ var d=e.data||{}; if(d.t0lg!==cfg.id) return; if(d.lang) cfg.lang=d.lang; if(d.text) cfg.text=d.text; if(d.theme) cfg.theme=d.theme; run(); });
   if(window.ResizeObserver) new ResizeObserver(post).observe(app);
   new MutationObserver(function(){ setTimeout(post,30); }).observe(app,{childList:true,subtree:true,attributes:true});
   addEventListener('load',post);
@@ -93,7 +103,7 @@
       el.append(box); return { unmount() { box.remove(); } };
     }
     const id = 'lg' + (++seq) + '_' + Date.now().toString(36);
-    const cfg = { id, mode: r.mode, entry: r.entry, lang: T0.lang, theme: theme(), min: opts.min || params.min || 0 };
+    const cfg = { id, mode: r.mode, entry: r.entry, lang: T0.lang, text: textMode(), theme: theme(), min: opts.min || params.min || 0 };
     const ru = Object.assign({}, B.ru, ruPairs(params));
     const doc = '<!doctype html><html lang="' + T0.lang + '" data-theme="' + cfg.theme + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
       + '<base href="' + baseHref().replace(/"/g, '&quot;') + '"><style>' + B.css
@@ -108,15 +118,18 @@
     fr.setAttribute('title', String(params.code_ref));
     fr.srcdoc = doc;
     wrap.append(fr);
-    if (r.mode === 'act') wrap.append(T0.ui.el('span', { class: 't0lg-flag', text: T0.t(UI.flag) }));
+    // M05 (T5): nhãn "Mã cũ (tạm)" chỉ hiện cho giáo viên
+    const flag = r.mode === 'act' ? T0.ui.el('span', { class: 't0lg-flag', text: T0.t(UI.flag), hidden: !isTeacher() }) : null;
+    if (flag) wrap.append(flag);
+    const offT = T0.on('t0:teacher', () => { if (flag) flag.hidden = !isTeacher(); });
     el.append(wrap);
     const onMsg = (e) => { if (e.source !== fr.contentWindow || !e.data || e.data.t0lg !== id) return; if (r.mode === 'act' && e.data.h > 0) fr.style.height = (e.data.h + 4) + 'px'; };
     window.addEventListener('message', onMsg);
     const send = (o) => { try { fr.contentWindow && fr.contentWindow.postMessage(Object.assign({ t0lg: id }, o), '*'); } catch (e) {} };
-    const offLang = T0.on('t0:lang', () => { send({ lang: T0.lang }); const f = wrap.querySelector('.t0lg-flag'); if (f) f.textContent = T0.t(UI.flag); });
+    const offLang = T0.on('t0:lang', () => { send({ lang: T0.lang, text: textMode() }); const f = wrap.querySelector('.t0lg-flag'); if (f) f.textContent = T0.t(UI.flag); });
     const mo = new MutationObserver(() => send({ theme: theme() }));
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return { unmount() { window.removeEventListener('message', onMsg); offLang(); mo.disconnect(); wrap.remove(); }, frame: fr };
+    return { unmount() { window.removeEventListener('message', onMsg); offLang(); offT(); mo.disconnect(); wrap.remove(); }, frame: fr };
   }
 
   T0.legacy = { has, mount, parseRef, kinds: KINDS.slice() };
