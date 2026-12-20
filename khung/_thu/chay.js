@@ -29,7 +29,7 @@ const errs = [];
     const pg = await ctx.newPage();
     pg.on('console', m => { if (m.type() === 'error') errs.push(`[${tag}] ${m.text()}`); }); pg.on('pageerror', e => errs.push(`[${tag}] ${e.message}`));
     await pg.goto(base); await pg.waitForSelector('.home', {timeout: 15000}); await shot(pg, tag + '-1-home');
-    await pg.click('.gi >> nth=3'); await pg.waitForSelector('.pbody .blk'); await shot(pg, tag + '-2-unit');
+    await pg.click('.gi >> nth=' + (process.env.U || 3)); await pg.waitForSelector('.pbody .blk'); await shot(pg, tag + '-2-unit');
     // chọn một câu và đánh dấu vàng
     const ok = await pg.evaluate(() => { const el = [...document.querySelectorAll('.pbody:not(.sr) p.blk')].find(e => e.textContent.length > 80); if (!el) return false; const r = document.createRange(); const t = [...el.childNodes].find(n => n.nodeType === 3 && n.nodeValue.length > 30) || el.firstChild; r.setStart(t, 0); r.setEnd(t, Math.min(25, t.nodeValue.length)); getSelection().removeAllRanges(); getSelection().addRange(r); el.scrollIntoView({block: 'center'}); return true; });
     if (ok) { await pg.evaluate(() => { const el = getSelection().getRangeAt(0).startContainer.parentElement; el.dispatchEvent(new MouseEvent('mouseup', {bubbles: true})); }); await pg.waitForTimeout(150); await shot(pg, tag + '-3-pop'); const c = await pg.$('#pop .c[data-c="y"]'); if (c) await c.click(); }
@@ -48,7 +48,7 @@ const errs = [];
     await pg.click('#stabs [data-tab="nb"]'); await shot(pg, tag + '-7-nb');
     if (w < 1181) await pg.click('#bSide');
     // tìm kiếm
-    if (w > 820) { await pg.fill('#q', 'baxshi'); await pg.press('#q', 'Enter'); } else { await pg.click('#more'); await pg.fill('#q2', 'baxshi'); await pg.press('#q2', 'Enter'); } await pg.waitForSelector('dialog[open]'); const nHit = await pg.$$eval('#dB [data-hit]', x => x.length); await shot(pg, tag + '-8-search'); await pg.click('#dX');
+    if (w > 820) { await pg.fill('#q', process.env.Q || 'baxshi'); await pg.press('#q', 'Enter'); } else { await pg.click('#more'); await pg.fill('#q2', process.env.Q || 'baxshi'); await pg.press('#q2', 'Enter'); } await pg.waitForSelector('dialog[open]'); const nHit = await pg.$$eval('#dB [data-hit]', x => x.length); await shot(pg, tag + '-8-search'); await pg.click('#dX');
     let nSlides = 0;
     if (mode === 'gv') {
       await pg.evaluate(() => KH.go('cls')); await pg.waitForSelector('.stg'); await shot(pg, tag + '-9-cls');

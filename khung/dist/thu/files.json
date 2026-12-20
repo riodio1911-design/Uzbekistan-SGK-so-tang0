@@ -1,0 +1,10 @@
+{
+ "page": "khung/dist/thu/index.html",
+ "files": {
+  "book.json": "khung/dist/thu/book.json",
+  "geo.json": "khung/dist/thu/geo.json",
+  "glossary.json": "khung/dist/thu/glossary.json",
+  "timeline.json": "khung/dist/thu/timeline.json",
+  "characters.json": "khung/dist/thu/characters.json"
+ }
+}

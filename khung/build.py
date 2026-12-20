@@ -182,6 +182,9 @@ def convert_v1(src):
         p = os.path.join(src, f)
         if os.path.exists(p):
             extra[f] = json.load(open(p, encoding='utf-8'))
+    if 'vi.json' in extra:  # khoá theo id khối V1 -> "trang:chỉ số"
+        key = {ref: f'{n}:{j}' for n, items in page_items.items() for j, (_, ref) in enumerate(items)}
+        extra['vi.json'] = {key.get(k, k): v for k, v in extra['vi.json'].items()}
     return book, geo, extra
 
 
