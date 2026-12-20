@@ -104,8 +104,27 @@
         stage.innerHTML = '';
         const vis = sc.visual || {};
         visual = vis.type === 'image' ? (stage.append(E('img', { src: T0.asset(vis.src), alt: '', style: { width: '100%' } })), null) : vis.kind ? T0.renderSim(stage, { kind: vis.kind, params: vis.params || {} }) : null;
-        render(); setBar(0);
+        render(); setBar(0); fitSoon();
       }
+      /* V02: hình cảnh không được đẩy phụ đề + nút khỏi màn hình. Trong modal: thu bề rộng phần tử hình (giữ tỉ lệ, căn giữa)
+       * đúng bằng phần thân modal bị tràn; ngoài modal: hình cao tối đa 60% màn hình. Hình tối thiểu 160 px cao. */
+      let fitT = [];
+      function fit() {
+        if (dead) return;
+        const kid = stage.firstElementChild; if (!kid) return;
+        kid.style.width = ''; kid.style.maxWidth = ''; kid.style.alignSelf = ''; kid.style.marginInline = '';
+        const h = kid.offsetHeight, w = kid.offsetWidth; if (!h || !w) return;
+        const sc = el.closest('.t0-modal-b');
+        const over = sc ? sc.scrollHeight - sc.clientHeight : h - window.innerHeight * 0.6;
+        if (over <= 1) return;
+        const nh = Math.max(160, h - over - 2);
+        if (nh >= h) return;
+        kid.style.width = Math.floor(w * nh / h) + 'px'; kid.style.maxWidth = '100%'; kid.style.alignSelf = 'center'; kid.style.marginInline = 'auto';
+      }
+      function fitSoon() { fitT.forEach(clearTimeout); fit(); requestAnimationFrame(fit); fitT = [setTimeout(fit, 120), setTimeout(fit, 500)]; }
+      stage.addEventListener('load', fitSoon, true);
+      const onRz = () => fitSoon();
+      window.addEventListener('resize', onRz);
       function stopTick() { if (raf) cancelAnimationFrame(raf); raf = 0; }
       function tick() {
         raf = 0;
@@ -207,14 +226,14 @@
         syncReal();
       }
 
-      const off = T0.on('t0:lang', () => { const was = playing; setPlaying(false); render(); syncReal(); if (was) { setPlaying(true); runScene(); } });
+      const off = T0.on('t0:lang', () => { const was = playing; setPlaying(false); render(); fitSoon(); syncReal(); if (was) { setPlaying(true); runScene(); } });
       const offM = T0.on('t0:mediaoverride', () => syncReal());
       show(Math.max(0, Math.min(n - 1, +params.start || 0)));
       syncReal();
       const auto = params.autoplay != null ? !!params.autoplay : !!el.closest('.t0-modal');
       if (auto && !root.classList.contains('is-real')) { setPlaying(true); runScene(); } else labels();
       return {
-        unmount() { dead = true; setPlaying(false); off(); offM(); const vd = realBox.querySelector('video'); if (vd) vd.pause(); visual && visual.unmount && visual.unmount(); root.remove(); },
+        unmount() { dead = true; fitT.forEach(clearTimeout); window.removeEventListener('resize', onRz); setPlaying(false); off(); offM(); const vd = realBox.querySelector('video'); if (vd) vd.pause(); visual && visual.unmount && visual.unmount(); root.remove(); },
         show: (k) => go(k), play: () => { if (!playing) play.click(); }, pause: () => setPlaying(false),
         state: () => ({ i, n, playing, snd, mode, dur }),
       };

@@ -290,7 +290,9 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
     const volTitle = (vid) => { const v = (prof.volumes || []).find((x) => x.id === vid); return v && v.kind !== 'textbook' ? (T0.t(v.title) || v.id) + ' · ' : ''; };
     const pageName = (p) => volTitle(p.volume) + T0.t(L.page) + ' ' + (p.label || p.n);
     // Trải hai trang như sách in: trang chẵn bên trái, lẻ bên phải (trang 1 đứng một mình bên phải, như bản cũ).
-    const wide = () => zoom === 1 && scroll.clientWidth >= 1100;
+    // Ngăn dịch mở cạnh trang (màn ≥ 900 px) không làm mất trang phải: tính bề rộng như khi ngăn đóng.
+    const sideW = () => (drawerOpen && !side.hidden && getComputedStyle(side).position !== 'fixed' ? side.offsetWidth : 0);
+    const wide = () => zoom === 1 && scroll.clientWidth + sideW() >= 1100;
     const adj = (a, b) => !!(pages[a] && pages[b] && pages[a].volume === pages[b].volume && pages[b].n === pages[a].n + 1);
     function spreadOf(i) { // [trái, phải] chỉ số trang (null = ô trống) hoặc [i]
       if (!pages[i] || !wide()) return [i];
