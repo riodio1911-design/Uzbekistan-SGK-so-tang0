@@ -196101,6 +196101,54 @@
     "kind": "page_background",
     "lang": "ru",
     "used": true
+   },
+   {
+    "path": "audio_ru/ru_1.mp3",
+    "kind": "audio",
+    "lang": "ru",
+    "used": true
+   },
+   {
+    "path": "audio_ru/ru_2.mp3",
+    "kind": "audio",
+    "lang": "ru",
+    "used": true
+   },
+   {
+    "path": "audio_ru/ru_3.mp3",
+    "kind": "audio",
+    "lang": "ru",
+    "used": true
+   },
+   {
+    "path": "audio_ru/ru_4.mp3",
+    "kind": "audio",
+    "lang": "ru",
+    "used": true
+   },
+   {
+    "path": "audio_ru/ru_5.mp3",
+    "kind": "audio",
+    "lang": "ru",
+    "used": true
+   },
+   {
+    "path": "audio_ru/ru_6.mp3",
+    "kind": "audio",
+    "lang": "ru",
+    "used": true
+   },
+   {
+    "path": "audio_ru/ru_7.mp3",
+    "kind": "audio",
+    "lang": "ru",
+    "used": true
+   },
+   {
+    "path": "audio_ru/ru_8.mp3",
+    "kind": "audio",
+    "lang": "ru",
+    "used": true
    }
   ],
   "clips": {
@@ -196113,10 +196161,10 @@
      "text_path": "/videos/18/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 432.36,
-     "dur": 25.15,
-     "source_hash": "sha256:9cd9e285a284e03e0e64859048e089b7c3fe440ff4b4b24f7643574321ea2bf3",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 437.163,
+     "dur": 30.826,
+     "source_hash": "sha256:24fdfa03a45170ff4c7d5342b93053dc9d97c154488223f139a7fd10f384f8d1",
      "text_path": "/videos/18/scenes/0/narration/ru"
     },
     "vi": {
@@ -196136,10 +196184,10 @@
      "text_path": "/videos/18/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 457.51,
-     "dur": 41.47,
-     "source_hash": "sha256:f8158353b9b91f0e60a7ed2935aaf06b72d5e1da819b5dfcce74379b5b796bc0",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 467.989,
+     "dur": 50.41,
+     "source_hash": "sha256:407c0849720aa66ae694ff00541caf781be5359698129670804d7a01c56289bd",
      "text_path": "/videos/18/scenes/1/narration/ru"
     },
     "vi": {
@@ -196159,10 +196207,10 @@
      "text_path": "/videos/18/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 498.98,
-     "dur": 26.9,
-     "source_hash": "sha256:3c6601d4a72705183dc411b7029c7bf69bb27f766a195fa9757192146b054ba1",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 518.399,
+     "dur": 33.49,
+     "source_hash": "sha256:1bc661defb9bb64ecb1d8574365c9eaf3dd81d196a6163f5d03815f8276f06b0",
      "text_path": "/videos/18/scenes/2/narration/ru"
     },
     "vi": {
@@ -196182,10 +196230,10 @@
      "text_path": "/videos/18/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 525.89,
-     "dur": 22.92,
-     "source_hash": "sha256:9b7ba420bced8dd420f8de008a07cacf0b2d9d6a75a6a4375b81830d27dfffc8",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 551.889,
+     "dur": 27.97,
+     "source_hash": "sha256:e48dd33601f9b8fb4e2c5b3d0818e42769abfa11fb87f476d50f1fb4806b1ad5",
      "text_path": "/videos/18/scenes/3/narration/ru"
     },
     "vi": {
@@ -196205,10 +196253,10 @@
      "text_path": "/videos/19/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 548.81,
-     "dur": 86.26,
-     "source_hash": "sha256:b9038b6fb1718047be460196dc32dac05e1942b2d9fbd9dff01d0f26a0df6fe5",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 579.859,
+     "dur": 103.69,
+     "source_hash": "sha256:b6ba86faf288a53ab6e4c3785bfd93cba8591eb7af99a0123cf36aeb9b40706b",
      "text_path": "/videos/19/scenes/0/narration/ru"
     },
     "vi": {
@@ -196228,10 +196276,10 @@
      "text_path": "/videos/19/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 635.06,
-     "dur": 16.18,
-     "source_hash": "sha256:f3a01a5ee436580814a635efad31a0934f59c61e6035a865bae982e102bd926b",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 683.549,
+     "dur": 19.57,
+     "source_hash": "sha256:fe5e3fcce0ed77a3623dd700c556f3d17f33f6c5c71be7d1f2472485fbf77774",
      "text_path": "/videos/19/scenes/1/narration/ru"
     },
     "vi": {
@@ -196251,10 +196299,10 @@
      "text_path": "/videos/20/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l3-ru.mp3",
-     "start": 242.18,
-     "dur": 10.3,
-     "source_hash": "sha256:c45e82a230dc3d489e5b1e243f0b80b5b85a9fe80e8c9b092ae86fbe0f965616",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 703.119,
+     "dur": 10.042,
+     "source_hash": "sha256:ab07a920e9481be9101fd7981bb146ec212cf4bebc4dbae54f0e43db9c5a9ab2",
      "text_path": "/videos/20/scenes/0/narration/ru"
     },
     "vi": {
@@ -196274,10 +196322,10 @@
      "text_path": "/videos/20/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l3-ru.mp3",
-     "start": 252.48,
-     "dur": 28.27,
-     "source_hash": "sha256:3873554ad275f609e85629fd7699b8e7015703874e88a49705c17d2ac8b3457d",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 713.161,
+     "dur": 33.01,
+     "source_hash": "sha256:0d315894baba44cbae98a455544babec69ddfb00e941ffc2cad45ee5a4246a0f",
      "text_path": "/videos/20/scenes/1/narration/ru"
     },
     "vi": {
@@ -196297,10 +196345,10 @@
      "text_path": "/videos/20/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l3-ru.mp3",
-     "start": 280.75,
-     "dur": 24.05,
-     "source_hash": "sha256:10ea277943fc7ff25b3765f5639d1c21d5118001bb09a658298ef29af9e0a5a6",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 0.0,
+     "dur": 28.162,
+     "source_hash": "sha256:adf54cf7188a7460413bbd6f9f1492f9e86642a6bab5cdb71cd01d762c49f0cb",
      "text_path": "/videos/20/scenes/2/narration/ru"
     },
     "vi": {
@@ -196320,10 +196368,10 @@
      "text_path": "/videos/21/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l4-ru.mp3",
-     "start": 465.77,
-     "dur": 45.84,
-     "source_hash": "sha256:5b11d9118821a87cd01b1f5daed4de95e01c90d3bcdc155ab22606759014f32d",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 28.162,
+     "dur": 52.354,
+     "source_hash": "sha256:1262179da169e0a29393fd810134aa4e92030027ccf0fdd9863caae7a5c2195e",
      "text_path": "/videos/21/scenes/0/narration/ru"
     },
     "vi": {
@@ -196343,10 +196391,10 @@
      "text_path": "/videos/22/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l4-ru.mp3",
-     "start": 511.61,
-     "dur": 97.66,
-     "source_hash": "sha256:a915def2aee8f7d95d24289cee642f1c9a3c0c2de29f93caef65c9751217084e",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 80.516,
+     "dur": 121.762,
+     "source_hash": "sha256:e0a74b27ce73f18a3dd3f13b17ff6d8c2f57dd1a4b85e77aa703340b39ef610e",
      "text_path": "/videos/22/scenes/0/narration/ru"
     },
     "vi": {
@@ -196366,10 +196414,10 @@
      "text_path": "/videos/23/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l4-ru.mp3",
-     "start": 609.26,
-     "dur": 21.1,
-     "source_hash": "sha256:9fc8506a6c47d9106dbfcd8b1d4263c68a1f6f14083463f3ff65a24dbc9fe4b0",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 202.278,
+     "dur": 23.89,
+     "source_hash": "sha256:bedd6a72cca87a5418a2b2b103de3216c3e3fcd2ec3170908b92e641aa623b23",
      "text_path": "/videos/23/scenes/0/narration/ru"
     },
     "vi": {
@@ -196389,10 +196437,10 @@
      "text_path": "/videos/23/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l4-ru.mp3",
-     "start": 630.36,
-     "dur": 37.22,
-     "source_hash": "sha256:12f7cb7f6d8eb6009c59b0114f48df70142af73cab57024fe6b347883a0fc433",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 226.168,
+     "dur": 41.794,
+     "source_hash": "sha256:f955a51672d9a414a0d8bc413939d38792167e194cb14c7c57892f4c8a0f0b22",
      "text_path": "/videos/23/scenes/1/narration/ru"
     },
     "vi": {
@@ -196412,10 +196460,10 @@
      "text_path": "/videos/24/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 339.5,
-     "dur": 21.07,
-     "source_hash": "sha256:ca910886c315ecda4a8bb93a8736c50fd9e62d908fe9a310e9158fabde8b03e6",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 267.962,
+     "dur": 23.218,
+     "source_hash": "sha256:9e33b85bdf8309e893974b9a8b4f8cbfb9c7adc66daf66cb8ee4612be9ae0ea1",
      "text_path": "/videos/24/scenes/0/narration/ru"
     },
     "vi": {
@@ -196435,10 +196483,10 @@
      "text_path": "/videos/24/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 360.58,
-     "dur": 20.35,
-     "source_hash": "sha256:e4c5ab7e77ede2597d2d3edbdc17c65125cd7191ce888cb9711ee5e8a9403a36",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 291.18,
+     "dur": 19.858,
+     "source_hash": "sha256:ebe2b12bb3470fd66e9f3f1f369e7f356682402e34257ea8f1e7f59680942fc1",
      "text_path": "/videos/24/scenes/1/narration/ru"
     },
     "vi": {
@@ -196458,10 +196506,10 @@
      "text_path": "/videos/25/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 380.93,
-     "dur": 37.7,
-     "source_hash": "sha256:2306f43f2b1214582d83d34b1db8a69e32c083cda1001bd76067b815ccfdd345",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 311.038,
+     "dur": 41.938,
+     "source_hash": "sha256:24d9929ec08960f671d723ddbbc1bde453a4436930da681e8abe1b1955e4d748",
      "text_path": "/videos/25/scenes/0/narration/ru"
     },
     "vi": {
@@ -196481,10 +196529,10 @@
      "text_path": "/videos/25/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 418.63,
-     "dur": 30.19,
-     "source_hash": "sha256:aad02358a88fad499c3111d27f37e6485a900aefe627781225849f8414c936f8",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 352.976,
+     "dur": 35.386,
+     "source_hash": "sha256:b7ec97baa0e1774905162108f8fa5233b538d8121a31ab615eae0797f32434d9",
      "text_path": "/videos/25/scenes/1/narration/ru"
     },
     "vi": {
@@ -196504,10 +196552,10 @@
      "text_path": "/videos/26/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 448.82,
-     "dur": 10.37,
-     "source_hash": "sha256:ffa3746ecedf23fbd35f02c622664f2a0a8992a0fded1b315a29a88899620c72",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 388.362,
+     "dur": 11.602,
+     "source_hash": "sha256:0580e4b438dc594c43b1857d86df5a393fa25639f282c75b9e403260508f8863",
      "text_path": "/videos/26/scenes/0/narration/ru"
     },
     "vi": {
@@ -196527,10 +196575,10 @@
      "text_path": "/videos/26/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 459.19,
-     "dur": 49.46,
-     "source_hash": "sha256:90ac814c1a1a432d31abeb4450e5908177130157c1832d3a29e0ecd842ea32c9",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 399.964,
+     "dur": 60.85,
+     "source_hash": "sha256:3b254f18660c070631ed63a886b9e8cb70328b3abcb324b68246684f00046d64",
      "text_path": "/videos/26/scenes/1/narration/ru"
     },
     "vi": {
@@ -196550,10 +196598,10 @@
      "text_path": "/videos/27/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 385.18,
-     "dur": 10.25,
-     "source_hash": "sha256:765f563513962446e5739fe69cd78daa14aea037a0f608311d21703066392b81",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 460.814,
+     "dur": 10.93,
+     "source_hash": "sha256:66d36a1495774f34893bcf26ffd90f9ddf0c4cc18cc7649e55500f026d2aded4",
      "text_path": "/videos/27/scenes/0/narration/ru"
     },
     "vi": {
@@ -196573,10 +196621,10 @@
      "text_path": "/videos/27/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 395.42,
-     "dur": 40.94,
-     "source_hash": "sha256:9f59d39700cc9b1c0db1dafc1bd99203339a788e94e859bb8a56176ab107f9bf",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 471.744,
+     "dur": 48.874,
+     "source_hash": "sha256:039270f87d55dfe842b03699f5885520ad4a716ff2e9699cdd27bd21c4eb9d63",
      "text_path": "/videos/27/scenes/1/narration/ru"
     },
     "vi": {
@@ -196596,10 +196644,10 @@
      "text_path": "/videos/28/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 436.37,
-     "dur": 21.89,
-     "source_hash": "sha256:7716e4cdab89705192e2a185de4d0e59cc152a1f19b67fdcfb9b75232a965f92",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 520.618,
+     "dur": 25.834,
+     "source_hash": "sha256:acb52ae2f7ed3a5ea1aa4c91b8e7c0a975abce0318df5651c1cdbd576a392de9",
      "text_path": "/videos/28/scenes/0/narration/ru"
     },
     "vi": {
@@ -196619,10 +196667,10 @@
      "text_path": "/videos/28/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 458.26,
-     "dur": 27.65,
-     "source_hash": "sha256:2183fb4af5a44dafcc317f5bbcb78cb26175480187e053c3d3d38169d1ea6b5a",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 546.452,
+     "dur": 32.338,
+     "source_hash": "sha256:6d46d4a80f25737de0b8b05c52be2ae1dab178ce539b9697a4d4c8d2f2bc2122",
      "text_path": "/videos/28/scenes/1/narration/ru"
     },
     "vi": {
@@ -196642,10 +196690,10 @@
      "text_path": "/videos/29/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 485.9,
-     "dur": 45.5,
-     "source_hash": "sha256:0cc31c08c8d1fc501335876d836bc6fa0f27433d5a502a604f22972abe2eb7a7",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 578.79,
+     "dur": 53.698,
+     "source_hash": "sha256:6f7e30f63fab3eb1b5ccf461a383c1b7dd013c6b16ecfc614453b6660d3ed885",
      "text_path": "/videos/29/scenes/0/narration/ru"
     },
     "vi": {
@@ -196665,10 +196713,10 @@
      "text_path": "/videos/29/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 531.41,
-     "dur": 14.28,
-     "source_hash": "sha256:1db121e61d275ca9355453fa0d2fdbe43e792200e15cfcc4b161bf90557eddf7",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 632.488,
+     "dur": 16.786,
+     "source_hash": "sha256:c0040e0dfd33e26fcc37cc25bbf181832a91404507aed594fc408eba31fe8cdd",
      "text_path": "/videos/29/scenes/1/narration/ru"
     },
     "vi": {
@@ -196688,10 +196736,10 @@
      "text_path": "/videos/29/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 545.69,
-     "dur": 9.43,
-     "source_hash": "sha256:b11568e04a5d040670c1b1cb25240d08fd0fc496d384dbca63358668b01a4d3a",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 649.274,
+     "dur": 9.874,
+     "source_hash": "sha256:51cd3d982c000c4dba0a0a469915a77bb52ee827f9e559b5b658250a4876c29a",
      "text_path": "/videos/29/scenes/2/narration/ru"
     },
     "vi": {
@@ -196711,10 +196759,10 @@
      "text_path": "/videos/30/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l7-ru.mp3",
-     "start": 348.24,
-     "dur": 54.12,
-     "source_hash": "sha256:64be8c267f713dab47fcc6725241f6d9b75c644d91642c84ac69c28b6d3e3ac3",
+     "file": "audio_ru/ru_4.mp3",
+     "start": 659.148,
+     "dur": 63.898,
+     "source_hash": "sha256:934ff33131398a7c2f361ceb6746ccc2c255e6573a78b2c807cc9b2b91a7656f",
      "text_path": "/videos/30/scenes/0/narration/ru"
     },
     "vi": {
@@ -196734,10 +196782,10 @@
      "text_path": "/videos/31/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l7-ru.mp3",
-     "start": 402.36,
-     "dur": 51.38,
-     "source_hash": "sha256:7e20058abee6f5e1112bfa2aceea0fa9d7846d6c23ebdcace2211fa010b4145e",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 0.0,
+     "dur": 58.162,
+     "source_hash": "sha256:992ea8371f4251e939eaebfd6ddb3f81fbaf49d97a312534847204ad2b86ae01",
      "text_path": "/videos/31/scenes/0/narration/ru"
     },
     "vi": {
@@ -196757,10 +196805,10 @@
      "text_path": "/videos/32/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l8-ru.mp3",
-     "start": 395.02,
-     "dur": 27.62,
-     "source_hash": "sha256:c7cea252d00539367830f9bc3b0f17c151061f2c0a3dabe1f2166d95d0d98cfb",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 58.162,
+     "dur": 32.242,
+     "source_hash": "sha256:05ad48c205eb45ee5596d92cc042a8c1c9791b4be6a27e84c22cc87c800a27e3",
      "text_path": "/videos/32/scenes/0/narration/ru"
     },
     "vi": {
@@ -196780,10 +196828,10 @@
      "text_path": "/videos/32/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l8-ru.mp3",
-     "start": 422.64,
-     "dur": 12.02,
-     "source_hash": "sha256:004e09706fd414a69f17bc12c0a50381a135d135ed976557bb5709764898cb71",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 90.404,
+     "dur": 14.698,
+     "source_hash": "sha256:0955cc964dcffc902829d83fdf5a50ba645a8e37129108bbe772ec6ec124002f",
      "text_path": "/videos/32/scenes/1/narration/ru"
     },
     "vi": {
@@ -196803,10 +196851,10 @@
      "text_path": "/videos/32/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l8-ru.mp3",
-     "start": 434.66,
-     "dur": 39.74,
-     "source_hash": "sha256:832830d98b65570d6f8ddf5c696835e1d79c3a3f45e8e766b3f297d7ca03a8d4",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 105.102,
+     "dur": 44.194,
+     "source_hash": "sha256:0c2fe6350bc6b22c9bcde905e66c7c22a1bb966156097fc9d3983ffd1759c107",
      "text_path": "/videos/32/scenes/2/narration/ru"
     },
     "vi": {
@@ -196826,10 +196874,10 @@
      "text_path": "/videos/33/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l8-ru.mp3",
-     "start": 474.41,
-     "dur": 44.45,
-     "source_hash": "sha256:03f9e912de06a9a75701c066de055b6d28dafcf98fc3d6e0d4ab099af6ad6a9d",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 149.296,
+     "dur": 48.466,
+     "source_hash": "sha256:c61e0babe0df4cfd4bc1db1aa1bf3e3efe58c1af7d3ddacaf7598484b03ab538",
      "text_path": "/videos/33/scenes/0/narration/ru"
     },
     "vi": {
@@ -196849,10 +196897,10 @@
      "text_path": "/videos/34/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l9-ru.mp3",
-     "start": 372.36,
-     "dur": 74.54,
-     "source_hash": "sha256:d56dc402990e55bbb3655527000b633055b8af2cffa5e7eaf6a404571347aac2",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 197.762,
+     "dur": 81.61,
+     "source_hash": "sha256:3021fa4e19091ed4c0ddbdd79aae77d50ec5bdfbab2fe4f0e7f3acef8d0b187f",
      "text_path": "/videos/34/scenes/0/narration/ru"
     },
     "vi": {
@@ -196872,10 +196920,10 @@
      "text_path": "/videos/35/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 649.66,
-     "dur": 48.94,
-     "source_hash": "sha256:b02e15517155c84016b1eb50e43505324986a85be5ae68aa20eb729cfcd091ae",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 279.372,
+     "dur": 53.53,
+     "source_hash": "sha256:5e39d92feeeb8caad4e30064fb3860c62a1c4e42761dfc5120027430c6dbd532",
      "text_path": "/videos/35/scenes/0/narration/ru"
     },
     "vi": {
@@ -196895,10 +196943,10 @@
      "text_path": "/videos/36/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 698.59,
-     "dur": 53.86,
-     "source_hash": "sha256:7f72f0568394876707497581bec3f866b606952cd3dbf2ced1dfecd605870687",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 332.902,
+     "dur": 58.69,
+     "source_hash": "sha256:a2cc0017c1c36a6e67f8f3f0b22c9ee7506f8f7bee4408e5d0c86a855c1b43a0",
      "text_path": "/videos/36/scenes/0/narration/ru"
     },
     "vi": {
@@ -196918,10 +196966,10 @@
      "text_path": "/videos/37/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 752.45,
-     "dur": 14.09,
-     "source_hash": "sha256:37a3d685b604298302271e8237a9e8b3d331e099ecff4eb0443e9da4e653c99c",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 391.592,
+     "dur": 15.73,
+     "source_hash": "sha256:aaf2dc87f0d02f09227a97ff4e4898236f81368e403aedbf337fb3ede2bf4876",
      "text_path": "/videos/37/scenes/0/narration/ru"
     },
     "vi": {
@@ -196941,10 +196989,10 @@
      "text_path": "/videos/37/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 766.54,
-     "dur": 31.9,
-     "source_hash": "sha256:f1bd16e866dfa9a3f48a697df44567eeafbf1aa9ff96de22da29673981bf86c6",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 407.322,
+     "dur": 37.018,
+     "source_hash": "sha256:b388aa3a12b2215d50fc0cbfa00b401fd480768c4a26eed009d413ad2e2f4c6a",
      "text_path": "/videos/37/scenes/1/narration/ru"
     },
     "vi": {
@@ -196964,10 +197012,10 @@
      "text_path": "/videos/37/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 798.43,
-     "dur": 24.12,
-     "source_hash": "sha256:ca2758ab5803a11bcee87a993731c8b0bc77b241498eab78b89c9f508762943b",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 444.34,
+     "dur": 25.234,
+     "source_hash": "sha256:b590062e4cd8a75ffc38279b3c331342e7ef907e7c34f4ffca1761e5e0c015a2",
      "text_path": "/videos/37/scenes/2/narration/ru"
     },
     "vi": {
@@ -196987,10 +197035,10 @@
      "text_path": "/videos/38/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 822.55,
-     "dur": 13.82,
-     "source_hash": "sha256:b6b9fc3011e4cfb3aead66cd4db47708b9d4bf90bbee6de64688276525371cd4",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 469.574,
+     "dur": 18.298,
+     "source_hash": "sha256:80cc57997cb6c8fc13e4bdb15c5e30627b8a017389a80539dfea93e830dde893",
      "text_path": "/videos/38/scenes/0/narration/ru"
     },
     "vi": {
@@ -197010,10 +197058,10 @@
      "text_path": "/videos/38/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 836.38,
-     "dur": 49.34,
-     "source_hash": "sha256:bc8e6fd458112dd50720e882668ae763600ad1e4e58c1da53e4f92cfe39c9134",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 487.872,
+     "dur": 53.53,
+     "source_hash": "sha256:fcd19b6dde23e01aa629673376bc344c6051d5ce610dea5c6e50c9f92f0b7f6e",
      "text_path": "/videos/38/scenes/1/narration/ru"
     },
     "vi": {
@@ -197033,10 +197081,10 @@
      "text_path": "/videos/39/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 885.72,
-     "dur": 62.57,
-     "source_hash": "sha256:08c9c86b6d6def76eef4b8eb535dffac0931e499ff04b1af5e6fbb1ddccd306e",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 541.402,
+     "dur": 69.226,
+     "source_hash": "sha256:5d59601f824cd1706034cc03f8ab196d0364d5d27635cfb5f5600fa447e5a6d6",
      "text_path": "/videos/39/scenes/0/narration/ru"
     },
     "vi": {
@@ -197056,10 +197104,10 @@
      "text_path": "/videos/40/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 948.29,
-     "dur": 36.05,
-     "source_hash": "sha256:8d34bb051213e52ee1e0eb031ca51ac69f0503065c25265eedf1da7a90653ae9",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 610.628,
+     "dur": 41.578,
+     "source_hash": "sha256:d10129d34747373c30b6716f3f4daa6f2383fae9e130b39152fb1b0263aaf58c",
      "text_path": "/videos/40/scenes/0/narration/ru"
     },
     "vi": {
@@ -197079,10 +197127,10 @@
      "text_path": "/videos/40/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 984.34,
-     "dur": 37.42,
-     "source_hash": "sha256:1d12a19f6949c60a336394bca395a1ecabe391cefbfd9238e843d27b1a2280d9",
+     "file": "audio_ru/ru_5.mp3",
+     "start": 652.206,
+     "dur": 42.322,
+     "source_hash": "sha256:a273cf05f97069ba4af7cf3dd9fdb498eff4f63cc716e19e0b15762b3318ab49",
      "text_path": "/videos/40/scenes/1/narration/ru"
     },
     "vi": {
@@ -197102,10 +197150,10 @@
      "text_path": "/videos/41/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 552.82,
-     "dur": 48.65,
-     "source_hash": "sha256:e2d777acd3b707a4b9909608884d15fb0c006c26406883dce4c1868b07264bc2",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 0.0,
+     "dur": 56.938,
+     "source_hash": "sha256:0b34ac6aeb0e464e2e7b6654086716794ed83423d24245adb840f251781d4f5e",
      "text_path": "/videos/41/scenes/0/narration/ru"
     },
     "vi": {
@@ -197125,10 +197173,10 @@
      "text_path": "/videos/42/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 601.46,
-     "dur": 38.04,
-     "source_hash": "sha256:0dd50ca281ba813ab7ae0efdd54af91e0f79574df1105510d75104c54f73ffae",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 56.938,
+     "dur": 45.274,
+     "source_hash": "sha256:0a228f4c9a6c244639843943c2fafc58084d480b5931d63b9e0f84d2e7e1801d",
      "text_path": "/videos/42/scenes/0/narration/ru"
     },
     "vi": {
@@ -197148,10 +197196,10 @@
      "text_path": "/videos/43/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 639.5,
-     "dur": 9.36,
-     "source_hash": "sha256:9e147ed132608861cf6170f684b24c1010344420c16d6c4acd181d6cc0f0b2ee",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 102.212,
+     "dur": 9.13,
+     "source_hash": "sha256:b182ce85e977d3de11f15ae3ea35ed7b1c3174defdb539df4d44f99970ee3f3e",
      "text_path": "/videos/43/scenes/0/narration/ru"
     },
     "vi": {
@@ -197171,10 +197219,10 @@
      "text_path": "/videos/43/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 648.86,
-     "dur": 45.41,
-     "source_hash": "sha256:f92957137c8e7be3ce26abe959f60dfd75e6afca4298cf2a79be6a625d3d68d4",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 111.342,
+     "dur": 49.858,
+     "source_hash": "sha256:e1914fd8047caa9c643efab98adcd31d359adb6aa99c0e3aeae730bfa8326bf1",
      "text_path": "/videos/43/scenes/1/narration/ru"
     },
     "vi": {
@@ -197194,10 +197242,10 @@
      "text_path": "/videos/44/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 694.27,
-     "dur": 56.4,
-     "source_hash": "sha256:d1e9706dad50d831a050db1374811ba02985589172128a3a84cc1e9726f255d8",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 161.2,
+     "dur": 63.25,
+     "source_hash": "sha256:18fcd961eebcfda10343e6cb475c66d50dd1544b9a78b3329a90e5fdf959209a",
      "text_path": "/videos/44/scenes/0/narration/ru"
     },
     "vi": {
@@ -197217,10 +197265,10 @@
      "text_path": "/videos/45/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 750.67,
-     "dur": 39.53,
-     "source_hash": "sha256:ba38e271830a866750341c39451f00cbed8c6f4bc6c4e577d3268460d32852e4",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 224.45,
+     "dur": 45.514,
+     "source_hash": "sha256:5aefb2950230359bbf0da68ccac16a11d42ab5c6ad2541c640f7a272ad690161",
      "text_path": "/videos/45/scenes/0/narration/ru"
     },
     "vi": {
@@ -197240,10 +197288,10 @@
      "text_path": "/videos/46/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 790.2,
-     "dur": 41.42,
-     "source_hash": "sha256:d39f4886c955cd1ba6e49fce0bc4e03684cbdad56647424e9f25e190b97fb2ed",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 269.964,
+     "dur": 48.274,
+     "source_hash": "sha256:f2eecac28fea42a4c30641936c234186269d45439d0655bdba3cf2e846b7731b",
      "text_path": "/videos/46/scenes/0/narration/ru"
     },
     "vi": {
@@ -197263,10 +197311,10 @@
      "text_path": "/videos/47/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 831.62,
-     "dur": 26.69,
-     "source_hash": "sha256:040fb3cb6793268bdecf3c0d4d796b09b39fc614b152922e028b45c4510eae12",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 318.238,
+     "dur": 30.898,
+     "source_hash": "sha256:b2bfdff9af2de3902f09a4f9873b1fd3a74b03823db1ca3487c3c42bd643d7b2",
      "text_path": "/videos/47/scenes/0/narration/ru"
     },
     "vi": {
@@ -197286,10 +197334,10 @@
      "text_path": "/videos/48/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l12-ru.mp3",
-     "start": 313.15,
-     "dur": 41.71,
-     "source_hash": "sha256:dd873bcea2313550e8a774e10242f97e3193fd0bbf715c0aaa2c647887ecd556",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 349.136,
+     "dur": 47.962,
+     "source_hash": "sha256:2cfb08d36acc73de15b8857fd3fdba1c10feea79b814a193c3036fc99e2c559c",
      "text_path": "/videos/48/scenes/0/narration/ru"
     },
     "vi": {
@@ -197309,10 +197357,10 @@
      "text_path": "/videos/49/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 473.74,
-     "dur": 7.99,
-     "source_hash": "sha256:330e0350c0d6fb25deeac47c79a4fa0eb575aebd41988ae792c91cf8dc14fb90",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 397.098,
+     "dur": 7.594,
+     "source_hash": "sha256:76e22d3712068cb28b16a68a51736be2b71c7edc1711d4662fd5276e048aa9e4",
      "text_path": "/videos/49/scenes/0/narration/ru"
     },
     "vi": {
@@ -197332,10 +197380,10 @@
      "text_path": "/videos/49/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 481.73,
-     "dur": 39.19,
-     "source_hash": "sha256:f75439d34cc492ebd216b4c054fde5961c9535eabd0bd142d1f5e728fd21c1f4",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 404.692,
+     "dur": 42.178,
+     "source_hash": "sha256:df7fb09a15b170eac7f26f7a9ec699acadf3603fc52823116d808283f4038fe3",
      "text_path": "/videos/49/scenes/1/narration/ru"
     },
     "vi": {
@@ -197355,10 +197403,10 @@
      "text_path": "/videos/50/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 520.92,
-     "dur": 51.46,
-     "source_hash": "sha256:21b0b64aae3849dbbb6e2365689fd05711172ac4d891095cb18aaa0a29ff5fd1",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 446.87,
+     "dur": 58.81,
+     "source_hash": "sha256:5cb0ac97c607c2278638222b2401e99d5abea7555ca792316e1c3374c6fdcfdb",
      "text_path": "/videos/50/scenes/0/narration/ru"
     },
     "vi": {
@@ -197378,10 +197426,10 @@
      "text_path": "/videos/51/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 572.38,
-     "dur": 49.7,
-     "source_hash": "sha256:4eaebe379c70f5706e31427f31cea6c19bb30ab32bfc10e89b2827d076c9d501",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 505.68,
+     "dur": 53.842,
+     "source_hash": "sha256:0091593e6450aa6f430847fe2b57642399ce0aa9323c0914eeeffbbef99e16e2",
      "text_path": "/videos/51/scenes/0/narration/ru"
     },
     "vi": {
@@ -197401,10 +197449,10 @@
      "text_path": "/videos/52/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 622.08,
-     "dur": 50.38,
-     "source_hash": "sha256:d994c9c6826eeeb0e0f2977658fa8f44404fcae4cb2a9b405c4c0c4eb7adddb7",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 559.522,
+     "dur": 55.33,
+     "source_hash": "sha256:ad830f449978260e07e54adf8d531372240923589dd4495cdf09e71e270dde21",
      "text_path": "/videos/52/scenes/0/narration/ru"
     },
     "vi": {
@@ -197424,10 +197472,10 @@
      "text_path": "/videos/53/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 672.46,
-     "dur": 41.04,
-     "source_hash": "sha256:0f2d85f2aaa986153fbeaf0b81eb66deccb98ac106a910040cb684cce02c99d1",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 614.852,
+     "dur": 47.074,
+     "source_hash": "sha256:eb63781fbe9229e17842a7bf2a0accb2ccb08c20a1b44bf90202f043c93065d4",
      "text_path": "/videos/53/scenes/0/narration/ru"
     },
     "vi": {
@@ -197447,10 +197495,10 @@
      "text_path": "/videos/53/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 713.5,
-     "dur": 23.52,
-     "source_hash": "sha256:275a2d48c7f7f23a580cfb84ae881c5d4cd149e883d1286ac870cae7e136d6fc",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 661.926,
+     "dur": 27.442,
+     "source_hash": "sha256:295c8320a8c393fbc508ddef43926d46c63a0458a551138aab9e0cb16fb21b81",
      "text_path": "/videos/53/scenes/1/narration/ru"
     },
     "vi": {
@@ -197470,10 +197518,10 @@
      "text_path": "/videos/54/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l14-ru.mp3",
-     "start": 308.18,
-     "dur": 8.38,
-     "source_hash": "sha256:0473e28f651ecaa22bd34c08266a78a2daabf930a037a495107ff5dcac990e84",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 689.368,
+     "dur": 10.498,
+     "source_hash": "sha256:d3920ab4f4399920f8fee23552546880358a7d65d5be5658128ae3b16eb75e6d",
      "text_path": "/videos/54/scenes/0/narration/ru"
     },
     "vi": {
@@ -197493,10 +197541,10 @@
      "text_path": "/videos/54/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l14-ru.mp3",
-     "start": 316.56,
-     "dur": 38.47,
-     "source_hash": "sha256:8c98af39bee2d9f119610ca4b183c7f69a424116f3ea5975193ac3f8873d5df7",
+     "file": "audio_ru/ru_6.mp3",
+     "start": 699.866,
+     "dur": 41.89,
+     "source_hash": "sha256:dc166fd7556ec7f4ff0450229539d180118f8bfb6ad05ce83d887e5e3b38cce0",
      "text_path": "/videos/54/scenes/1/narration/ru"
     },
     "vi": {
@@ -197516,10 +197564,10 @@
      "text_path": "/videos/55/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 500.71,
-     "dur": 52.1,
-     "source_hash": "sha256:f307ebb7b33bad067db6bed09fccf602eebb209a255043eda586bffaffd0ba5a",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 0.0,
+     "dur": 60.322,
+     "source_hash": "sha256:d3d1ead4976f84c79f3f0c86d7d0093ce6d8a4d0606dda078282c0387981dc7b",
      "text_path": "/videos/55/scenes/0/narration/ru"
     },
     "vi": {
@@ -197539,10 +197587,10 @@
      "text_path": "/videos/56/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 552.82,
-     "dur": 57.36,
-     "source_hash": "sha256:06d9f90a43120fecb264b25800622601f4fcbd187d9ec21832e5970fb9d2421b",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 60.322,
+     "dur": 63.61,
+     "source_hash": "sha256:b1e2a0e5613e883a4f24b959c9f79b3447412e188fb5e4e1357e8b0aefa73590",
      "text_path": "/videos/56/scenes/0/narration/ru"
     },
     "vi": {
@@ -197562,10 +197610,10 @@
      "text_path": "/videos/57/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 610.18,
-     "dur": 35.5,
-     "source_hash": "sha256:601e5d0ec914f57446214a9730000703950b4c4123fabf610097bf8d2fd0b531",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 123.932,
+     "dur": 42.466,
+     "source_hash": "sha256:091f9f00c74d2d457431bace91611c0f6095b54b8b61c70d4be05c0ab3c20ffd",
      "text_path": "/videos/57/scenes/0/narration/ru"
     },
     "vi": {
@@ -197585,10 +197633,10 @@
      "text_path": "/videos/57/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 645.67,
-     "dur": 29.4,
-     "source_hash": "sha256:86e9e1efbd6520284b269c61f01cfa2d4c57ea801f9cefd22fda95685b8027b7",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 166.398,
+     "dur": 32.218,
+     "source_hash": "sha256:b89e5ae8d2ad8af4f7e025275aabaf775c5e35f6f49176a69c9900656b495fee",
      "text_path": "/videos/57/scenes/1/narration/ru"
     },
     "vi": {
@@ -197608,10 +197656,10 @@
      "text_path": "/videos/58/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 675.07,
-     "dur": 39,
-     "source_hash": "sha256:ad7495b1f75f3936cb17bc86ff45c26b6da8f1c9e46e61bd43bca9e453939d11",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 198.616,
+     "dur": 43.306,
+     "source_hash": "sha256:d03fc8bdb5eaca99b573414307291c1cd78c796e0f54585fc0e523f4976a4ca2",
      "text_path": "/videos/58/scenes/0/narration/ru"
     },
     "vi": {
@@ -197631,10 +197679,10 @@
      "text_path": "/videos/58/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 714.07,
-     "dur": 42.34,
-     "source_hash": "sha256:5cd3480ce5c4d1d8229f000347e353bff7b231ab541052dbeeaab180ebc1fd7c",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 241.922,
+     "dur": 46.906,
+     "source_hash": "sha256:b93f4e804f62187760e554ead4412eeff127a6e35bd18beb4b7615287e6278ca",
      "text_path": "/videos/58/scenes/1/narration/ru"
     },
     "vi": {
@@ -197654,10 +197702,10 @@
      "text_path": "/videos/59/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 756.41,
-     "dur": 48.22,
-     "source_hash": "sha256:949e2fa82698eac93ffd9a4b2bd26d16d64dfd62dccfc0f578d93a32a72390c9",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 288.828,
+     "dur": 52.594,
+     "source_hash": "sha256:b463f71afe120af3fa7ac4653afd3b9bc47c118cff4446022c5c55223531a73b",
      "text_path": "/videos/59/scenes/0/narration/ru"
     },
     "vi": {
@@ -197677,10 +197725,10 @@
      "text_path": "/videos/59/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 804.62,
-     "dur": 62.88,
-     "source_hash": "sha256:1e779d0557de7cd5b1bd255f61a2038f259e668c7a4a15af89996072c036e96f",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 341.422,
+     "dur": 71.746,
+     "source_hash": "sha256:d68e87b543cb25c856c3e3a498eec3e95b663e632d57d791dd6fdc2969097083",
      "text_path": "/videos/59/scenes/1/narration/ru"
     },
     "vi": {
@@ -197700,10 +197748,10 @@
      "text_path": "/videos/59/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 867.5,
-     "dur": 12.6,
-     "source_hash": "sha256:9d239ca7877d7569ac6daae65b8d623fdbce99a8e6b4a4f4ea04adf7f9bb380a",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 413.168,
+     "dur": 14.026,
+     "source_hash": "sha256:10e5ae322146a40bbf6fbb58f7f33558b1cd6b0ace8e778d874ffc041969ba16",
      "text_path": "/videos/59/scenes/2/narration/ru"
     },
     "vi": {
@@ -197723,10 +197771,10 @@
      "text_path": "/videos/60/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l16-ru.mp3",
-     "start": 290.47,
-     "dur": 54.89,
-     "source_hash": "sha256:516e9fdbbd6facceaa9baeadfa47933f4392738264f777290a1cd2058025f1f8",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 427.194,
+     "dur": 61.09,
+     "source_hash": "sha256:34f0985a7aeddd3e31d3e84fb17010fe5a2deecbeb224698e6710fa17c48cbaf",
      "text_path": "/videos/60/scenes/0/narration/ru"
     },
     "vi": {
@@ -197746,10 +197794,10 @@
      "text_path": "/videos/61/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l17-ru.mp3",
-     "start": 276.65,
-     "dur": 46.08,
-     "source_hash": "sha256:8ef75dfaa289853d644348acee07ae43a71a681374c6a390adef7a86e3ae2b79",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 488.284,
+     "dur": 52.882,
+     "source_hash": "sha256:2a33d3512e6c2a1d796ac1577f5ff5dbd6745fb917dd349c2c456f8bb531ecc4",
      "text_path": "/videos/61/scenes/0/narration/ru"
     },
     "vi": {
@@ -197769,10 +197817,10 @@
      "text_path": "/videos/61/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l17-ru.mp3",
-     "start": 322.73,
-     "dur": 32.09,
-     "source_hash": "sha256:520e93b6ab94393cfbcc05c7a964168e07dbd2df580b3968aede822fe18406d2",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 541.166,
+     "dur": 40.45,
+     "source_hash": "sha256:ab4b974492cc7881b9bf7d80980b3ee4bf6578a10a73f144f38e9f4c318078ec",
      "text_path": "/videos/61/scenes/1/narration/ru"
     },
     "vi": {
@@ -197792,10 +197840,10 @@
      "text_path": "/videos/62/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l17-ru.mp3",
-     "start": 354.82,
-     "dur": 35.81,
-     "source_hash": "sha256:31af5afbf70946b794d948b17991b34e5bfb9d636fcb0f8b2f4122f40a87460a",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 581.616,
+     "dur": 45.466,
+     "source_hash": "sha256:f1a534bf13b665812253cc18bd3f015019456f46b05d9481e1614c65e68f29fb",
      "text_path": "/videos/62/scenes/0/narration/ru"
     },
     "vi": {
@@ -197815,10 +197863,10 @@
      "text_path": "/videos/62/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l17-ru.mp3",
-     "start": 390.62,
-     "dur": 26.04,
-     "source_hash": "sha256:277dbc39a6f3963f6f1e2b0ee1db84ea0d30c131599fbef1150a3f0470b9db6f",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 627.082,
+     "dur": 32.89,
+     "source_hash": "sha256:961a86cb8d3653e2094ade3c11b74a9576217e40427ed6e9576562b6846e6164",
      "text_path": "/videos/62/scenes/1/narration/ru"
     },
     "vi": {
@@ -197838,10 +197886,10 @@
      "text_path": "/videos/63/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 567.6,
-     "dur": 15.46,
-     "source_hash": "sha256:4ec8e6b758f4e21e561bce69c68c62b6176e09730c54ddbeff779d2f41fe63cd",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 659.972,
+     "dur": 21.418,
+     "source_hash": "sha256:363eb8d2dbd844747a7af43f9a6a636f0a43baf1d1778aa8edc1136a4950db38",
      "text_path": "/videos/63/scenes/0/narration/ru"
     },
     "vi": {
@@ -197861,10 +197909,10 @@
      "text_path": "/videos/63/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 583.06,
-     "dur": 19.3,
-     "source_hash": "sha256:7ffa90f09ca931ff88d121d711380d0323310f70788ee8f1137dc05772250b3b",
+     "file": "audio_ru/ru_7.mp3",
+     "start": 681.39,
+     "dur": 23.77,
+     "source_hash": "sha256:dffe2584cf3428260a1cb4f9c19b2c8a1017a8f5f8e1ee6d15f4533183ad98b6",
      "text_path": "/videos/63/scenes/1/narration/ru"
     },
     "vi": {
@@ -197884,10 +197932,10 @@
      "text_path": "/videos/64/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 602.35,
-     "dur": 36.29,
-     "source_hash": "sha256:17b6d05c851927e154d22ab01aec2c2510b1b6a1cfb631e8b7cc981e293d08be",
+     "file": "audio_ru/ru_8.mp3",
+     "start": 0.0,
+     "dur": 45.898,
+     "source_hash": "sha256:18f7687ef05d584389e45b9f4fb977f8efe978e5be5caac872a2fa68e87e01a2",
      "text_path": "/videos/64/scenes/0/narration/ru"
     },
     "vi": {
@@ -197907,10 +197955,10 @@
      "text_path": "/videos/65/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 638.64,
-     "dur": 56.3,
-     "source_hash": "sha256:131e7965fc413e3bf93aeccf3aaf3c11922cadb8f9a8a2c5722804c56748c849",
+     "file": "audio_ru/ru_8.mp3",
+     "start": 45.898,
+     "dur": 66.538,
+     "source_hash": "sha256:4968952a92b857ed8e74eca94db5b726039479a04d83a166bfd32b630036fa42",
      "text_path": "/videos/65/scenes/0/narration/ru"
     },
     "vi": {
@@ -197930,10 +197978,10 @@
      "text_path": "/videos/66/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 694.94,
-     "dur": 6.36,
-     "source_hash": "sha256:94bf2ba725c994293e0a8b45981e404b075c093c169a7ae428c70f8c32e91b45",
+     "file": "audio_ru/ru_8.mp3",
+     "start": 112.436,
+     "dur": 7.018,
+     "source_hash": "sha256:95e7aa488ec73a55bb9c4eac8c335551b3370cc59378385ab7d4e3dd2b6baf7a",
      "text_path": "/videos/66/scenes/0/narration/ru"
     },
     "vi": {
@@ -197953,10 +198001,10 @@
      "text_path": "/videos/66/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 701.3,
-     "dur": 3.31,
-     "source_hash": "sha256:1196d04e6c721e2865ea97965ea3023dd41dc2ac2d6bddb3fdec46bd97629afd",
+     "file": "audio_ru/ru_8.mp3",
+     "start": 119.454,
+     "dur": 2.77,
+     "source_hash": "sha256:12b36d593b558291c5bcee5e7467e0bc572c9c28a3025306a6814d67d65f0b5a",
      "text_path": "/videos/66/scenes/1/narration/ru"
     },
     "vi": {
@@ -197976,10 +198024,10 @@
      "text_path": "/videos/66/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 704.62,
-     "dur": 3.22,
-     "source_hash": "sha256:9925b743966d13a5f6e4f1a1bbdc2d84a1d3f6e5f4be4c0f0bc3bde043f550a9",
+     "file": "audio_ru/ru_8.mp3",
+     "start": 122.224,
+     "dur": 2.386,
+     "source_hash": "sha256:69334b75d5bdc0484ddd995c9af3da7cc7ada74f00f4cae2c517ad24572ec3c0",
      "text_path": "/videos/66/scenes/2/narration/ru"
     },
     "vi": {
@@ -197999,10 +198047,10 @@
      "text_path": "/videos/66/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 707.83,
-     "dur": 38.9,
-     "source_hash": "sha256:48274301f994369e80bef6e794186fefc00c75b95aba9eb834472f14b98a33fb",
+     "file": "audio_ru/ru_8.mp3",
+     "start": 124.61,
+     "dur": 37.474,
+     "source_hash": "sha256:761cb769e277e51b675d4bba4a1b4c1f547fea60417e33e448bb099eaa7f84b8",
      "text_path": "/videos/66/scenes/3/narration/ru"
     },
     "vi": {
@@ -200382,10 +200430,10 @@
      "text_path": "/videos/0/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 306.82,
-     "dur": 15,
-     "source_hash": "sha256:94b87a0e2f3dbd5d0bab92c6ed5bba41d2c6104eeb25023a65f44e2b76679be1",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 0.0,
+     "dur": 14.842,
+     "source_hash": "sha256:3c8f0d5f05e8504622e737b898a563c27e3e11aa1b3ac6e34a6f82a52c84cecc",
      "text_path": "/videos/0/scenes/0/narration/ru"
     },
     "vi": {
@@ -200405,10 +200453,10 @@
      "text_path": "/videos/0/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 321.82,
-     "dur": 14.45,
-     "source_hash": "sha256:74e8194f7eb1c9590dda19ebc2b4d5e57ba7fa6c10cb8377fd20a79744097728",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 14.842,
+     "dur": 17.338,
+     "source_hash": "sha256:c6a5ef8ead194d2fc3b4eb65f667be1e9a24d26fc363db2994aae5211f691477",
      "text_path": "/videos/0/scenes/1/narration/ru"
     },
     "vi": {
@@ -200428,10 +200476,10 @@
      "text_path": "/videos/0/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 336.26,
-     "dur": 22.32,
-     "source_hash": "sha256:2af355bfc4d1f1ccb5a317f3025261bab40e899ef4240714204da2c85b3859c5",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 32.18,
+     "dur": 26.626,
+     "source_hash": "sha256:db0ff6f0ff6d8d59e6a0957c405022ecf678733d52692daa22a418720e94170b",
      "text_path": "/videos/0/scenes/2/narration/ru"
     },
     "vi": {
@@ -200451,10 +200499,10 @@
      "text_path": "/videos/0/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 358.58,
-     "dur": 18.53,
-     "source_hash": "sha256:18670eeb78b875034f26fddaaf6bf386901da918264478db65939afecb26f82c",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 58.806,
+     "dur": 20.842,
+     "source_hash": "sha256:a2080689215ab8af80e181b3be349585bf54e02fb09565224645c8013898e764",
      "text_path": "/videos/0/scenes/3/narration/ru"
     },
     "vi": {
@@ -200474,10 +200522,10 @@
      "text_path": "/videos/0/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 377.11,
-     "dur": 19.85,
-     "source_hash": "sha256:dbff7521af52302247f53dc9ce84ba034327dc7541e92b9be3f0eb4147695973",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 79.648,
+     "dur": 23.53,
+     "source_hash": "sha256:39b2965d2df7b345a707b3426ef3b7be6634ad28a1f25a52376ea52a8a200e38",
      "text_path": "/videos/0/scenes/4/narration/ru"
     },
     "vi": {
@@ -200497,10 +200545,10 @@
      "text_path": "/videos/0/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 396.96,
-     "dur": 18.41,
-     "source_hash": "sha256:2aaec3fb5cfbb0db9f89dd294f5d35a3bd79ea9043dd61f05e9947641017ddc3",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 103.178,
+     "dur": 20.89,
+     "source_hash": "sha256:3666e387346f849d8c6f8563364c829ec5b5c10f7b727dcaa0bbc8a7c898cbe9",
      "text_path": "/videos/0/scenes/5/narration/ru"
     },
     "vi": {
@@ -200520,10 +200568,10 @@
      "text_path": "/videos/0/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l1-ru.mp3",
-     "start": 415.37,
-     "dur": 16.99,
-     "source_hash": "sha256:652c7271793f29656d695a162db84e9bb0b0b3ae563235d458e8a18c44613dec",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 124.068,
+     "dur": 19.138,
+     "source_hash": "sha256:23672984e303e7e2e35a5df8e12f16df450469bbd62a8d9d1eba6f190b939d56",
      "text_path": "/videos/0/scenes/6/narration/ru"
     },
     "vi": {
@@ -200543,10 +200591,10 @@
      "text_path": "/videos/1/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l2-ru.mp3",
-     "start": 221.06,
-     "dur": 9.89,
-     "source_hash": "sha256:c8a5113461f95695c0ea8f9906f8f9b8f23e9b876186d3c5695bb4c97ddaf8d0",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 143.206,
+     "dur": 9.874,
+     "source_hash": "sha256:413c75e8fc800558760622bf9492404a0a0891ae4009947335017dee4f362418",
      "text_path": "/videos/1/scenes/0/narration/ru"
     },
     "vi": {
@@ -200566,10 +200614,10 @@
      "text_path": "/videos/1/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l2-ru.mp3",
-     "start": 230.95,
-     "dur": 15.55,
-     "source_hash": "sha256:beeca866dded67f8b7a6eac61e02d82e2b88fcb0db404dfbbba17e310a8ce578",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 153.08,
+     "dur": 16.858,
+     "source_hash": "sha256:82641af92fdb48dcc0b7cfc8a9f958216ef22550ddd7c3ef386d88d999789cab",
      "text_path": "/videos/1/scenes/1/narration/ru"
     },
     "vi": {
@@ -200589,10 +200637,10 @@
      "text_path": "/videos/1/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l2-ru.mp3",
-     "start": 246.5,
-     "dur": 10.68,
-     "source_hash": "sha256:1ea65b70fe7ebcccfca5351caca6404ef8ffabe74cd4aa5ec70f8a5b75aebae3",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 169.938,
+     "dur": 11.674,
+     "source_hash": "sha256:fe20be6c23f7f782bf8379e260f1672ef28a9cd6d7de26a0dd48852cc684224d",
      "text_path": "/videos/1/scenes/2/narration/ru"
     },
     "vi": {
@@ -200612,10 +200660,10 @@
      "text_path": "/videos/1/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l2-ru.mp3",
-     "start": 257.18,
-     "dur": 9.67,
-     "source_hash": "sha256:7d41a213303a447aa62d69a9d70673fddb8de8663a426828f8fd0f1e12ae0cf8",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 181.612,
+     "dur": 10.066,
+     "source_hash": "sha256:f708de09170e6c5fb45aea1aa4749f4d71f0076b59d55ae9d59976cf4fc3c56e",
      "text_path": "/videos/1/scenes/3/narration/ru"
     },
     "vi": {
@@ -200635,10 +200683,10 @@
      "text_path": "/videos/1/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l2-ru.mp3",
-     "start": 266.86,
-     "dur": 11.04,
-     "source_hash": "sha256:7e399da979f1365e744a5464b5c212da0f06533e800b5114e5afc750f1c48ab0",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 191.678,
+     "dur": 12.49,
+     "source_hash": "sha256:86232bb580ddd1d02cb2047a684d58fcb47c6ddc4587f1b48df02a2f3dc9317c",
      "text_path": "/videos/1/scenes/4/narration/ru"
     },
     "vi": {
@@ -200658,10 +200706,10 @@
      "text_path": "/videos/1/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l2-ru.mp3",
-     "start": 277.9,
-     "dur": 11.76,
-     "source_hash": "sha256:14d3cf88e6e9f4c26bf9f4f6b7b8658daae380fad1e2d9b5f1004a2fc8d352f0",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 204.168,
+     "dur": 13.115,
+     "source_hash": "sha256:e252ce62d4334bf58d4d08ccc8605b4bdbfb4cee30a192ba7823397909ba641c",
      "text_path": "/videos/1/scenes/5/narration/ru"
     },
     "vi": {
@@ -200681,10 +200729,10 @@
      "text_path": "/videos/1/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l2-ru.mp3",
-     "start": 289.66,
-     "dur": 13.87,
-     "source_hash": "sha256:a7730f4c2721facdb8ff18b6d0028cf83285bf83892a1b1d8d6527625ab4e46b",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 217.283,
+     "dur": 16.258,
+     "source_hash": "sha256:4b9f8a51c470d4d979f332bc7d36d772d140e18ea26b9c36721c061c91549ee7",
      "text_path": "/videos/1/scenes/6/narration/ru"
     },
     "vi": {
@@ -200704,10 +200752,10 @@
      "text_path": "/videos/1/scenes/7/narration/uz"
     },
     "ru": {
-     "file": "audio/l2-ru.mp3",
-     "start": 303.53,
-     "dur": 11.38,
-     "source_hash": "sha256:8de7b15686851799b4b23746a90a5b3279498f1006773b2de116eb57e24683d1",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 233.541,
+     "dur": 12.226,
+     "source_hash": "sha256:fee8a6f34285e63b42ef6120ea0bf7f6ac80e3b74a59fc7ba0df754e31a9f11b",
      "text_path": "/videos/1/scenes/7/narration/ru"
     },
     "vi": {
@@ -200727,10 +200775,10 @@
      "text_path": "/videos/2/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l3-ru.mp3",
-     "start": 135.82,
-     "dur": 10.73,
-     "source_hash": "sha256:8c2286edd7bb66b66a471bcd4ace40b07719ed6878e0019b53997b63a5bcbf0e",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 245.767,
+     "dur": 9.322,
+     "source_hash": "sha256:4ec7bbdcfc1a81fa0f78118d11713c2655ca739fee3ba77029df0dbd9500f59b",
      "text_path": "/videos/2/scenes/0/narration/ru"
     },
     "vi": {
@@ -200750,10 +200798,10 @@
      "text_path": "/videos/2/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l3-ru.mp3",
-     "start": 146.54,
-     "dur": 16.51,
-     "source_hash": "sha256:01ea651e814d6302fe2a05b8fb252189ec4cc9be5b72260530ee696aaad72d0b",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 255.089,
+     "dur": 17.002,
+     "source_hash": "sha256:6059ee05d623d2e4cefd3d88c526e00de0fc69e1343ff53bea1915ff62cb9c0c",
      "text_path": "/videos/2/scenes/1/narration/ru"
     },
     "vi": {
@@ -200773,10 +200821,10 @@
      "text_path": "/videos/2/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l3-ru.mp3",
-     "start": 163.06,
-     "dur": 17.95,
-     "source_hash": "sha256:001183d0bbe4d3842fc46d78cde0109aa88d58328be115111ccfed0816890c89",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 272.091,
+     "dur": 19.738,
+     "source_hash": "sha256:9c1f36c62d0f6efbbeb75e720b79f67baaa47ab5512f08dd20e1231407879cc0",
      "text_path": "/videos/2/scenes/2/narration/ru"
     },
     "vi": {
@@ -200796,10 +200844,10 @@
      "text_path": "/videos/2/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l3-ru.mp3",
-     "start": 181.01,
-     "dur": 15.62,
-     "source_hash": "sha256:0bbf81e1d32124441342c85b60daa0413cd3f84ef00ef20b4478e64ccc04386f",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 291.829,
+     "dur": 17.554,
+     "source_hash": "sha256:81b5ece97557a0e33a768b54e257d659cd1f24190a3d7afa4572ab063b6ac7e0",
      "text_path": "/videos/2/scenes/3/narration/ru"
     },
     "vi": {
@@ -200819,10 +200867,10 @@
      "text_path": "/videos/2/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l3-ru.mp3",
-     "start": 196.63,
-     "dur": 11.83,
-     "source_hash": "sha256:92846d0a839427ef744c090b2cf5e273c67d05c231a3578857669ae18b3f86ec",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 309.383,
+     "dur": 11.578,
+     "source_hash": "sha256:0d51348da4e79f2cad0da7a4f98f0ce85984b22948fbdc54328cd1fde9b6ea0d",
      "text_path": "/videos/2/scenes/4/narration/ru"
     },
     "vi": {
@@ -200842,10 +200890,10 @@
      "text_path": "/videos/2/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l3-ru.mp3",
-     "start": 208.46,
-     "dur": 17.02,
-     "source_hash": "sha256:b3a47eb3f54873ecac048110f209d1f0c757bf7289cefaef7c7a5da003b84af8",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 320.961,
+     "dur": 19.018,
+     "source_hash": "sha256:ac08cf7e3cc254367a9d035fddf461f7572cecbaf72210df4b1cb968360609e9",
      "text_path": "/videos/2/scenes/5/narration/ru"
     },
     "vi": {
@@ -200865,10 +200913,10 @@
      "text_path": "/videos/2/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l3-ru.mp3",
-     "start": 225.48,
-     "dur": 16.7,
-     "source_hash": "sha256:c70dcbf38c2f6d0b214d8d514fb84c5f1062adcce82a90f774b3844f134f49bf",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 339.979,
+     "dur": 18.274,
+     "source_hash": "sha256:8e9648e5ad5c48676219df31128c12cadc36e5851bfe1d9fc0de13d099320788",
      "text_path": "/videos/2/scenes/6/narration/ru"
     },
     "vi": {
@@ -200888,10 +200936,10 @@
      "text_path": "/videos/3/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l4-ru.mp3",
-     "start": 369.05,
-     "dur": 12.12,
-     "source_hash": "sha256:2c68e13a70538190ebb7887b951ead0b590da474eb7fc4554a87eb63fc5d86f4",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 358.253,
+     "dur": 11.962,
+     "source_hash": "sha256:aee7577aacac3dba5326878db17e3012ec344a44a192469a07a922a42561c5cd",
      "text_path": "/videos/3/scenes/0/narration/ru"
     },
     "vi": {
@@ -200911,10 +200959,10 @@
      "text_path": "/videos/3/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l4-ru.mp3",
-     "start": 381.17,
-     "dur": 12.74,
-     "source_hash": "sha256:f434a6f2f655eb47a22c7ef91660bb71de21818a685c4991ed6395995c1beff1",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 370.215,
+     "dur": 13.018,
+     "source_hash": "sha256:5e345193196f23ec39e20e2d8ddc3d6a3dd00f1b7703cfb3e6423c537e9e23bd",
      "text_path": "/videos/3/scenes/1/narration/ru"
     },
     "vi": {
@@ -200934,10 +200982,10 @@
      "text_path": "/videos/3/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l4-ru.mp3",
-     "start": 393.91,
-     "dur": 15.24,
-     "source_hash": "sha256:e3066535a1297f1639175994aa05136788dd12988a8b6e4d56b1091b3d87fe60",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 383.233,
+     "dur": 15.61,
+     "source_hash": "sha256:7be2d9ac09d8046349eac428e5dd26656ffc5e5441919d4aa9b9e3346a0d62fc",
      "text_path": "/videos/3/scenes/2/narration/ru"
     },
     "vi": {
@@ -200957,10 +201005,10 @@
      "text_path": "/videos/3/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l4-ru.mp3",
-     "start": 409.15,
-     "dur": 12.12,
-     "source_hash": "sha256:cadd98e6c37898873f15b47fb721a8e50200fcd8e223b07c49f2efd48c473ef7",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 398.843,
+     "dur": 13.258,
+     "source_hash": "sha256:3e2d8934cd90dab370bd73f6515bbf614be2b1b9b12ebd6d0f0e081003a95aa5",
      "text_path": "/videos/3/scenes/3/narration/ru"
     },
     "vi": {
@@ -200980,10 +201028,10 @@
      "text_path": "/videos/3/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l4-ru.mp3",
-     "start": 421.27,
-     "dur": 14.93,
-     "source_hash": "sha256:ca71141e186f0a262183f013ceaa631b2bb6d3d1feb51fd7a8c4caffb5a7dcaa",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 412.101,
+     "dur": 15.802,
+     "source_hash": "sha256:fb2bb62506694b3c7d376127bc5b33b651e93a9570a3bd1db3efe31b56e79223",
      "text_path": "/videos/3/scenes/4/narration/ru"
     },
     "vi": {
@@ -201003,10 +201051,10 @@
      "text_path": "/videos/3/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l4-ru.mp3",
-     "start": 436.2,
-     "dur": 14.16,
-     "source_hash": "sha256:1a9e835746c15ead17d01fc2d2cbecf92fc0ebe0b800521fef8df64b15fb9a7c",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 427.903,
+     "dur": 16.834,
+     "source_hash": "sha256:05e9f5d31335374a5bbca488b176a6b9f127cd0cffebbcf6a8cc98a0c1839450",
      "text_path": "/videos/3/scenes/5/narration/ru"
     },
     "vi": {
@@ -201026,10 +201074,10 @@
      "text_path": "/videos/3/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l4-ru.mp3",
-     "start": 450.36,
-     "dur": 15.41,
-     "source_hash": "sha256:88379960aebb6599f572d68d378b8528ac66a9bf0527687642b85a3821aa5eab",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 444.737,
+     "dur": 16.306,
+     "source_hash": "sha256:26c6c275b43159eb564635a2fb1e093c30f2c45f798f3a38d142df412a23775c",
      "text_path": "/videos/3/scenes/6/narration/ru"
     },
     "vi": {
@@ -201049,10 +201097,10 @@
      "text_path": "/videos/4/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 243.24,
-     "dur": 13.7,
-     "source_hash": "sha256:ae158f502feef5f39fa575b61d6c154bfe28cd1d90eeb5d3c3a9ab450d144181",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 461.043,
+     "dur": 13.906,
+     "source_hash": "sha256:c5e8fe05d9686caa325159c7261f8702f241728ba756fa665d5e0108c62f8771",
      "text_path": "/videos/4/scenes/0/narration/ru"
     },
     "vi": {
@@ -201072,10 +201120,10 @@
      "text_path": "/videos/4/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 256.94,
-     "dur": 8.9,
-     "source_hash": "sha256:cc54c6cea986d62131455a7cb09de74a805f91ab3403b5bcf3fd815b0ddbc80a",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 474.949,
+     "dur": 8.962,
+     "source_hash": "sha256:9f2f1b1362142ffa9060c263ba98888c01b3d2f4a745dbfc600c675090fcb81d",
      "text_path": "/videos/4/scenes/1/narration/ru"
     },
     "vi": {
@@ -201095,10 +201143,10 @@
      "text_path": "/videos/4/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 265.85,
-     "dur": 13.3,
-     "source_hash": "sha256:3c10702748a670fcf585d82ec6d9a06fcd138c56750c3d02a7b6cdf795ea68d0",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 483.911,
+     "dur": 13.642,
+     "source_hash": "sha256:72d2e818411f738405313f9bf89a71c8111653b2b3f2388c761744ea121ec5fd",
      "text_path": "/videos/4/scenes/2/narration/ru"
     },
     "vi": {
@@ -201118,10 +201166,10 @@
      "text_path": "/videos/4/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 279.14,
-     "dur": 16.03,
-     "source_hash": "sha256:e40752eec36193263bf3efa548af0fb03b27febd8a5a881da8c020cf9477f878",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 497.553,
+     "dur": 17.314,
+     "source_hash": "sha256:d65a1f1230f91ebf068907267627d2a5073556f1f813949f5267044c26ffbe92",
      "text_path": "/videos/4/scenes/3/narration/ru"
     },
     "vi": {
@@ -201141,10 +201189,10 @@
      "text_path": "/videos/4/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 295.18,
-     "dur": 16.92,
-     "source_hash": "sha256:54827d249b95ab55c956c7446b3cfc9453d1d6aa8dc9ceb98e7a70b2edbd9a0d",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 514.867,
+     "dur": 20.842,
+     "source_hash": "sha256:91996505de4318d9c83f9e657a10bea16223fb1dd6874250a6a5fadbceb780f0",
      "text_path": "/videos/4/scenes/4/narration/ru"
     },
     "vi": {
@@ -201164,10 +201212,10 @@
      "text_path": "/videos/4/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 312.1,
-     "dur": 14.06,
-     "source_hash": "sha256:98a4c4902ca7c46fccfc33afd2927aec50168140b41b1beddddec142895ebb19",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 535.709,
+     "dur": 14.65,
+     "source_hash": "sha256:ddd4467530b8099c80754281daae1f1b715cacc7251c9ebd1217165f8a412512",
      "text_path": "/videos/4/scenes/5/narration/ru"
     },
     "vi": {
@@ -201187,10 +201235,10 @@
      "text_path": "/videos/4/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l5-ru.mp3",
-     "start": 326.16,
-     "dur": 13.34,
-     "source_hash": "sha256:bc93fb590cd0ed45ffb896e8985345a4f13638ae79524a00298ecfbd28ef5639",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 550.359,
+     "dur": 14.602,
+     "source_hash": "sha256:c7b95392a6ec654912ace864c7d402d0e04692c091d6346830d21d4af1bd269f",
      "text_path": "/videos/4/scenes/6/narration/ru"
     },
     "vi": {
@@ -201210,10 +201258,10 @@
      "text_path": "/videos/5/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 279.5,
-     "dur": 10.66,
-     "source_hash": "sha256:67947017abd5f1ac315c8bb7fdbaa24c7d6f28435e4e6a9779c0bf4be86360ba",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 564.961,
+     "dur": 11.602,
+     "source_hash": "sha256:2ce247feb4a8473545c12f3b212838816bbf2d0576d7332f4f7f49fd877a4465",
      "text_path": "/videos/5/scenes/0/narration/ru"
     },
     "vi": {
@@ -201233,10 +201281,10 @@
      "text_path": "/videos/5/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 290.16,
-     "dur": 16.75,
-     "source_hash": "sha256:20d54337660fc62234a27a240e8f78ac0c035b9cb1fb1ff2bb9d7f70ed2151d1",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 576.563,
+     "dur": 17.506,
+     "source_hash": "sha256:bb87e654d58dc62d64cbc0ef5a8653b33192b2bb8be88c80ebd47f494b8816e4",
      "text_path": "/videos/5/scenes/1/narration/ru"
     },
     "vi": {
@@ -201256,10 +201304,10 @@
      "text_path": "/videos/5/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 306.91,
-     "dur": 10.97,
-     "source_hash": "sha256:4692138b3bf8669446be462ca5937bfcc0a67167bce3b13c60d263b276b55107",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 594.069,
+     "dur": 12.754,
+     "source_hash": "sha256:39ae167b584029265c9fb03d94ec4b90c82fc605829b5f57921e3c7144720d25",
      "text_path": "/videos/5/scenes/2/narration/ru"
     },
     "vi": {
@@ -201279,10 +201327,10 @@
      "text_path": "/videos/5/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 317.88,
-     "dur": 13.63,
-     "source_hash": "sha256:8d3aea45ff531a2132bd84311d9f5b18ba3748381788f473fdc2411592a598ec",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 606.823,
+     "dur": 15.154,
+     "source_hash": "sha256:009c6b5e0f5b8d9281eba6f6809fb08fe9139e16fd2aa0b4a6cbdb218f581a3a",
      "text_path": "/videos/5/scenes/3/narration/ru"
     },
     "vi": {
@@ -201302,10 +201350,10 @@
      "text_path": "/videos/5/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 331.51,
-     "dur": 11.57,
-     "source_hash": "sha256:c0be7387239223d2f080408cabd979b058e30ffd6a6242c80433a3bcaa734c88",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 621.977,
+     "dur": 12.634,
+     "source_hash": "sha256:57b1acda055df27f121f5b56974bbcfe6249f5524bbfadb60ab3a1888934b290",
      "text_path": "/videos/5/scenes/4/narration/ru"
     },
     "vi": {
@@ -201325,10 +201373,10 @@
      "text_path": "/videos/5/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 343.08,
-     "dur": 16.1,
-     "source_hash": "sha256:cc069e053fa7ec4be096bbe095a287a3d18a545490759259338a663267311e39",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 634.611,
+     "dur": 17.266,
+     "source_hash": "sha256:7209f347e33afea4d0e9d4072cc7bfe43e04cd2ac4bab234e0eb9f4b32c01993",
      "text_path": "/videos/5/scenes/5/narration/ru"
     },
     "vi": {
@@ -201348,10 +201396,10 @@
      "text_path": "/videos/5/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 359.18,
-     "dur": 12.77,
-     "source_hash": "sha256:a119561e2d3b80302e545dc902a3aec2cb56f47e4960d1cd551aae7ab15786c5",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 651.877,
+     "dur": 13.714,
+     "source_hash": "sha256:812aa0b7ea8af34f6268806d0a10aeaa9c805a67adb5acf56778ad9c98893eed",
      "text_path": "/videos/5/scenes/6/narration/ru"
     },
     "vi": {
@@ -201371,10 +201419,10 @@
      "text_path": "/videos/5/scenes/7/narration/uz"
     },
     "ru": {
-     "file": "audio/l6-ru.mp3",
-     "start": 371.95,
-     "dur": 13.22,
-     "source_hash": "sha256:767afcd171e52ece04b6d63bfdf0e53c22a6d15282881a469ff108f3e8b2a804",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 665.591,
+     "dur": 13.378,
+     "source_hash": "sha256:d030e639dc8edc6ec109d9a0a4a903b83aaeb405c394159f6bb8c4ce449431c5",
      "text_path": "/videos/5/scenes/7/narration/ru"
     },
     "vi": {
@@ -201394,10 +201442,10 @@
      "text_path": "/videos/6/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l7-ru.mp3",
-     "start": 254.16,
-     "dur": 14.33,
-     "source_hash": "sha256:6a23c3f5e656df506eaef3bd4f3ac408d2ebd58e5ade2be5f271aea84bb30a31",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 678.969,
+     "dur": 14.914,
+     "source_hash": "sha256:e074ba29a5b7e5494df05fa714e4a12cf28a6e820a965697b48383fa60d98d24",
      "text_path": "/videos/6/scenes/0/narration/ru"
     },
     "vi": {
@@ -201417,10 +201465,10 @@
      "text_path": "/videos/6/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l7-ru.mp3",
-     "start": 268.49,
-     "dur": 15,
-     "source_hash": "sha256:5a052251ec2117ccb13fa2202660b6ca13521ce87e49a2868b6d38e0da9a15fd",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 693.883,
+     "dur": 15.874,
+     "source_hash": "sha256:e035ecaeab2deaf78abb3de952d32d35d1ae85793b4ead8b1bf061012361d01c",
      "text_path": "/videos/6/scenes/1/narration/ru"
     },
     "vi": {
@@ -201440,10 +201488,10 @@
      "text_path": "/videos/6/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l7-ru.mp3",
-     "start": 283.49,
-     "dur": 13.99,
-     "source_hash": "sha256:54920f0bdc549fac8c16ac5a2988a4af5b83f150cc0c7e86c31a6ee427372740",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 709.757,
+     "dur": 15.082,
+     "source_hash": "sha256:0f41fd1b15d8dbd9e8940a6fe59c5c5080f95c87dc49e07385625fe603ed2b5f",
      "text_path": "/videos/6/scenes/2/narration/ru"
     },
     "vi": {
@@ -201463,10 +201511,10 @@
      "text_path": "/videos/6/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l7-ru.mp3",
-     "start": 297.48,
-     "dur": 9.02,
-     "source_hash": "sha256:ffb6bbc17214bd03ad3cc51f74fff0fe346bb64c0a01a46debdde56f8ea5d3fb",
+     "file": "audio_ru/ru_1.mp3",
+     "start": 724.839,
+     "dur": 9.658,
+     "source_hash": "sha256:d9e91bd81002b2f1e0896fa2b597873eabe7f0f3d7e6876e2bc2a95d1841e1bd",
      "text_path": "/videos/6/scenes/3/narration/ru"
     },
     "vi": {
@@ -201486,10 +201534,10 @@
      "text_path": "/videos/6/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l7-ru.mp3",
-     "start": 306.5,
-     "dur": 14.11,
-     "source_hash": "sha256:84e81887a01718c1dbe7bddba846d3a5564dde188ae12004ca589973c4a74a3b",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 0.0,
+     "dur": 14.914,
+     "source_hash": "sha256:fd59cf6aa5054051486e03473d2b29c8c05d0a4ef649ca76ed228a1a13004d8c",
      "text_path": "/videos/6/scenes/4/narration/ru"
     },
     "vi": {
@@ -201509,10 +201557,10 @@
      "text_path": "/videos/6/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l7-ru.mp3",
-     "start": 320.62,
-     "dur": 16.7,
-     "source_hash": "sha256:4e84ff459dac5a9086dacf158fd474ab35faa23e5c89872b2835391e33ece7a4",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 14.914,
+     "dur": 18.082,
+     "source_hash": "sha256:e859feb523be8500afd68a9b8b3a0766e24297923d8fe4d1ad28d9af686cb0df",
      "text_path": "/videos/6/scenes/5/narration/ru"
     },
     "vi": {
@@ -201532,10 +201580,10 @@
      "text_path": "/videos/6/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l7-ru.mp3",
-     "start": 337.32,
-     "dur": 10.92,
-     "source_hash": "sha256:34206281b1a0ce55043fcf58331e3ac296e2a66b84ecf8f2240a116b60bb0dc9",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 32.996,
+     "dur": 11.506,
+     "source_hash": "sha256:f00fc7c0903a5e52b984aab057e662d4c89035e37d58a04ba63b57032d3931bb",
      "text_path": "/videos/6/scenes/6/narration/ru"
     },
     "vi": {
@@ -201555,10 +201603,10 @@
      "text_path": "/videos/7/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l8-ru.mp3",
-     "start": 292.42,
-     "dur": 10.2,
-     "source_hash": "sha256:090b47f1744fae308f71d2272e08b4d1e681fbaaa799aa0298dd559c48ef875a",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 44.502,
+     "dur": 11.29,
+     "source_hash": "sha256:23eedc73f5af266f475ebffd8f198b1badc74fe77225097a0253bdda8e4ab52d",
      "text_path": "/videos/7/scenes/0/narration/ru"
     },
     "vi": {
@@ -201578,10 +201626,10 @@
      "text_path": "/videos/7/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l8-ru.mp3",
-     "start": 302.62,
-     "dur": 16.68,
-     "source_hash": "sha256:cc1231807db9805d02015b46243d385e7ddd26df9c7ddc2c88c4a8ba072a3a19",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 55.792,
+     "dur": 18.634,
+     "source_hash": "sha256:22428b4431cb363d063d920ba0e7ba21f60460e0753fdbc6d04cdba3c2027645",
      "text_path": "/videos/7/scenes/1/narration/ru"
     },
     "vi": {
@@ -201601,10 +201649,10 @@
      "text_path": "/videos/7/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l8-ru.mp3",
-     "start": 319.3,
-     "dur": 13.37,
-     "source_hash": "sha256:662fddacbeaf03f307be99a072cad19c88ccad06ab9252415556fa12053bfbdb",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 74.426,
+     "dur": 16.114,
+     "source_hash": "sha256:959a693fef2591c089761c2f52bd833f9a19418cef1ec7c0248fe5f8075e4732",
      "text_path": "/videos/7/scenes/2/narration/ru"
     },
     "vi": {
@@ -201624,10 +201672,10 @@
      "text_path": "/videos/7/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l8-ru.mp3",
-     "start": 332.66,
-     "dur": 15.02,
-     "source_hash": "sha256:4818bf98537f9b44b8861265930ad4949f9e1ab8a16c00f5ce731a9825596b69",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 90.54,
+     "dur": 15.346,
+     "source_hash": "sha256:3eb733ae3f0111db0e29acde8d54a6af818a5ab3e223690aa419de850378530b",
      "text_path": "/videos/7/scenes/3/narration/ru"
     },
     "vi": {
@@ -201647,10 +201695,10 @@
      "text_path": "/videos/7/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l8-ru.mp3",
-     "start": 347.69,
-     "dur": 16.1,
-     "source_hash": "sha256:d4dd74ad2ac79b5c653657ea2e3590e51779d66a9be66ab0014f58964617bdd0",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 105.886,
+     "dur": 17.362,
+     "source_hash": "sha256:ce0e03dccb120470b78ddac4dd066a687c986e5189430df8ef45de7c711b0c49",
      "text_path": "/videos/7/scenes/4/narration/ru"
     },
     "vi": {
@@ -201670,10 +201718,10 @@
      "text_path": "/videos/7/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l8-ru.mp3",
-     "start": 363.79,
-     "dur": 16.63,
-     "source_hash": "sha256:a8cca28cd618e38f7ce9cc64e1db09e0bc0921e00776338bb61508954e31a8cd",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 123.248,
+     "dur": 18.01,
+     "source_hash": "sha256:47ffb776d70cf55f24f598590c14a0e2592ac13aae4075803ef47c02e7207fa5",
      "text_path": "/videos/7/scenes/5/narration/ru"
     },
     "vi": {
@@ -201693,10 +201741,10 @@
      "text_path": "/videos/7/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l8-ru.mp3",
-     "start": 380.42,
-     "dur": 14.59,
-     "source_hash": "sha256:5252451dcc7b1f64368f270f3cc5f86ca4411052b25356d447280da433e86e84",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 141.258,
+     "dur": 15.01,
+     "source_hash": "sha256:6bb023e4d82190d2eda5d4aba98dded423cc8bcda0ca881b10ca7c3fc560a9c3",
      "text_path": "/videos/7/scenes/6/narration/ru"
     },
     "vi": {
@@ -201716,10 +201764,10 @@
      "text_path": "/videos/8/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l9-ru.mp3",
-     "start": 290.98,
-     "dur": 9.26,
-     "source_hash": "sha256:429cd330fe1865f4321f85abc337b85630052ca078a73b82d1d13e72b716b9a4",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 156.268,
+     "dur": 9.826,
+     "source_hash": "sha256:dbd8f6a6d3d6e6e4e6ad9ac7eedde0460dce59e25d1ef751f85e7e8520224d82",
      "text_path": "/videos/8/scenes/0/narration/ru"
     },
     "vi": {
@@ -201739,10 +201787,10 @@
      "text_path": "/videos/8/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l9-ru.mp3",
-     "start": 300.24,
-     "dur": 10.87,
-     "source_hash": "sha256:77a1d84fa6468652c7b8b2838a584e78358e27528d9e5e46441c9f0b9118a8cf",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 166.094,
+     "dur": 12.154,
+     "source_hash": "sha256:89f396684ecd526d85d0b90a51565df10966a7dc93db5ccd5a66e31ca34ac935",
      "text_path": "/videos/8/scenes/1/narration/ru"
     },
     "vi": {
@@ -201762,10 +201810,10 @@
      "text_path": "/videos/8/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l9-ru.mp3",
-     "start": 311.11,
-     "dur": 10.51,
-     "source_hash": "sha256:0c4ee23c77c1c3ccaf26f3f528b4dac4c4ba4c1f7541d405a8ae27326de687e9",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 178.248,
+     "dur": 10.474,
+     "source_hash": "sha256:9853f05e3f5c01211f5cbb53aa3debfe172ccc54a0657e793f19dc32ddd69136",
      "text_path": "/videos/8/scenes/2/narration/ru"
     },
     "vi": {
@@ -201785,10 +201833,10 @@
      "text_path": "/videos/8/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l9-ru.mp3",
-     "start": 321.62,
-     "dur": 13.94,
-     "source_hash": "sha256:43622197829a561f55f71d4b62464b29224b7012b7e8ad6ad0280b3e38baa5fe",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 188.722,
+     "dur": 14.818,
+     "source_hash": "sha256:c8eb158f0b873871ff83006def5ea92ee324eeead2530f48d1ac3c2edb5ead59",
      "text_path": "/videos/8/scenes/3/narration/ru"
     },
     "vi": {
@@ -201808,10 +201856,10 @@
      "text_path": "/videos/8/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l9-ru.mp3",
-     "start": 335.57,
-     "dur": 13.18,
-     "source_hash": "sha256:056861927f816e6d02ae77d24de390fc15972500d7f7bb7f33b92996a37bae31",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 203.54,
+     "dur": 13.93,
+     "source_hash": "sha256:6ed151adca8c0b3d0abdf002b3c4eb6d3764a8399a9e7f1a6739d739ef1b5553",
      "text_path": "/videos/8/scenes/4/narration/ru"
     },
     "vi": {
@@ -201831,10 +201879,10 @@
      "text_path": "/videos/8/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l9-ru.mp3",
-     "start": 348.74,
-     "dur": 11.69,
-     "source_hash": "sha256:94cbbc0520564dca1cba1001c357b1316adf4ce64dd4016ed3989f1c16eab4c1",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 217.47,
+     "dur": 10.618,
+     "source_hash": "sha256:215fe92beb0a4a307d9f9c1f3ac2e3b650f2d88a7d0df93e3d21b9700955871f",
      "text_path": "/videos/8/scenes/5/narration/ru"
     },
     "vi": {
@@ -201854,10 +201902,10 @@
      "text_path": "/videos/8/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l9-ru.mp3",
-     "start": 360.43,
-     "dur": 11.93,
-     "source_hash": "sha256:d74237cf74ccf598b45a090a421e3015280a37bf7454e5189c699a5aabe7acdf",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 228.088,
+     "dur": 13.162,
+     "source_hash": "sha256:c65c758dd0e454d9223ed08f97aad382e6f77350f4d93993ae77ca54b51ae6e4",
      "text_path": "/videos/8/scenes/6/narration/ru"
     },
     "vi": {
@@ -201877,10 +201925,10 @@
      "text_path": "/videos/9/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 541.22,
-     "dur": 11.47,
-     "source_hash": "sha256:52bdfb2029b2dc28645826f5552c58d01cedb645ddb200c9e1fb24fdb83ae71d",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 241.25,
+     "dur": 12.97,
+     "source_hash": "sha256:304e0d56c1ca724dcbf3c1c7c968ecec19c18304ef587b5790bd000da79c1732",
      "text_path": "/videos/9/scenes/0/narration/ru"
     },
     "vi": {
@@ -201900,10 +201948,10 @@
      "text_path": "/videos/9/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 552.7,
-     "dur": 13.1,
-     "source_hash": "sha256:f41b55db46bd7a885f706e2227d1f7c7b0f7c1f3d300fea9d84f6fe542ccbefd",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 254.22,
+     "dur": 13.186,
+     "source_hash": "sha256:8dadcc79f31964fc459a5ad9b72b7fdb4e6b7ee166a5ca2d4b79a69768fd1d08",
      "text_path": "/videos/9/scenes/1/narration/ru"
     },
     "vi": {
@@ -201923,10 +201971,10 @@
      "text_path": "/videos/9/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 565.8,
-     "dur": 14.52,
-     "source_hash": "sha256:3269a18c1a4f50875da3cbca1672a6e4c3d239912865998b1ba73c9bb40f2ba8",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 267.406,
+     "dur": 15.298,
+     "source_hash": "sha256:1e6934e1743564b18036d9fccf70f81fe3a3f6857b3ae66f249d4f39628a8d16",
      "text_path": "/videos/9/scenes/2/narration/ru"
     },
     "vi": {
@@ -201946,10 +201994,10 @@
      "text_path": "/videos/9/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 580.32,
-     "dur": 13.56,
-     "source_hash": "sha256:76ffd80b2e1843db679ad8af81f82d4f21a294eba2271c21b1bad9b41703da52",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 282.704,
+     "dur": 14.026,
+     "source_hash": "sha256:c8e966e096e5f72ed15eb5952183b5395afa2d7f035cdc76f7a68294c90dd94f",
      "text_path": "/videos/9/scenes/3/narration/ru"
     },
     "vi": {
@@ -201969,10 +202017,10 @@
      "text_path": "/videos/9/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 593.88,
-     "dur": 13.78,
-     "source_hash": "sha256:e2c0fd8fff4c7c4cdbdc58e618c2139d3a62dde0f319250d7cbce40fc99e1f10",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 296.73,
+     "dur": 14.026,
+     "source_hash": "sha256:f08d66559cb558e9c4bf61cb6e2207114ea644a59705b0beb4a33087cfc2f3e5",
      "text_path": "/videos/9/scenes/4/narration/ru"
     },
     "vi": {
@@ -201992,10 +202040,10 @@
      "text_path": "/videos/9/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 607.66,
-     "dur": 13.61,
-     "source_hash": "sha256:8cd0067c68714cbd5bd1bc18917a7f117dc91ff82f85c13500d6fd340d441d0d",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 310.756,
+     "dur": 13.882,
+     "source_hash": "sha256:159b5a8578208bb330396099fb6f2d4a1ad607d84dcd27494dbb7aaff10614a9",
      "text_path": "/videos/9/scenes/5/narration/ru"
     },
     "vi": {
@@ -202015,10 +202063,10 @@
      "text_path": "/videos/9/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 621.26,
-     "dur": 12.53,
-     "source_hash": "sha256:17dd78dafebea4a9647f150503eb44daba03f4ec78da5a83b185eee4e32c2d8a",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 324.638,
+     "dur": 12.538,
+     "source_hash": "sha256:e2c3b687d874d28f2d1b584391d3cb20bc6c6fe5be69207e7f72ffff7b11b904",
      "text_path": "/videos/9/scenes/6/narration/ru"
     },
     "vi": {
@@ -202038,10 +202086,10 @@
      "text_path": "/videos/9/scenes/7/narration/uz"
     },
     "ru": {
-     "file": "audio/l10-ru.mp3",
-     "start": 633.79,
-     "dur": 15.86,
-     "source_hash": "sha256:87245d3716532ca2c87e1c2082fb2159e914c3135aae8676e2f6cbfa635ddae2",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 337.176,
+     "dur": 17.122,
+     "source_hash": "sha256:a67f07b5bdbef696c132eabb60c7b20e3d0c89a80396d0e837e322643f7d9b51",
      "text_path": "/videos/9/scenes/7/narration/ru"
     },
     "vi": {
@@ -202061,10 +202109,10 @@
      "text_path": "/videos/10/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 458.45,
-     "dur": 13.63,
-     "source_hash": "sha256:0c022213f8af165fc304253bb15095b606e723cafd8f6560ac8d68f9491aee29",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 354.298,
+     "dur": 13.258,
+     "source_hash": "sha256:3a5506e1b2223a4d4dd22da9ce157379f583c954174a79e2ff6aeb303e122731",
      "text_path": "/videos/10/scenes/0/narration/ru"
     },
     "vi": {
@@ -202084,10 +202132,10 @@
      "text_path": "/videos/10/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 472.08,
-     "dur": 13.3,
-     "source_hash": "sha256:eda21d2ddd438f881dbe5bbc43f637c23addb96c3089b64529eb092864e955af",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 367.556,
+     "dur": 13.426,
+     "source_hash": "sha256:311d8491891a04e28bb6c4b4e0e410655aabb563ff998f20f8c6c9049c98453f",
      "text_path": "/videos/10/scenes/1/narration/ru"
     },
     "vi": {
@@ -202107,10 +202155,10 @@
      "text_path": "/videos/10/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 485.38,
-     "dur": 11.18,
-     "source_hash": "sha256:30e0d2bcb4383bd74d79e6dff55b7107709c8a0e22886e12f6a498eb293d5a88",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 380.982,
+     "dur": 12.394,
+     "source_hash": "sha256:97c49062892665f5bbd8ea049f91d0722d194c09d37992370556bcbdd1216314",
      "text_path": "/videos/10/scenes/2/narration/ru"
     },
     "vi": {
@@ -202130,10 +202178,10 @@
      "text_path": "/videos/10/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 496.56,
-     "dur": 11.18,
-     "source_hash": "sha256:a6e473bb72e724cce6f93c226f9779545c3ea410c066629f1b4f639d8de50d93",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 393.376,
+     "dur": 12.826,
+     "source_hash": "sha256:532aebc435da44ba8d44af0081930934d2e359a422f39532b0576a3103ec4e6c",
      "text_path": "/videos/10/scenes/3/narration/ru"
     },
     "vi": {
@@ -202153,10 +202201,10 @@
      "text_path": "/videos/10/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 507.74,
-     "dur": 11.23,
-     "source_hash": "sha256:257c02a5b2b77d1265f956c801e91500feb7f0aec18359b4ea4f8a6d8928b464",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 406.202,
+     "dur": 12.61,
+     "source_hash": "sha256:181b6e07390e790a406e86fca04edeb449b16e66ac560f101a35b8344f840495",
      "text_path": "/videos/10/scenes/4/narration/ru"
     },
     "vi": {
@@ -202176,10 +202224,10 @@
      "text_path": "/videos/10/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 518.98,
-     "dur": 12.67,
-     "source_hash": "sha256:4b6340edc8dd8a6711ba0115de61617b488315f14ba4ffe7b9c259690e268ac3",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 418.812,
+     "dur": 12.394,
+     "source_hash": "sha256:3de26b4b98cc22659f9d5758b845b3f7b90c411bd6031a1ee90ffc31969c7ee6",
      "text_path": "/videos/10/scenes/5/narration/ru"
     },
     "vi": {
@@ -202199,10 +202247,10 @@
      "text_path": "/videos/10/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 531.65,
-     "dur": 10.61,
-     "source_hash": "sha256:76dd88f6decdb4ea8e46474983384412ce3ab65e79cf5d81dd6e92c080d22f37",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 431.206,
+     "dur": 11.866,
+     "source_hash": "sha256:01bd8775cf19b6ab2d20e74d4247be013db3b491a38899383163ff88b4b27d59",
      "text_path": "/videos/10/scenes/6/narration/ru"
     },
     "vi": {
@@ -202222,10 +202270,10 @@
      "text_path": "/videos/10/scenes/7/narration/uz"
     },
     "ru": {
-     "file": "audio/l11-ru.mp3",
-     "start": 542.26,
-     "dur": 10.56,
-     "source_hash": "sha256:a6bccf3f7954f8b94ec4b1a4691ff2fde71317aff782ffaa5f32b023fe49dbf4",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 443.072,
+     "dur": 11.314,
+     "source_hash": "sha256:c9801ee5c1e4d3d9ee96d7b019f31ed54b2d30cc41de130b6c83c69381975c2b",
      "text_path": "/videos/10/scenes/7/narration/ru"
     },
     "vi": {
@@ -202245,10 +202293,10 @@
      "text_path": "/videos/11/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l12-ru.mp3",
-     "start": 221.69,
-     "dur": 11.71,
-     "source_hash": "sha256:4dc118aa99f482763f7f2a9aec6a535c5c2749b88cfc5e290d72dbf3eef76e5c",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 454.386,
+     "dur": 13.498,
+     "source_hash": "sha256:d9d093c9bc55b00fa82233370f82797efc8916abf69408cb2b3c5cca4166596b",
      "text_path": "/videos/11/scenes/0/narration/ru"
     },
     "vi": {
@@ -202268,10 +202316,10 @@
      "text_path": "/videos/11/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l12-ru.mp3",
-     "start": 233.4,
-     "dur": 9.58,
-     "source_hash": "sha256:f0a6d2f8435f4f844d61fc0e432377517e533bef04943ca0d9322310c8a6b05a",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 467.884,
+     "dur": 10.186,
+     "source_hash": "sha256:4d301b1160c485d1e2b24cb48f8b549a90932f195232e09387bd640f6b7493e5",
      "text_path": "/videos/11/scenes/1/narration/ru"
     },
     "vi": {
@@ -202291,10 +202339,10 @@
      "text_path": "/videos/11/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l12-ru.mp3",
-     "start": 242.98,
-     "dur": 14.76,
-     "source_hash": "sha256:84276041e34189df4c2fc381247960bd824b5cf637f521a20113acdfdd9bca3f",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 478.07,
+     "dur": 17.938,
+     "source_hash": "sha256:5c67c8542bf1c9b6e5269b0dde7664b37bad233475ab26509b5674a4474a75bb",
      "text_path": "/videos/11/scenes/2/narration/ru"
     },
     "vi": {
@@ -202314,10 +202362,10 @@
      "text_path": "/videos/11/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l12-ru.mp3",
-     "start": 257.74,
-     "dur": 12.17,
-     "source_hash": "sha256:b0604b609044a65af1f369ae562b858e067ae06b297cbe1ff02ecbf9abcb55f5",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 496.008,
+     "dur": 13.066,
+     "source_hash": "sha256:fbc5fe7539a53d0f57678009aef661c7e2404d3004b386df8e0912f443c71862",
      "text_path": "/videos/11/scenes/3/narration/ru"
     },
     "vi": {
@@ -202337,10 +202385,10 @@
      "text_path": "/videos/11/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l12-ru.mp3",
-     "start": 269.9,
-     "dur": 11.71,
-     "source_hash": "sha256:2057a024b121c875888fa65a28c9f0eb82142acac14e18db92f603158b478784",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 509.074,
+     "dur": 13.786,
+     "source_hash": "sha256:50232e4fe3d6a1bd210561f184adf780726e003e21234862b0c8320a0d6ebdca",
      "text_path": "/videos/11/scenes/4/narration/ru"
     },
     "vi": {
@@ -202360,10 +202408,10 @@
      "text_path": "/videos/11/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l12-ru.mp3",
-     "start": 281.62,
-     "dur": 16.22,
-     "source_hash": "sha256:fc95d3d7ebeb271c9d631528ba7f830db567ee1389ebae0e3f34a6746b865447",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 522.86,
+     "dur": 17.818,
+     "source_hash": "sha256:fdd28caf0a77a72cf7f5d63c0f94457c08b791fe099b44d5ee81ebc8a8500067",
      "text_path": "/videos/11/scenes/5/narration/ru"
     },
     "vi": {
@@ -202383,10 +202431,10 @@
      "text_path": "/videos/11/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l12-ru.mp3",
-     "start": 297.84,
-     "dur": 15.31,
-     "source_hash": "sha256:3e19fd9a18243a3cd19c52f51fb15f4911cf313b4a85a418a7514b325303dd5f",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 540.678,
+     "dur": 17.65,
+     "source_hash": "sha256:c4497a1e04de342cde497e16555108045b162490da69fa141bbf381209a0d4a7",
      "text_path": "/videos/11/scenes/6/narration/ru"
     },
     "vi": {
@@ -202406,10 +202454,10 @@
      "text_path": "/videos/12/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 365.95,
-     "dur": 13.54,
-     "source_hash": "sha256:4741a080fa82e1079bfd05c6740d59f4d79a89b4dfaf35d14fd8103fdad13f5d",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 558.328,
+     "dur": 13.234,
+     "source_hash": "sha256:dc99ac1b709c1387d5d8b6688d98c5f895e4df37e72b9fcbb050dbb4afe7da99",
      "text_path": "/videos/12/scenes/0/narration/ru"
     },
     "vi": {
@@ -202429,10 +202477,10 @@
      "text_path": "/videos/12/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 379.49,
-     "dur": 12.72,
-     "source_hash": "sha256:2dded35819cfb159c7df9b6d1b3bc5f839e749f1f3e51a3221d4c65d6ddec7eb",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 571.562,
+     "dur": 14.674,
+     "source_hash": "sha256:2b9eff9148f8c9b769ffa2997b3b207ef8e610579a9196608968512b5589b4a0",
      "text_path": "/videos/12/scenes/1/narration/ru"
     },
     "vi": {
@@ -202452,10 +202500,10 @@
      "text_path": "/videos/12/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 392.21,
-     "dur": 14.33,
-     "source_hash": "sha256:1788c3a93daca0a102c3f4de988c888dc8eb3bc8835f4b9abdc026e5ea430f43",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 586.236,
+     "dur": 14.602,
+     "source_hash": "sha256:274c212d38c2030bbb04d816c868bdd78f1cf4d0e76f1f64fb5dc54cfe299640",
      "text_path": "/videos/12/scenes/2/narration/ru"
     },
     "vi": {
@@ -202475,10 +202523,10 @@
      "text_path": "/videos/12/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 406.54,
-     "dur": 13.82,
-     "source_hash": "sha256:0b4be1592fcfc1040006923c6628c845b141cd6bc2f450cc93ab28d1d99907db",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 600.838,
+     "dur": 14.218,
+     "source_hash": "sha256:8ce7787df6091f9dc7205aabd9235ca913fee7751cddb5d81b0f0da994d4c4ac",
      "text_path": "/videos/12/scenes/3/narration/ru"
     },
     "vi": {
@@ -202498,10 +202546,10 @@
      "text_path": "/videos/12/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 420.36,
-     "dur": 15.14,
-     "source_hash": "sha256:4d87f4eced4fe48090f2bed40a40bbba7b46818d6a3b91434c082a4941aa1413",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 615.056,
+     "dur": 15.754,
+     "source_hash": "sha256:7fd998aa7ce796a4ab55ad3edabae6a3de90adb626fb2092b99ea7ce19c8db71",
      "text_path": "/videos/12/scenes/4/narration/ru"
     },
     "vi": {
@@ -202521,10 +202569,10 @@
      "text_path": "/videos/12/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 435.5,
-     "dur": 11.9,
-     "source_hash": "sha256:636902b8ed3602e5602a7b6bb3a9c1fb31a211b8f0a93026d47bd2d48559bb15",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 630.81,
+     "dur": 12.754,
+     "source_hash": "sha256:c63830aea2e6f211f02f7a2c93c465104e971b59fef96c97497e530fb6104d9f",
      "text_path": "/videos/12/scenes/5/narration/ru"
     },
     "vi": {
@@ -202544,10 +202592,10 @@
      "text_path": "/videos/12/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 447.41,
-     "dur": 12.67,
-     "source_hash": "sha256:08e62240cb8f1a1f8465f0194d003e31827511e713feda4103611233b1362db2",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 643.564,
+     "dur": 15.082,
+     "source_hash": "sha256:b3f068a4291ffba761e39602f335c3e42f8e3b37ad94da990f6f711e6c475e89",
      "text_path": "/videos/12/scenes/6/narration/ru"
     },
     "vi": {
@@ -202567,10 +202615,10 @@
      "text_path": "/videos/12/scenes/7/narration/uz"
     },
     "ru": {
-     "file": "audio/l13-ru.mp3",
-     "start": 460.08,
-     "dur": 13.66,
-     "source_hash": "sha256:2a590a29b5846f499a2c14fd5fa8d972fe4c7ef7e1ddf25303289e00924c8174",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 658.646,
+     "dur": 13.642,
+     "source_hash": "sha256:51108a9fc0ec69bb882aeb0486cea321ad566b091f8bb5ca4e07f1e78b402615",
      "text_path": "/videos/12/scenes/7/narration/ru"
     },
     "vi": {
@@ -202590,10 +202638,10 @@
      "text_path": "/videos/13/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l14-ru.mp3",
-     "start": 207.46,
-     "dur": 13.39,
-     "source_hash": "sha256:8fe2bafc0240440472c4bbd4dafc25ed1f58fd973e8099eba3880984e2def39f",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 672.288,
+     "dur": 14.122,
+     "source_hash": "sha256:351057dd68b0e8a43eb17d1ba6db5b0af3542c6784241fba6f7ee5cc8cbc3380",
      "text_path": "/videos/13/scenes/0/narration/ru"
     },
     "vi": {
@@ -202613,10 +202661,10 @@
      "text_path": "/videos/13/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l14-ru.mp3",
-     "start": 220.85,
-     "dur": 13.85,
-     "source_hash": "sha256:07d1159a82f3fd30a1e674a6549173be234d75aca9698e83bf555b98ba78f86d",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 686.41,
+     "dur": 14.29,
+     "source_hash": "sha256:e35e7d4e397848bc56970237c2aef6183a0889d539b78d21afa1a7b0dd61cd05",
      "text_path": "/videos/13/scenes/1/narration/ru"
     },
     "vi": {
@@ -202636,10 +202684,10 @@
      "text_path": "/videos/13/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l14-ru.mp3",
-     "start": 234.7,
-     "dur": 12.26,
-     "source_hash": "sha256:704bad06fa476b6b6f7758b9f587e7363fdd27d909dc7da7f19e7361c06d5af5",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 700.7,
+     "dur": 12.394,
+     "source_hash": "sha256:21433cf14ea7132ead62b0189917ac8c0e3c24a2b63839e658c2ee2ea1fa05bf",
      "text_path": "/videos/13/scenes/2/narration/ru"
     },
     "vi": {
@@ -202659,10 +202707,10 @@
      "text_path": "/videos/13/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l14-ru.mp3",
-     "start": 246.96,
-     "dur": 14.64,
-     "source_hash": "sha256:961faec499736f01251bee8f060c80317b2530d12eb03f106ec9b0b49dcfa74d",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 713.094,
+     "dur": 15.106,
+     "source_hash": "sha256:50e94e492aa855f51ac834a8b1c37eb26693e6994b29f2c8b8c0da10587f927d",
      "text_path": "/videos/13/scenes/3/narration/ru"
     },
     "vi": {
@@ -202682,10 +202730,10 @@
      "text_path": "/videos/13/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l14-ru.mp3",
-     "start": 261.6,
-     "dur": 15.14,
-     "source_hash": "sha256:078bd998741ea0c84af3c9dd6b995ebc9350f753d6e1dec0b95e346a50d3e90a",
+     "file": "audio_ru/ru_2.mp3",
+     "start": 728.2,
+     "dur": 15.634,
+     "source_hash": "sha256:3a57f0d06a4b8a2957bb5c7e2b748b3acbe07cf12f7421637e5bfa820e0fff0f",
      "text_path": "/videos/13/scenes/4/narration/ru"
     },
     "vi": {
@@ -202705,10 +202753,10 @@
      "text_path": "/videos/13/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l14-ru.mp3",
-     "start": 276.74,
-     "dur": 15.1,
-     "source_hash": "sha256:a4fd2aaa074661ab12b1b7190b71555a3f80214debef0b4b357efd2150d16f25",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 0.0,
+     "dur": 16.81,
+     "source_hash": "sha256:b4b3c4b5b6a6996296fd15486ab3a6a15bf69e2ebaf23bde990b537c92ab9594",
      "text_path": "/videos/13/scenes/5/narration/ru"
     },
     "vi": {
@@ -202728,10 +202776,10 @@
      "text_path": "/videos/13/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l14-ru.mp3",
-     "start": 291.84,
-     "dur": 16.34,
-     "source_hash": "sha256:ca764b77a1e708a723fc85fdf0f9e1e8a1255ba1ce281d19d47582e05f1d77cb",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 16.81,
+     "dur": 17.578,
+     "source_hash": "sha256:8be97a5a5738885356f459a054e82820bffc90f77a54118b093c1fde84d59d10",
      "text_path": "/videos/13/scenes/6/narration/ru"
     },
     "vi": {
@@ -202751,10 +202799,10 @@
      "text_path": "/videos/14/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 397.99,
-     "dur": 14.3,
-     "source_hash": "sha256:559502a55d23b6cbbccbaf66891c228198177722136f0e2680f6da77227ea37f",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 34.388,
+     "dur": 14.746,
+     "source_hash": "sha256:a39a3f1ae2433554610282d94ae04b72e46dd7db876670ea0c486c9130d7c907",
      "text_path": "/videos/14/scenes/0/narration/ru"
     },
     "vi": {
@@ -202774,10 +202822,10 @@
      "text_path": "/videos/14/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 412.3,
-     "dur": 15.43,
-     "source_hash": "sha256:67aa90d4b322acc2858f81f4cf2334b29e2ceebc09347632806c6dfdcb0f8a8a",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 49.134,
+     "dur": 16.546,
+     "source_hash": "sha256:43df66b7e24b06272abb2068c071758ca6a802880746f0e05bddc15e925c4c55",
      "text_path": "/videos/14/scenes/1/narration/ru"
     },
     "vi": {
@@ -202797,10 +202845,10 @@
      "text_path": "/videos/14/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 427.73,
-     "dur": 15.12,
-     "source_hash": "sha256:f6e7640a0bdeb7f714ff7e679973e3e6feae3acbfa4a7aa7f1dd58ef12e28247",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 65.68,
+     "dur": 17.866,
+     "source_hash": "sha256:b2aaffae32d4197626d874729e48a28ed13b32a68988decb8b3c374bc029a5b9",
      "text_path": "/videos/14/scenes/2/narration/ru"
     },
     "vi": {
@@ -202820,10 +202868,10 @@
      "text_path": "/videos/14/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 442.85,
-     "dur": 15.22,
-     "source_hash": "sha256:c5ea0208618fabccf582966bb2da886d22d749f2274fde37b0080c796c8a8baf",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 83.546,
+     "dur": 16.234,
+     "source_hash": "sha256:55ed30fd954a3dd141efc16d01d495876daefaad11301c2a2baa6c7250c3eef4",
      "text_path": "/videos/14/scenes/3/narration/ru"
     },
     "vi": {
@@ -202843,10 +202891,10 @@
      "text_path": "/videos/14/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 458.06,
-     "dur": 14.47,
-     "source_hash": "sha256:d263934002c2edb1260042b8c9cfdfe155c06eb4cca3bf49c7c7b97ff334d21e",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 99.78,
+     "dur": 15.802,
+     "source_hash": "sha256:5954eb913718a9e3727fa2e60f703e6cd44807bc2b34c9fa4ed66f2e4642d0c6",
      "text_path": "/videos/14/scenes/4/narration/ru"
     },
     "vi": {
@@ -202866,10 +202914,10 @@
      "text_path": "/videos/14/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 472.54,
-     "dur": 15.72,
-     "source_hash": "sha256:17a93057d8d0ab56e4ff3dbc4692210c8f6bd0b198e0cad09363f299944b8dfb",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 115.582,
+     "dur": 16.642,
+     "source_hash": "sha256:0e5818567a750c483ccbd487a8ec340f6920d5ce215bedeacb05022a4ac841a8",
      "text_path": "/videos/14/scenes/5/narration/ru"
     },
     "vi": {
@@ -202889,10 +202937,10 @@
      "text_path": "/videos/14/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l15-ru.mp3",
-     "start": 488.26,
-     "dur": 12.46,
-     "source_hash": "sha256:9cc205e194cad0c1e98b7d203cd9db887983623cf75e22af38123d275c7546d8",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 132.224,
+     "dur": 14.05,
+     "source_hash": "sha256:6c6bdbfee6f023406f2f8cb49d76d7bc4859e0bf32f557870e3ce8677916903a",
      "text_path": "/videos/14/scenes/6/narration/ru"
     },
     "vi": {
@@ -202912,10 +202960,10 @@
      "text_path": "/videos/15/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l16-ru.mp3",
-     "start": 220.34,
-     "dur": 10.1,
-     "source_hash": "sha256:79591b6084f29d95f345529bb1b325199b382f79143f079ec8fbfe0aaef39523",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 146.274,
+     "dur": 10.69,
+     "source_hash": "sha256:c6829543bda3766c7abed8daadc8954869c1f316120584131706457ab04a35d9",
      "text_path": "/videos/15/scenes/0/narration/ru"
     },
     "vi": {
@@ -202935,10 +202983,10 @@
      "text_path": "/videos/15/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l16-ru.mp3",
-     "start": 230.45,
-     "dur": 13.03,
-     "source_hash": "sha256:b05383a9f2436b32a70a073044d9810b93999eaabd625164ff99a1c22e05beb8",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 156.964,
+     "dur": 14.914,
+     "source_hash": "sha256:f8e7eacec49bfb1222e7f97d54c971217ad5dd306afe402fb3dfd5f8912fabdb",
      "text_path": "/videos/15/scenes/1/narration/ru"
     },
     "vi": {
@@ -202958,10 +203006,10 @@
      "text_path": "/videos/15/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l16-ru.mp3",
-     "start": 243.48,
-     "dur": 13.39,
-     "source_hash": "sha256:d41a3f39a6777b8eec1d160290b1c6dd3df8c8f868b2fc007ea59db997825303",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 171.878,
+     "dur": 15.346,
+     "source_hash": "sha256:3a3ecf6b59c9f50f2cf9da98b0f615ae29720d2b199ca525f5a26ae845c53639",
      "text_path": "/videos/15/scenes/2/narration/ru"
     },
     "vi": {
@@ -202981,10 +203029,10 @@
      "text_path": "/videos/15/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l16-ru.mp3",
-     "start": 256.87,
-     "dur": 12.1,
-     "source_hash": "sha256:212b22378a8422f9d21d384528a4bf6e90f7366141b2b4b28172fdc8ee9b7cdd",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 187.224,
+     "dur": 14.194,
+     "source_hash": "sha256:286d1c70095dc16bef011544f4ad80e5976e4fe746515ce3f30d247bd1da0ce6",
      "text_path": "/videos/15/scenes/3/narration/ru"
     },
     "vi": {
@@ -203004,10 +203052,10 @@
      "text_path": "/videos/15/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l16-ru.mp3",
-     "start": 268.97,
-     "dur": 11.02,
-     "source_hash": "sha256:3b88e04530978c04863f28afb0ceba3f52719b69159cd1faece6cfea064b94c1",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 201.418,
+     "dur": 12.994,
+     "source_hash": "sha256:31ffd5207cf0fa88dfb398fd46e48b916267c31f9f372c2a99b4c60e7583c1c5",
      "text_path": "/videos/15/scenes/4/narration/ru"
     },
     "vi": {
@@ -203027,10 +203075,10 @@
      "text_path": "/videos/15/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l16-ru.mp3",
-     "start": 279.98,
-     "dur": 10.49,
-     "source_hash": "sha256:7a94ad5f18ba9c8535e2cef89f3c26909f2d0d5be6b0effbbcd132f15ab8e68d",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 214.412,
+     "dur": 11.098,
+     "source_hash": "sha256:052933d2d2be7499f46ea2c0c6c58a9ca08b54711e73eac5e8071af391ddc6cf",
      "text_path": "/videos/15/scenes/5/narration/ru"
     },
     "vi": {
@@ -203050,10 +203098,10 @@
      "text_path": "/videos/16/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l17-ru.mp3",
-     "start": 176.33,
-     "dur": 15.05,
-     "source_hash": "sha256:a5782c14997fe92efe5c9fee6e2f49fda4e05d78dc5e9ac3f10a20d318bb4c4c",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 225.51,
+     "dur": 16.066,
+     "source_hash": "sha256:74231bb36fefa1e5bf39ad92e4632c982ce638da439d00f72878c78b3b305286",
      "text_path": "/videos/16/scenes/0/narration/ru"
     },
     "vi": {
@@ -203073,10 +203121,10 @@
      "text_path": "/videos/16/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l17-ru.mp3",
-     "start": 191.38,
-     "dur": 15.46,
-     "source_hash": "sha256:787acf0a89ceb3342e5e48643d6de2226193ee1399d29f3d5809de574d88b5c3",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 241.576,
+     "dur": 16.114,
+     "source_hash": "sha256:3d1d35eb66c1c5c34b7f2a8b98ff530410b6a57226b4e54680b67fa3a41566a9",
      "text_path": "/videos/16/scenes/1/narration/ru"
     },
     "vi": {
@@ -203096,10 +203144,10 @@
      "text_path": "/videos/16/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l17-ru.mp3",
-     "start": 206.83,
-     "dur": 13.56,
-     "source_hash": "sha256:2fdcfa2d43b2ce025ce59d66f1e4a94d8ac9bc1a922989cfdf711820a3d8e05f",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 257.69,
+     "dur": 14.122,
+     "source_hash": "sha256:8388133a23a5e3f29af04882775675e57725f2143586bc21791d5e27921305b0",
      "text_path": "/videos/16/scenes/2/narration/ru"
     },
     "vi": {
@@ -203119,10 +203167,10 @@
      "text_path": "/videos/16/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l17-ru.mp3",
-     "start": 220.39,
-     "dur": 12.12,
-     "source_hash": "sha256:f8abffcfa7b5755bb1b2c8ebc728d69b25c9e82959fc0b04bf06d48b3c54bbdf",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 271.812,
+     "dur": 11.842,
+     "source_hash": "sha256:516d5f6a4fb1c65029dfd605bacb93a950f7bdfef2291e908f5b8c83e2a4c37f",
      "text_path": "/videos/16/scenes/3/narration/ru"
     },
     "vi": {
@@ -203142,10 +203190,10 @@
      "text_path": "/videos/16/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l17-ru.mp3",
-     "start": 232.51,
-     "dur": 13.97,
-     "source_hash": "sha256:f68607042ae54f9259cfa29042bfff948ae6265a1b6bbd33a105562d9b2bb7a3",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 283.654,
+     "dur": 16.306,
+     "source_hash": "sha256:89dc3744b053ad29614b406301d5d957649daf1f08cf52c18214cc3435b6245a",
      "text_path": "/videos/16/scenes/4/narration/ru"
     },
     "vi": {
@@ -203165,10 +203213,10 @@
      "text_path": "/videos/16/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l17-ru.mp3",
-     "start": 246.48,
-     "dur": 16.13,
-     "source_hash": "sha256:1d63f5d898170941909ab99d73fd2f51f40e2f8495d8a96c1f7f3fa90366188c",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 299.96,
+     "dur": 17.194,
+     "source_hash": "sha256:e1d1aab30a0889547f273a81c96a0b749122e42b3063234a0dcfbb9c4af75c67",
      "text_path": "/videos/16/scenes/5/narration/ru"
     },
     "vi": {
@@ -203188,10 +203236,10 @@
      "text_path": "/videos/16/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l17-ru.mp3",
-     "start": 262.61,
-     "dur": 14.04,
-     "source_hash": "sha256:22360bd8f454390c8da6454d518e27a2e5506ef63e1ea26b8fbdac5bdd3a04b3",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 317.154,
+     "dur": 14.554,
+     "source_hash": "sha256:6a15ace1507e0b340a8321b2de23fa9d0a9b8efacf2bbca6a35add1263f0ffc9",
      "text_path": "/videos/16/scenes/6/narration/ru"
     },
     "vi": {
@@ -203211,10 +203259,10 @@
      "text_path": "/videos/17/scenes/0/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 469.99,
-     "dur": 12.98,
-     "source_hash": "sha256:bb9b0e384d186a05b5ed9f08f05dec1bfbed87e0e1992bed11222268ad69f50a",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 331.709,
+     "dur": 13.018,
+     "source_hash": "sha256:88d88bb8585d747a76144b1ed85849d9354a44c1edcb17c33ad57dfae00a0f0d",
      "text_path": "/videos/17/scenes/0/narration/ru"
     },
     "vi": {
@@ -203234,10 +203282,10 @@
      "text_path": "/videos/17/scenes/1/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 482.98,
-     "dur": 20.33,
-     "source_hash": "sha256:74b4f26cdfbc3e21c9ab11191e94e7cf2ade6db8efdc257ab7331646d9dcdac6",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 344.727,
+     "dur": 23.434,
+     "source_hash": "sha256:07f997f406c6644fca37b1e6e37bb4aaea270199d696c1f3cd524e189d82b86d",
      "text_path": "/videos/17/scenes/1/narration/ru"
     },
     "vi": {
@@ -203257,10 +203305,10 @@
      "text_path": "/videos/17/scenes/2/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 503.3,
-     "dur": 15.98,
-     "source_hash": "sha256:1e2765f8a417e769e45899bd022b83f8ebd77542eedfc633f7730ac8554208a8",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 368.161,
+     "dur": 17.05,
+     "source_hash": "sha256:a7c33f63c785e70bb570fdf39932f68166f761990efda6ed12d181f136c084d4",
      "text_path": "/videos/17/scenes/2/narration/ru"
     },
     "vi": {
@@ -203280,10 +203328,10 @@
      "text_path": "/videos/17/scenes/3/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 519.29,
-     "dur": 12.19,
-     "source_hash": "sha256:9373d1d3770b436ab59bfd71b4e787ec8dc73dd3b9dd1dcc762b335b5bc884e7",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 385.211,
+     "dur": 13.882,
+     "source_hash": "sha256:1b5f8f1bd663a7b370d57ebb67fbe8bca984e04e047b8fd441753319714bce5d",
      "text_path": "/videos/17/scenes/3/narration/ru"
     },
     "vi": {
@@ -203303,10 +203351,10 @@
      "text_path": "/videos/17/scenes/4/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 531.48,
-     "dur": 13.61,
-     "source_hash": "sha256:a26b6cef679dca81f91719c2fdbff22e729c9f97b47d1e8438593e5eebafb606",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 399.093,
+     "dur": 13.834,
+     "source_hash": "sha256:090b4324a76cf7057265a633fdec83bae2fa4bbdaeb0e6bbac636e170543f444",
      "text_path": "/videos/17/scenes/4/narration/ru"
     },
     "vi": {
@@ -203326,10 +203374,10 @@
      "text_path": "/videos/17/scenes/5/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 545.09,
-     "dur": 11.54,
-     "source_hash": "sha256:9a351f845e25285e3cbb6dff4c045be97b8405464c39162f057821f374f56909",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 412.927,
+     "dur": 11.698,
+     "source_hash": "sha256:db4a72de5da78bb51d4ff435656bbcea88a3c9b0f87a2b46e1f8d3dabdb6dfc7",
      "text_path": "/videos/17/scenes/5/narration/ru"
     },
     "vi": {
@@ -203349,10 +203397,10 @@
      "text_path": "/videos/17/scenes/6/narration/uz"
     },
     "ru": {
-     "file": "audio/l18-ru.mp3",
-     "start": 556.63,
-     "dur": 10.97,
-     "source_hash": "sha256:33760af1758a86285efdb662e6ce271cf9a2823e9d9a747ad6b6425761bebb4b",
+     "file": "audio_ru/ru_3.mp3",
+     "start": 424.625,
+     "dur": 12.538,
+     "source_hash": "sha256:4e3af42f9e41d46ee69bec3242acf940b4a33f72b4bba2d96c5611fd96169215",
      "text_path": "/videos/17/scenes/6/narration/ru"
     },
     "vi": {
