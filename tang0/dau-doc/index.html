@@ -180,12 +180,15 @@ body{background:var(--color-desk);color:var(--color-ink);font-family:var(--font-
     bookSel.value = id;
     const av = T0.availableModes();
     // G08 (N → L): link sâu #pN / #<tập>-pN -> chọn thẳng chế độ trang (không nháy chế độ nhớ / ?mode=)
-    const deep = firstOpen && /^#(?:[A-Za-z0-9_]+-)?p\d+$/.test(location.hash || '') && av.includes('pin') && ((s.features.features || {}).deep_link !== false);
-    const want = deep ? 'pin' : mode || T0.store.get('mode') || VIEW2MODE[(s.features.layers || {}).default_view] || 'pin';
+    const deep = firstOpen && /^#(?:(?:[A-Za-z0-9_]+-)?p\d+|w\d+)$/.test(location.hash || '') && av.includes('pin') && ((s.features.features || {}).deep_link !== false);
+    // B5 G07: #<id bài>/#<id bộ vở> -> chế độ Bài học mở đúng bài
+    const lh = firstOpen && !deep && /^#([A-Za-z0-9_.\-]+)$/.exec(location.hash || '');
+    const lessonDeep = lh && av.includes('lesson') && ((s.features.features || {}).deep_link !== false) && (T0.find('lesson', lh[1]) || T0.find('workbook', lh[1])) ? lh[1] : null;
+    const want = deep ? 'pin' : lessonDeep ? 'lesson' : mode || T0.store.get('mode') || VIEW2MODE[(s.features.layers || {}).default_view] || 'pin';
     const m = av.includes(want) ? want : av[0];
     renderTop();
     // ?page= chỉ là điểm vào của lần mở đầu
-    const target = firstOpen && q.get('page') ? { page: +q.get('page') } : null;
+    const target = firstOpen && q.get('page') ? { page: +q.get('page') } : lessonDeep ? (T0.find('lesson', lessonDeep) ? { lesson: lessonDeep } : { workbook: lessonDeep }) : null;
     firstOpen = false;
     if (m) T0.setMode(m, { target });
   }

@@ -49,6 +49,18 @@
     ocrNote: { uz: 'Matn avtomatik aniqlangan, formulalar buzilgan bo‘lishi mumkin', ru: 'Текст распознан автоматически, формулы могут быть искажены', vi: 'Chữ nhận dạng tự động (OCR), công thức có thể sai' },
     second: { uz: 'Ikkinchi til', ru: 'Второй язык', vi: 'Ngôn ngữ thứ hai' },
     none: { uz: 'Yo‘q', ru: 'Нет', vi: 'Không' },
+    // sửa chung N (20/12/2026)
+    listenAll: { uz: 'Sahifani tinglash', ru: 'Слушать страницу', vi: 'Nghe cả trang' },
+    stop: { uz: 'To‘xtatish', ru: 'Стоп', vi: 'Dừng' },
+    backTb: { uz: 'Darslikka qaytish', ru: 'К учебнику', vi: 'Về sách giáo khoa' },
+    ink: { uz: 'Qalam', ru: 'Карандаш', vi: 'Bút vẽ' }, pen: { uz: 'Ruchka', ru: 'Ручка', vi: 'Bút' },
+    marker: { uz: 'Marker', ru: 'Маркер', vi: 'Bút dạ' }, eraser: { uz: 'O‘chirg‘ich', ru: 'Ластик', vi: 'Tẩy' },
+    clearInk: { uz: 'Sahifadagi chizmalarni o‘chirish', ru: 'Стереть рисунки на странице', vi: 'Xóa nét vẽ trên trang' },
+    export: { uz: 'Ishlarni yuklab olish', ru: 'Скачать работы', vi: 'Tải bài làm' },
+    guide: { uz: 'Ko‘rsatma', ru: 'Инструкция', vi: 'Hướng dẫn' },
+    write: { uz: 'Javobingiz', ru: 'Ваш ответ', vi: 'Câu trả lời của em' },
+    aiFb: { uz: 'Fikr bildirish (AI)', ru: 'Отзыв (ИИ)', vi: 'Nhận xét (AI)' },
+    openFull: { uz: 'Topshiriqni ochish', ru: 'Открыть задание', vi: 'Mở bài' },
   };
   // tên bản in theo chính ngôn ngữ của bản đó (tiêu đề khối OCR)
   const ED_NAME = { uz: 'O‘zbekcha nashr', ru: 'Русское издание', vi: 'Bản tiếng Việt', en: 'English edition' };
@@ -134,6 +146,21 @@
 .pm-term .sub{color:var(--color-ink-2);font-size:var(--text-sm,13px)}
 /* 008 – ô nhập trên trang vở (màu cố định vì nằm trên giấy trắng của ảnh trang) */
 .pm-fl{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pm-ink{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.pm-ink.on{pointer-events:auto;cursor:crosshair;touch-action:none;z-index:7}
+.pm-inkt{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pm-inkt .t0-btn{min-width:40px;padding:0 8px}
+.pm-inkt .t0-btn[aria-pressed="true"]{background:var(--color-accent-soft);border-color:var(--color-accent)}
+.pm-inkt .sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--color-surface);box-shadow:0 0 0 1px var(--color-line);padding:0;min-width:22px;min-height:22px;cursor:pointer}
+.pm-inkt .sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--color-accent)}
+.pm-bub-ans{display:grid;gap:6px;margin-top:8px}
+.pm-bub-ans textarea{font:inherit;min-height:72px;width:100%;box-sizing:border-box;border:1px solid var(--color-line);border-radius:var(--radius-sm,8px);padding:6px 8px;background:var(--color-surface);color:var(--color-ink)}
+.pm-bub-ai{white-space:pre-wrap;font-size:var(--text-sm,14px);background:var(--color-surface-2);border-radius:var(--radius-sm,8px);padding:6px 8px}
+.pm-bub-ai:empty{display:none}
+.pm-guide{margin:0 0 var(--space-3,12px);padding:var(--space-2,8px) var(--space-3,12px);border-radius:var(--radius-md,10px);background:var(--color-surface-2)}
+.pm-guide summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center;gap:8px}
+.pm-guide .pm-bub-row{margin-top:6px}
+.pm-tri .pm-tri-l{margin-top:4px}
 .pm-fl>*{pointer-events:auto}
 .pm-f{position:absolute;box-sizing:border-box;margin:0;border:1.5px solid #0E8A8A;border-radius:.5cqw;background:rgba(255,255,255,.93);color:#14212C;font:600 var(--pf-fs,1.75cqw)/1.15 var(--font-body);padding:0 .6cqw;min-height:8px;-webkit-appearance:none;appearance:none}
 .pm-f::placeholder{color:#7FA9A9;font-weight:500}
@@ -175,6 +202,8 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
 .pm-ed textarea{min-height:140px;resize:vertical;line-height:var(--lh-body,1.5)}
 .pm-ed .row{display:flex;gap:var(--space-2,8px);justify-content:flex-end;margin-top:var(--space-3,12px)}
 @media (max-width:599px){.pm-hide-s{display:none}}
+.pm-show-s{display:none}
+@media (max-width:599px){.pm-show-s{display:inline}}
 /* đối đẳng N: mục lục, khung thân + ngăn dịch cạnh, dải thu nhỏ, chú giải */
 .pm-toc{max-width:min(46vw,340px)}
 .pm-body{flex:1;display:flex;align-items:flex-start;min-width:0}
@@ -261,13 +290,29 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
     // G08 liên kết sâu: #p37 (tập đầu) hoặc #wb-p12 (tập khác) – tương thích link #pN của bản cũ
     const HASH_RE = /^#(?:([A-Za-z0-9_]+)-)?p(\d+)$/;
     const hashOf = (p) => '#' + (p.volume && p.volume !== vol0 ? p.volume + '-' : '') + 'p' + p.n;
-    const hashIdx = () => { const m = HASH_RE.exec(location.hash || ''); return m ? nearIdx(+m[2], m[1] || vol0) : -1; };
+    const hashIdx = () => {
+      const w = /^#w(\d+)$/.exec(location.hash || ''); // link cũ #w5: bộ vở thứ 5 (id 's5' hoặc no 5)
+      if (w) { const ws = (book.workbook_sets || []).find((x) => x.id === 's' + w[1] || x.id === 'w' + w[1] || String(x.no) === w[1]); return ws && ws.page_range ? nearIdx(ws.page_range[0], ws.volume) : -1; }
+      const m = HASH_RE.exec(location.hash || ''); return m ? nearIdx(+m[2], m[1] || vol0) : -1;
+    };
     if (ctx.target && ctx.target.page != null) { const j = nearIdx(ctx.target.page, ctx.target.volume); if (j >= 0) idx = j; }
     else if (deep && hashIdx() >= 0) idx = hashIdx();
     else idx = Math.min(pages.length - 1, Math.max(0, T0.store.get('pin:page', 0) | 0));
     let zoom = 1, showTr = false, showPins = true, openBub = null, playingPin = null, playingLn = null, backIdx = null;
     let drawerOpen = false, showThumbs = !!T0.store.get('pin:thumbs', false);
     const cleanup = [];
+    let lastRoute = null, inkMode = null, inkColor = '#1D4ED8';
+    const INK = FF.ink_on_page === true;
+    // L04 (T5): chữ của clip theo mọi tiếng của sách – {uz, vi, ru} từ media.clips[ref][lang].text_path
+    const clipObj = (ref) => {
+      const c = T0.find('clip', ref); if (!c) return null;
+      const o = {};
+      (T0.bookLangs ? T0.bookLangs() : T0.LANGS).forEach((l) => { const s = T0.media.clipText(ref, l); if (s) o[l] = s.replace(/\*\*/g, ''); });
+      return Object.keys(o).length ? o : null;
+    };
+    // hộp (%) của một phần tử trong trang
+    const rectPct = (node, pg) => { const r = node.getBoundingClientRect(), q = pg.getBoundingClientRect(); return [(r.left - q.left) / q.width * 100, (r.top - q.top) / q.height * 100, r.width / q.width * 100, r.height / q.height * 100]; };
+    const stopQueue = () => { const q = T0.media.currentQueue && T0.media.currentQueue(); if (q) q.stop(); };
 
     const root = E('div', { class: 'pm' });
     host.append(root);
@@ -362,6 +407,14 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
       bar.append(E('div', { class: 'pm-grp' }, prev, sel, next));
       const tsel = drawToc();
       if (tsel) bar.append(tsel);
+      // M5 W04: đang ở vở (tập không phải sách giáo khoa) -> "‹ Về sách giáo khoa", nhớ trang SGK đọc dở
+      const curVol = (prof.volumes || []).find((v) => v.id === pages[idx].volume);
+      if (curVol && curVol.kind && curVol.kind !== 'textbook' && (prof.volumes || []).some((v) => v.kind === 'textbook')) {
+        const tbVol = (prof.volumes || []).find((v) => v.kind === 'textbook');
+        const bt = E('button', { class: 't0-btn pm-backtb', type: 'button', title: U(L.backTb), 'aria-label': U(L.backTb) }, '‹ ', E('span', { class: 'pm-hide-s', text: T0.t(L.backTb) }), E('span', { class: 'pm-show-s', 'aria-hidden': 'true', text: '📘' }));
+        bt.onclick = () => { const j = T0.store.get('pin:lastTb', null); go(j != null && pages[j] && pages[j].volume === tbVol.id ? j : pages.findIndex((p) => p.volume === tbVol.id)); };
+        bar.append(bt);
+      }
       if (backIdx != null) {
         const bk = E('button', { class: 't0-btn', type: 'button', 'aria-label': U(L.back) + ': ' + pageName(pages[backIdx]), title: U(L.back) }, '↩ ', E('span', { class: 'pm-hide-s', text: pageName(pages[backIdx]) }));
         bk.onclick = () => { const b = backIdx; backIdx = null; go(b); };
@@ -384,6 +437,31 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
         bar.append(sc);
       }
       bar.append(E('span', { class: 'pm-sp' }));
+      // A01 (A5) / A02 (T5): nghe cả trang/trải trang + trình phát mini (cờ page_audio_queue)
+      if (FF.page_audio_queue && pageQueueItems().length) {
+        const q = T0.media.currentQueue && T0.media.currentQueue();
+        const on = !!(q && q._pm === root);
+        const la = E('button', { class: 't0-btn pm-tog pm-la', type: 'button', 'data-act': 'listen', 'aria-pressed': String(on), title: U(on ? L.stop : L.listenAll), 'aria-label': U(on ? L.stop : L.listenAll) }, E('span', { 'aria-hidden': 'true', text: on ? '■' : '🎧' }), E('span', { class: 'pm-hide-s', text: ' ' + T0.t(on ? L.stop : L.listenAll) }));
+        la.onclick = () => { if (on) stopQueue(); else listenAll(); };
+        bar.append(la);
+      }
+      if (INK) {
+        const ib = E('button', { class: 't0-btn pm-tog', type: 'button', 'data-act': 'ink', 'aria-pressed': String(!!inkMode), title: U(L.ink), 'aria-label': U(L.ink), text: '🖊' });
+        ib.onclick = () => setInk(inkMode ? null : 'pen');
+        bar.append(ib);
+        if (inkMode) {
+          const tb = E('div', { class: 'pm-inkt', role: 'group', 'aria-label': U(L.ink) });
+          [['pen', '✎'], ['marker', '▮'], ['eraser', '⌫']].forEach(([m, ic]) => tb.append(E('button', { class: 't0-btn', type: 'button', 'aria-pressed': String(inkMode === m), title: U(L[m]), 'aria-label': U(L[m]), text: ic, onclick: () => setInk(m) })));
+          ['#1D4ED8', '#C2410C', '#15803D', '#111827'].forEach((c) => tb.append(E('button', { class: 'sw', type: 'button', style: { background: c }, 'aria-pressed': String(inkColor === c), 'aria-label': c, onclick: () => { inkColor = c; if (inkMode === 'eraser') inkMode = 'pen'; drawBar(); } })));
+          tb.append(E('button', { class: 't0-btn', type: 'button', title: U(L.clearInk), 'aria-label': U(L.clearInk), text: '🗑', onclick: () => { shown().forEach((p) => T0.store.remove(inkKey(p))); spread.querySelectorAll('.pm-page').forEach((pg) => pg._p && drawInk(pg, pg._p)); } }));
+          bar.append(tb);
+        }
+      }
+      if (FF.workbook_export && T0.classroom && T0.classroom.exportWork) {
+        const xb = E('button', { class: 't0-btn pm-tog', type: 'button', 'data-act': 'export', title: U(L.export), 'aria-label': U(L.export), text: '⬇' });
+        xb.onclick = () => T0.classroom.exportWork();
+        bar.append(xb);
+      }
       if (shown().some((p) => (p.fields || []).some((f) => gradeable(f)))) {
         const ck = E('button', { class: 't0-btn pm-chk', type: 'button', title: U(L.checkPage), 'aria-label': U(L.checkPage) }, '✓ ', E('span', { text: T0.t(L.checkShort) }));
         ck.onclick = checkPage;
@@ -429,7 +507,15 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
       T0.store.set('pin:page', real(idx).includes(anchor) ? anchor : idx);
       writeHash();
       renderDrawer(); drawThumbs(); drawFoot();
-      T0.emit('t0:page', ctxNow());
+      const cn = ctxNow();
+      const vo = (prof.volumes || []).find((v) => v.id === pages[idx].volume);
+      if (!vo || vo.kind === 'textbook') T0.store.set('pin:lastTb', idx);
+      T0.emit('t0:page', cn);
+      // T5 R07 (phần N): sang trang/bài khác -> 't0:route' {page, volume, lesson, unit, from}
+      if (!lastRoute || lastRoute.page !== cn.page || lastRoute.volume !== cn.volume || lastRoute.lesson !== cn.lesson) {
+        T0.emit('t0:route', { page: cn.page, volume: cn.volume, lesson: cn.lesson, unit: cn.unit, from: lastRoute ? { page: lastRoute.page, volume: lastRoute.volume, lesson: lastRoute.lesson, unit: lastRoute.unit } : null });
+        lastRoute = cn;
+      }
       requestAnimationFrame(() => spread.querySelectorAll('.pm-page:not(.pm-blank)').forEach(layoutPage));
     }
     function drawPage(p) {
@@ -480,6 +566,7 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
         pins.forEach((pin) => { pin.y = Math.max(pin.y, last + 5.5); last = pin.y; pin.x = 95; });
       }
       pins.forEach((pin) => pg.append(drawPin(pin, p)));
+      pg._p = p;
       return pg;
     }
     function layoutPage(pg) {
@@ -487,6 +574,96 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
       if (pg._fit) pg._fit();
       spreadPins(pg);
       layoutFields(pg);
+      if (INK && pg._p) drawInk(pg, pg._p);
+    }
+
+    /* ---------- T5 W04: bút / bút dạ / tẩy vẽ trên trang (cờ ink_on_page); nét lưu theo trang T0.store 'ink:<tập>:<trang>' ---------- */
+    const inkKey = (p) => 'ink:' + (p.volume || '_') + ':' + p.n;
+    function setInk(m) {
+      inkMode = m;
+      if (m) closeBub();
+      drawBar();
+      spread.querySelectorAll('.pm-page').forEach((pg) => { const cv = pg.querySelector('.pm-ink'); if (cv) cv.classList.toggle('on', !!inkMode); else if (pg._p) drawInk(pg, pg._p); });
+    }
+    function paintStroke(c, s, W, H) {
+      c.save(); c.globalAlpha = s.t === 'marker' ? 0.35 : 1; c.strokeStyle = s.c; c.lineWidth = Math.max(1, s.w * W / 100); c.lineCap = 'round'; c.lineJoin = 'round';
+      c.beginPath();
+      s.p.forEach(([x, y], i) => (i ? c.lineTo(x * W / 100, y * H / 100) : c.moveTo(x * W / 100, y * H / 100)));
+      if (s.p.length === 1) c.lineTo(s.p[0][0] * W / 100 + 0.5, s.p[0][1] * H / 100);
+      c.stroke(); c.restore();
+    }
+    function drawInk(pg, p) {
+      let cv = pg.querySelector('.pm-ink');
+      const strokes = T0.store.get(inkKey(p), []) || [];
+      if (!cv && !strokes.length && !inkMode) return;
+      if (!cv) { cv = E('canvas', { class: 'pm-ink', 'aria-hidden': 'true' }); pg.append(cv); bindInk(cv, pg, p); }
+      cv.classList.toggle('on', !!inkMode);
+      const W = pg.clientWidth, H = pg.clientHeight; if (!W || !H) return;
+      const dpr = window.devicePixelRatio || 1;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+      strokes.forEach((s) => paintStroke(c, s, W, H));
+    }
+    function bindInk(cv, pg, p) {
+      let cur = null;
+      const pt = (e) => { const r = cv.getBoundingClientRect(); return [+((e.clientX - r.left) / r.width * 100).toFixed(2), +((e.clientY - r.top) / r.height * 100).toFixed(2)]; };
+      const erase = ([x, y]) => {
+        const s = T0.store.get(inkKey(p), []) || []; const k = pg.clientHeight / Math.max(1, pg.clientWidth);
+        const keep = s.filter((st) => !st.p.some(([a, b]) => Math.hypot(a - x, (b - y) * k) < 2.5));
+        if (keep.length !== s.length) { T0.store.set(inkKey(p), keep); drawInk(pg, p); }
+      };
+      cv.addEventListener('pointerdown', (e) => {
+        if (!inkMode) return; e.preventDefault(); e.stopPropagation();
+        try { cv.setPointerCapture(e.pointerId); } catch (x) { /* */ }
+        if (inkMode === 'eraser') { cur = { erase: true }; erase(pt(e)); return; }
+        cur = { t: inkMode, c: inkMode === 'marker' ? '#F2C230' : inkColor, w: inkMode === 'marker' ? 2.2 : 0.45, p: [pt(e)] };
+      });
+      cv.addEventListener('pointermove', (e) => {
+        if (!cur) return; e.preventDefault();
+        if (cur.erase) { erase(pt(e)); return; }
+        cur.p.push(pt(e));
+        drawInk(pg, p); paintStroke(cv.getContext('2d'), cur, pg.clientWidth, pg.clientHeight);
+      });
+      const up = () => { if (!cur) return; if (!cur.erase && cur.p.length) { const s = T0.store.get(inkKey(p), []) || []; s.push(cur); T0.store.set(inkKey(p), s); } cur = null; drawInk(pg, p); };
+      cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+      cv.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    /* ---------- A01/A02: nghe cả trang (trải trang) – câu chữ sống, ghim nghe, vùng dịch theo thứ tự trên trang ---------- */
+    function pageQueueItems() {
+      const items = [];
+      shown().forEach((p) => {
+        const before = items.length;
+        if (hasText(p) && book.reading) {
+          const seen = new Set();
+          p.text_lines.forEach((l) => {
+            const an = l[7] ? book.reading.anchors.find((a) => a.id === l[7]) : null;
+            if (!an || seen.has(an.target)) return; seen.add(an.target);
+            const hit = T0.sentenceAt(an.target); if (!hit || !hit.s) return;
+            items.push({ clip: hit.s.audio_ref || null, text: hit.s, label: plainT(T0.t(hit.s)).slice(0, 90), k: an.target, n: p.n });
+          });
+        }
+        (p.pins || []).filter((pin) => pin.kind === 'audio' && T0.find('clip', pin.ref)).sort((a, b) => a.y - b.y || a.x - b.x)
+          .forEach((pin) => { const o = clipObj(pin.ref); items.push({ clip: pin.ref, label: o ? plainT(T0.t(o)).slice(0, 90) : pin.ref, pinRef: pin.ref, n: p.n }); });
+        if (items.length === before) (p.tr || []).slice().sort((a, b) => a.box[1] - b.box[1] || a.box[0] - b.box[0]).forEach((t) => items.push({ text: t.text, label: plainT(T0.t(t.text)).slice(0, 90), n: p.n }));
+      });
+      return items;
+    }
+    function listenAll() {
+      const items = pageQueueItems(); if (!items.length) return;
+      T0.media.stop(); clearPlaying();
+      const q = T0.media.queue(items, {
+        onItem: (i, it) => {
+          clearPlaying();
+          if (it.k) { const ns = root.querySelectorAll('.pm-ln[data-k="' + (window.CSS && CSS.escape ? CSS.escape(it.k) : it.k) + '"]'); ns.forEach((n) => n.classList.add('playing')); playingLn = it.k; }
+          if (it.pinRef) { const b = scroll.querySelector('.pm-pin[data-ref="' + (window.CSS && CSS.escape ? CSS.escape(it.pinRef) : it.pinRef) + '"]'); if (b) { b.classList.add('playing'); playingPin = b; } }
+        },
+        onEnd: () => { clearPlaying(); if (root.isConnected) drawBar(); },
+      });
+      q._pm = root;
+      T0.ui.miniPlayer(q, { title: T0.t(L.listenAll) + ' · ' + shown().map((p) => pageName(p)).join(' – ') });
+      q.play();
+      drawBar();
     }
     // Ghim gần nhau hơn vùng chạm tối thiểu (vd. 3 ghim cách nhau 5% trên màn 390px) thì giãn ngang quanh tâm nhóm.
     function spreadPins(pg) {
@@ -550,9 +727,11 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
       if (how === 'term') { const g = T0.find('glossary', pin.ref); return g ? T0.t(g.term) : pin.ref; }
       if (how === 'block') { const b = T0.blocks.findBlock && T0.blocks.findBlock(pin.ref); const bk = b && (b.block || b); return (bk && (T0.t(bk.title) || bk.id)) || (T0.find('lesson', pin.ref) && T0.t(T0.find('lesson', pin.ref).title)) || pin.ref; }
       if (how === 'sentence') { const an = ((book.reading && book.reading.anchors) || []).find((a) => a.id === pin.ref); const s = an && T0.sentenceAt(an.target); return s ? T0.t(s.s).slice(0, 60) : pin.ref; }
-      const coll = how === 'audio' ? 'clip' : how === 'page' || how === 'classroom' ? 'workbook' : how;
+      if (how === 'audio') { const co = clipObj(pin.ref); return co ? plainT(T0.t(co)).slice(0, 60) : pin.ref; }
+      const coll = how === 'page' || how === 'classroom' ? 'workbook' : how;
       const o = coll && T0.find(coll, pin.ref);
-      if (!o || how === 'audio') return pin.ref;
+      if (!o) return pin.ref;
+      if (how === 'simulation' && !o.title) { const g = guideOf(pin.ref); if (g && g.block.title) return plainT(T0.t(g.block.title)).slice(0, 60); const ls = o.lesson && T0.find('lesson', o.lesson); if (ls) return plainT(T0.t(ls.title)).slice(0, 60); }
       return (o.no ? o.no + '. ' : '') + (T0.t(o.title) || T0.t(o.caption) || T0.t(o.prompt) || pin.ref).slice(0, 60);
     }
     function openPin(pin, how, btn) {
@@ -571,12 +750,20 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
         T0.media.stop(); clearPlaying();
         playingPin = btn; btn.classList.add('playing');
         let pr;
-        if (how === 'audio') pr = T0.media.play(pin.ref);
-        else { const an = book.reading.anchors.find((a) => a.id === pin.ref); pr = T0.playSentence(T0.sentenceAt(an.target).s); }
+        if (how === 'audio') {
+          pr = T0.media.play(pin.ref);
+          // L04 (T5): hiện chữ của đoạn đang nghe (gốc + bản dịch theo thiết lập song ngữ) kèm Nghe lại
+          const co = clipObj(pin.ref); const pg = btn.closest && btn.closest('.pm-page');
+          if (co && pg) { const bub = bubAt(pg, btn, rectPct(btn, pg), biNode(co, 'pm-bub-t'), [T0.ui.button('🔊 ' + U(L.listen), () => T0.media.play(pin.ref))]); if (bub) bub.classList.add('pm-bub-audio'); }
+        } else { const an = book.reading.anchors.find((a) => a.id === pin.ref); pr = T0.playSentence(T0.sentenceAt(an.target).s); }
         pr.finally(() => { btn.classList.remove('playing'); if (playingPin === btn) playingPin = null; });
         return;
       }
-      if (how === 'exercise') { T0.openExercise(pin.ref, { wide: false }); return; }
+      if (how === 'exercise') {
+        const o = T0.openExercise(pin.ref, { wide: false });
+        addGuide(o && o.modal && o.modal.body, pin);
+        return;
+      }
       const box = E('div');
       let inst = null;
       const vid = how === 'video' ? T0.find('video', pin.ref) : null;
@@ -584,7 +771,25 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
       T0.ui.modal(box, { title, wide: true, onClose: () => { inst && inst.unmount && inst.unmount(); T0.media.stop(); } });
       if (how === 'figure') inst = T0.renderSim(box, { kind: 'sim.figure_explorer', params: { figure: pin.ref } });
       else if (how === 'video') inst = T0.renderSim(box, { kind: 'sim.scene_player', params: { video: pin.ref } });
-      else inst = T0.renderSim(box, pin.ref);
+      else { addGuide(box, pin); inst = T0.renderSim(box, pin.ref, { autoplay: true }); } // I5 D01: demo mở từ ghim tự chạy
+    }
+    // T5 M04: hoạt động/mô phỏng mở từ ghim kèm hướng dẫn của khối bài chứa nó (tiêu đề + đoạn + Nghe), như bản cũ
+    function guideOf(ref) {
+      for (const l of book.lessons || []) for (const b of l.blocks || []) {
+        if ((b.exercise_refs || []).includes(ref) || b.simulation_ref === ref || b.sim_ref === ref) return { block: b, lesson: l };
+      }
+      return null;
+    }
+    function addGuide(host, pin) {
+      if (!host || !/activity|simulation|demo|skills/.test(pin.kind)) return;
+      const g = guideOf(pin.ref); if (!g || !(g.block.paras || g.block.text || g.block.title)) return;
+      const b = g.block;
+      const d = E('details', { class: 'pm-guide', open: true });
+      d.append(E('summary', null, '📋 ' + T0.t(L.guide) + (b.title ? ' · ' + plainT(T0.t(b.title)) : '')));
+      [].concat(b.paras || b.text || []).forEach((x) => d.append(biNode(x, 'm')));
+      const say = () => (b.audio_ref ? T0.media.play(b.audio_ref, { anyLang: true }) : T0.media.speak([].concat(b.title || [], b.paras || []).map((x) => plainT(T0.t(x))).join('. ')));
+      d.append(E('div', { class: 'pm-bub-row' }, T0.ui.button('🔊 ' + U(L.listen), say)));
+      host.prepend(d);
     }
     function openTerm(id) {
       const g = T0.find('glossary', id);
@@ -731,6 +936,7 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
       n.addEventListener('input', () => { n.classList.remove('ok', 'bad'); writeVal(n._fi, n.value); });
       n.addEventListener('click', (e) => e.stopPropagation());
       n.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !multi) { e.preventDefault(); focusNext(n); } });
+      n.addEventListener('change', () => autoCheck(n)); // M5 W02: rời ô (Enter/Tab/chạm ô khác) -> chấm ngay ô đó
       return n;
     }
     function listFor(ref, ex) {
@@ -745,6 +951,27 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
       const d = /^([LR])(\d+)$/.exec(String(f.item_key || ''));
       if (d) return d[1] === 'L' ? T0.t(((ex.items || [])[+d[2]] || {}).prompt) : T0.t((ex.options || [])[+d[2]]);
       return '';
+    }
+    function nextField(n) {
+      const all = [...spread.querySelectorAll('.pm-fl > input.pm-f, .pm-fl > textarea.pm-f, .pm-fl > button.pm-f:not(.op)')];
+      const j = all.indexOf(n); return j >= 0 ? all[j + 1] || null : null;
+    }
+    function autoCheck(n) {
+      const fi = n && n._fi; if (!fi || !fi.ex || !n._f || !gradeable(n._f)) return;
+      const ex = fi.ex;
+      const nodes = [...spread.querySelectorAll('.pm-fl > *')].filter((x) => x._fi && x._fi.ex && x._fi.ex.id === ex.id && x._f && gradeable(x._f));
+      const r = gradeExOnPage(ex, nodes);
+      if (!r || r.empty) return;
+      n.classList.remove('ok', 'bad');
+      const mk = r.marks.find(([x]) => x === n);
+      if (mk && readVal(fi) !== '') n.classList.add(mk[1] ? 'ok' : 'bad');
+      if (nodes.every((x) => readVal(x._fi) !== '')) { // đủ mọi ô của bài trên trang -> ghi kết quả như "Kiểm tra trang"
+        r.marks.forEach(([x, ok]) => { x.classList.remove('ok', 'bad'); x.classList.add(ok ? 'ok' : 'bad'); });
+        const rec = { ok: r.ok, score: r.score, t: Date.now(), src: 'page' };
+        T0.store.set('res:' + ex.id, rec);
+        const items = r.marks.map(([x, ok]) => ({ id: (itemOf(x._fi) || {}).id || x._fi.key, key: x._fi.key, part: x._fi.part, v: readVal(x._fi), ok, score: ok ? 1 : 0 }));
+        T0.emit('t0:exresult', Object.assign({ id: ex.id, kind: ex.kind, v: T0.answers.get(ex.id), items }, rec));
+      }
     }
     function focusNext(n) {
       const all = [...spread.querySelectorAll('input.pm-f,textarea.pm-f,select.pm-f')];
@@ -800,8 +1027,10 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
       if (!multi) inp.type = 'text';
       if (f.type === 'cell') inp.maxLength = 3;
       inp.value = readVal(fi);
-      const ok = T0.ui.button(U(L.done), () => { writeVal(fi, inp.value); m.close(); refreshFields(); }, 'primary');
-      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !multi) ok.click(); });
+      const save = () => { writeVal(fi, inp.value); m.close(); refreshFields(); autoCheck(n); };
+      const ok = T0.ui.button(U(L.done), save, 'primary');
+      // M5 W02 (390): Enter lưu, chấm và mở ngay ô kế tiếp (không để chữ gõ tiếp rơi vào ô cũ)
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !multi) { e.preventDefault(); save(); const nx = nextField(n); if (nx) setTimeout(() => (nx._isProxy ? editField(nx) : nx.focus()), 80); } });
       box.append(lab, inp, E('div', { class: 'row' }, ok));
       const m = T0.ui.modal(box, { title: fieldLabel(fi, f) });
       setTimeout(() => inp.focus(), 30);
@@ -982,6 +1211,72 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
 
     /* ---------- bong bóng dịch ---------- */
     function closeBub() { if (openBub) { openBub.bub.remove(); openBub.btn.setAttribute('aria-expanded', 'false'); openBub = null; } }
+    // bong bóng tại hộp box (%) của trang: body + các nút (+ Đóng). Chạm lại cùng nút -> đóng.
+    function bubAt(pg, btn, box, body, buttons) {
+      if (openBub && openBub.btn === btn) { closeBub(); return null; }
+      closeBub();
+      const [x, y, w, h] = box;
+      const bub = E('div', { class: 'pm-bub', role: 'dialog', 'aria-label': U(L.tr) }, body, E('div', { class: 'pm-bub-row' }, ...(buttons || []), T0.ui.button(T0.s('close'), closeBub, 'ghost')));
+      const below = y + h < 70;
+      bub.style.left = Math.max(1, Math.min(x, 100 - 1 - Math.min(92, 360 / pg.clientWidth * 100))) + '%';
+      if (below) bub.style.top = (y + h + 0.8) + '%'; else bub.style.bottom = (100 - y + 0.8) + '%';
+      bub.addEventListener('click', (e) => e.stopPropagation());
+      pg.append(bub);
+      if (btn.setAttribute) btn.setAttribute('aria-expanded', 'true');
+      openBub = { bub, btn };
+      return bub;
+    }
+    // chữ trơn của khối bài đứng trước câu hỏi (ngữ cảnh cho nhận xét AI – như reading.js)
+    function plainOf(v, lang) {
+      if (v == null) return '';
+      if (typeof v === 'string') return v;
+      if (Array.isArray(v)) return v.map((x) => plainOf(x, lang)).filter(Boolean).join('\n');
+      if (typeof v === 'object') { if (T0.LANGS.some((l) => typeof v[l] === 'string')) return v[lang] || v.uz || ''; return ['title', 'text', 'paras', 'lines', 'stanzas', 'items', 'body'].filter((k) => k in v).map((k) => plainOf(v[k], lang)).filter(Boolean).join('\n'); }
+      return '';
+    }
+    function precedingText(lesson, block) {
+      const out = [];
+      for (const b of (lesson && lesson.blocks) || []) { if (b === block) break; out.push(plainOf(b, base)); }
+      return plainT(out.filter(Boolean).join('\n')).slice(-7000);
+    }
+    // A5 L02: chạm dòng -> phát + bong bóng bản dịch của đúng dòng (trên đúng trang chứa dòng);
+    // A5 B01: dòng là câu hỏi của bài (sentenceAt trả exercise/item) -> ô trả lời + Nhận xét AI ngay trong bong bóng
+    function lineTap(ln) {
+      const k = ln.getAttribute('data-k');
+      const was = playingLn === k;
+      const hit = T0.sentenceAt(k);
+      closeBub(); playLine(ln);
+      if (was || !hit || !hit.s) return;
+      const pg = ln.closest('.pm-page'); if (!pg) return;
+      const body = E('div', null, biNode(hit.s, 'pm-bub-t'));
+      const btns = [];
+      if (!hit.exercise) { // neo trỏ thẳng vào bài tập: '<id bài>/items/<i>'
+        const m = /^([^/]+)\/items\/(\d+)/.exec(k || ''); const ex = m && T0.find('exercise', m[1]);
+        if (ex && (ex.items || [])[+m[2]]) {
+          hit.exercise = ex; hit.item = ex.items[+m[2]];
+          hit.lesson = hit.lesson || T0.find('lesson', ex.lesson);
+          hit.block = hit.block || ((hit.lesson && hit.lesson.blocks) || []).find((b) => (b.exercise_refs || []).includes(ex.id) || b.id === ex.id) || null;
+        }
+      }
+      if (hit.exercise && hit.item) {
+        const ex = hit.exercise, ii = String((ex.items || []).indexOf(hit.item));
+        const ta = E('textarea', { 'aria-label': U(L.write), placeholder: T0.t(L.write) });
+        ta.value = (T0.answers.get(ex.id) || {})[ii] || '';
+        ta.addEventListener('input', () => T0.answers.set(ex.id, ii, ta.value, { src: 'page' }));
+        ta.addEventListener('keydown', (e) => e.stopPropagation());
+        const out = E('div', { class: 'pm-bub-ai', 'aria-live': 'polite' });
+        body.append(E('div', { class: 'pm-bub-ans' }, ta, out));
+        if (ex.ai_feedback && T0.tutor) btns.push(T0.ui.button('💬 ' + T0.t(L.aiFb), () => {
+          const lb = base;
+          const c = T0.tutor.exerciseContext(ex, null, { ai_context: precedingText(hit.lesson, hit.block) });
+          c.exercise = T0.t(hit.item.prompt || hit.s, lb); c.question = c.exercise; c.question_ui = T0.lang !== lb ? T0.t(hit.item.prompt || hit.s) : '';
+          c.pupil_answer = ta.value.trim() || '(nothing yet)';
+          T0.tutor.open({ role: T0.tutor.roleId(ex.ai_feedback.role || 'feedback'), context: c });
+        }, 'primary'));
+        btns.push(T0.ui.button(T0.t(L.openFull), () => { closeBub(); T0.openExercise(ex.id, { ctx: { ai_context: precedingText(hit.lesson, hit.block) } }); }));
+      }
+      bubAt(pg, ln, rectPct(ln, pg), body, btns);
+    }
     function toggleBub(pg, btn, t) {
       if (openBub && openBub.btn === btn) { closeBub(); return; }
       closeBub();
@@ -1047,6 +1342,10 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
         ocrLangs.filter((l) => l === ed && l !== layLang).forEach((l) => box.append(ocrNode(p, l, true)));
         const items = [];
         (p.tr || []).forEach((t) => items.push({ y: t.box[1], node: E('div', { class: 'pm-tri' }, biNode(t.text, 'm' + (t.heading ? ' h' : ''))) }));
+        if (!(p.tr || []).length) (p.pins || []).filter((pin) => pin.kind === 'audio').forEach((pin) => {
+          const co = clipObj(pin.ref); if (!co) return;
+          items.push({ y: pin.y, node: E('div', { class: 'pm-tri', 'data-clip': pin.ref }, biNode(co, 'm'), E('div', { class: 'row pm-tri-l' }, T0.ui.button('🔊 ' + U(L.listen), () => T0.media.play(pin.ref, { anyLang: true })))) });
+        });
         const exShown = new Set();
         exOnPage(p).forEach((ex) => {
           exShown.add(ex.id);
@@ -1175,7 +1474,7 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
     /* ---------- điều hướng ---------- */
     function go(i, keepBack) {
       if (!pages.length) return;
-      T0.media.stop(); clearPlaying();
+      stopQueue(); T0.media.stop(); clearPlaying();
       if (!keepBack) backIdx = null;
       dotSel = null;
       idx = anchor = Math.max(0, Math.min(pages.length - 1, i));
@@ -1187,7 +1486,7 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
       if (document.querySelector('.t0-modal-scrim')) return;
       if (/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) return;
       const ln = e.target && e.target.closest && e.target.closest('.pm-ln');
-      if (ln && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); playLine(ln); return; }
+      if (ln && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lineTap(ln); return; }
       if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'Escape') { if (openBub) closeBub(); else if (drawerOpen) { drawerOpen = false; drawBar(); drawPages(); } }
@@ -1197,7 +1496,7 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
     let tx = null, ty = null;
     scroll.addEventListener('touchstart', (e) => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
     scroll.addEventListener('touchend', (e) => {
-      if (tx == null || zoom > 1) return;
+      if (tx == null || zoom > 1 || inkMode) return;
       if (e.target && e.target.closest && e.target.closest('.pm-fl')) { tx = null; return; }
       const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
       tx = null;
@@ -1205,7 +1504,7 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
     }, { passive: true });
     scroll.addEventListener('click', (e) => {
       const ln = e.target.closest && e.target.closest('.pm-ln');
-      if (ln) { e.stopPropagation(); closeBub(); playLine(ln); return; }
+      if (ln) { e.stopPropagation(); lineTap(ln); return; }
       if (!e.target.closest('.pm-bub')) closeBub();
     });
     cleanup.push(T0.on('t0:lang', () => { drawBar(); drawPages(); }));
@@ -1237,7 +1536,7 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
     if (!pages.length) { root.append(E('div', { class: 't0-unsupported', text: T0.s('not_found') })); return { unmount() { root.remove(); } }; }
     drawBar(); drawPages();
     return {
-      unmount() { cleanup.forEach((f) => f()); T0.media.stop(); root.remove(); },
+      unmount() { cleanup.forEach((f) => f()); stopQueue(); T0.media.stop(); root.remove(); },
       go: (n, vol) => { const j = nearIdx(n, vol); if (j >= 0) go(j); },
       _check: checkPage,
     };

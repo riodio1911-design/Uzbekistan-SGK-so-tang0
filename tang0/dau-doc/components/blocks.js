@@ -36,6 +36,8 @@
     let h = md(t(o));
     const base = (T0.book && T0.book.profile && T0.book.profile.lang_base) || 'uz';
     if (ctx && ctx.dual && L() !== base && o[base] && o[L()]) h += `<span class="t0b-orig" lang="${base}">${md(o[base])}</span>`;
+    // B5 L01: chế độ song ngữ 'vi+ru' – thêm dòng ngôn ngữ phụ
+    const l2 = T0.lang2; if (ctx && ctx.dual && l2 && l2 !== L() && l2 !== base && o[l2]) h += `<span class="t0b-orig" lang="${l2}">${md(o[l2])}</span>`;
     return h;
   };
   const plain = o => t(o).replace(/\*\*/g, '');
@@ -295,10 +297,14 @@
     if (b.id) sec.dataset.block = b.id;
     if (b.rubric) sec.dataset.rubric = b.rubric;
     el.append(sec);
+    // A5/B5 T01: GV ẩn khối (học sinh không thấy, GV thấy mờ) + nút ✎ (T0.classroom.editBlock, cờ teacher_content_edit)
+    if (b._hidden) { if (T0.canEditContent && T0.canEditContent()) sec.classList.add('t0b-hidden'); else sec.hidden = true; }
+    const edb = b.id && T0.ui && T0.ui.editButton ? T0.ui.editButton(b.id) : null;
     const fn = R[b.type];
     let inst = null;
     if (!fn) sec.innerHTML = `<div class="t0-unsupported">block.type: ${esc(b.type)}</div>`;
     else { try { inst = fn(sec, b, ctx || {}); } catch (e) { console.error('[blocks]', b.id, e); sec.append(h('div', 't0b-missing', 'error: ' + esc(b.type))); } }
+    if (edb) { edb.classList.add('t0b-edit'); sec.prepend(edb); }
     return { el: sec, unmount() { if (inst && inst.unmount) inst.unmount(); sec.remove(); } };
   }
 

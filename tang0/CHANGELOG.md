@@ -13,6 +13,23 @@ Làm lại đợt sửa ngày 27/11, bị mất khi container bị thay. Báo c�
   - `T0.classroom.editBlock/canEdit/edits`: GV sửa câu hỏi, đáp án, gợi ý và ẩn/hiện; lưu db `edit/<id>` (không có db thì lưu cục bộ); áp khi tải. Có sự kiện `t0:contentedit` và `t0:teacher` (A5/B5 T01).
   - `T0.classroom.exportWork()` xuất bài làm ra HTML hoặc JSON, dùng capability `downloads` nếu có, không thì tải thẳng (T5 W06).
   - Số nhóm nghìn dùng khoảng trắng hẹp (M5 M01). Tên sách không lặp số lớp và không lộ mã sách (B5 G11).
+- **N, điều hướng, bài học, đọc, vở:**
+  - Ghim nghe và ngăn dịch hiện chữ của clip (gốc và bản dịch) kèm nút Nghe, không còn mã thô (T5 L04, L09).
+  - Chạm dòng thì phát và hiện bản dịch của đúng dòng, trên đúng trang (A5 L02).
+  - Câu hỏi trên trang có ô trả lời và nút Nhận xét AI; AI nhận văn bản đứng trước câu hỏi (A5 B01).
+  - "Nghe cả trang/trải trang" dùng hàng đợi và thanh phát nhỏ, theo cờ `page_audio_queue` (A5 A01, T5 A02).
+  - Ô vở tự chấm khi Enter hoặc rời ô. Ở 390, Enter lưu và mở ngay ô kế tiếp (M5 W02).
+  - Vở có nút "‹ Về sách giáo khoa", nhớ trang đang đọc (M5 W04). Link `#w5` mở bộ vở (M5 W05).
+  - Có sự kiện `t0:route` (T5 R07).
+  - Mô phỏng không có tiêu đề lấy tên khối bài (T5 M03). Hoạt động mở từ ghim có hướng dẫn và nút Nghe (T5 M04). Demo mở từ ghim tự chạy (I5 D01).
+  - Bút, bút dạ và tẩy trên trang theo cờ `ink_on_page`, lưu theo trang (T5 W04). Nút tải bài làm theo cờ `workbook_export` (T5 W06).
+  - Bài học:
+    - Song ngữ theo `T0.dual`/`T0.lang2` (B5 L01).
+    - `#l5` mở đúng bài và hash được ghi lại (B5 G07).
+    - Dấu ✓ khi làm xong bài (B5 B07).
+    - Có màn thuật ngữ theo cờ `glossary_view` (B5 A03).
+    - Truyền `ai_context` là văn bản của bài (A5 B02).
+  - Khối bài và bài tập có nút ✎ cho GV; khối/bài bị ẩn thì học sinh không thấy (A5/B5 T01).
 
 ## v0.10.0-dev, đợt 1, agent A (id và chỗ lệch): 19–20/11/2026
 - **015 id bền:** quy tắc `<tập><trang>[.<series>].q<slug>` được ghi trong `schema/README.md`. Schema có thêm `$defs/exercise_series` `{kind, no, group, title}` và `exercise.series`. Công cụ `schema/_tools/id_ben.py` dùng được cả như thư viện lẫn để sinh lại id. Đã sinh lại id: matematika5 23, informatika5 115, kimyo8 38, fizika8 57 (gồm 24 hình `chizma`→`rasm_`). Id cũ được đưa vào `legacy_ids`. Mọi tham chiếu đã đổi theo. Nhãn tạm TC5/TC6 của matematika5 đã bỏ.

@@ -19,7 +19,10 @@
     need: { uz: 'Sizga kerak bo‘ladi:', ru: 'Вам понадобится:', vi: 'Em cần chuẩn bị:' },
     steps: { uz: 'Ishni bajarish tartibi:', ru: 'Порядок выполнения:', vi: 'Các bước thực hiện:' },
     pageImg: { uz: 'Daftar sahifasi', ru: 'Страница тетради', vi: 'Trang vở in' },
-    none: { uz: 'Bu kitobda dars bloklari yo‘q.', ru: 'В этой книге нет блоков урока.', vi: 'Cuốn này chưa có dữ liệu bài học.' }
+    none: { uz: 'Bu kitobda dars bloklari yo‘q.', ru: 'В этой книге нет блоков урока.', vi: 'Cuốn này chưa có dữ liệu bài học.' },
+    gloss: { uz: 'Atamalar lug‘ati', ru: 'Словарь терминов', vi: 'Thuật ngữ' },
+    find: { uz: 'Qidirish…', ru: 'Поиск…', vi: 'Tìm…' },
+    listen: { uz: 'Tinglash', ru: 'Слушать', vi: 'Nghe' }
   };
   const B = () => T0.blocks.u;
   const t = o => (T0.t ? T0.t(o) : (o && (o[T0.lang] || o.uz))) || '';
@@ -51,7 +54,8 @@
     const book = T0.book; const list = toc(book);
     let cur = (T0.store && T0.store.get('lesson:view', null)) || null;
     if (!cur || !list.some(x => x.type === cur.type && x.id === cur.id)) cur = list[0] ? { type: list[0].type, id: list[0].id } : null;
-    let dual = !!(T0.store && T0.store.get('lesson:dual', false));
+    // B5 L01: song ngữ theo thiết lập chung của core (T0.dual: kèm dòng gốc; T0.lang2: ngôn ngữ phụ), không giữ cờ riêng
+    const isDual = () => !!T0.dual;
     let mounted = [];   // các khối/bài tập đã gắn (để unmount)
     let queue = null;   // nghe cả bài
 
@@ -62,7 +66,9 @@
     /* ctx riêng của lớp bài học (không chép book/lang để core giữ getter theo trạng thái hiện tại) */
     const ctx = {
       mode: 'lesson',
-      get dual() { return dual; },
+      get dual() { return isDual(); },
+      // A5 B02: văn bản tác phẩm của bài đang xem -> {{context}} của nhận xét AI (như reading.js)
+      get ai_context() { return lessonText(); },
       renderExercise: (el, id) => renderExercise(el, id),
       openWorkbook: id => go({ type: 'wb', id })
     };
@@ -76,7 +82,45 @@
       if (hit) cur = { type: 'lesson', id: hit.id };
     }
 
-    function go(v) { stopQueue(); cur = v; T0.store && T0.store.set('lesson:view', v); draw(); root.scrollIntoView && wrap.scrollIntoView({ block: 'start' }); window.scrollTo && window.scrollTo(0, 0); }
+    // B5 G07: #<id bài> mở đúng bài; khi đổi bài ghi lại hash (link chia sẻ được)
+    const fromHash = () => { const m = /^#([A-Za-z0-9_.\-]+)$/.exec(location.hash || ''); if (!m || /^(?:[A-Za-z0-9_]+-)?p\d+$/.test(m[1])) return null; const x = list.find(y => y.id === m[1]); return x ? { type: x.type, id: x.id } : null; };
+    if (!(target && (target.lesson || target.workbook || target.page != null))) { const h = fromHash(); if (h) cur = h; }
+    function writeHash() { try { if (!cur) return; const u = new URL(location.href); u.hash = '#' + cur.id; if (u.href !== location.href) history.replaceState(history.state, '', u.href); } catch (e) { /* khung nhúng chặn history */ } }
+    function lessonText() {
+      const entry = cur && list.find(x => x.type === cur.type && x.id === cur.id); if (!entry) return '';
+      const base = (book.profile && book.profile.lang_base) || 'uz';
+      const P = (v) => v == null ? '' : typeof v === 'string' ? v : Array.isArray(v) ? v.map(P).filter(Boolean).join('\n') : typeof v === 'object' ? (T0.LANGS.some(l => typeof v[l] === 'string') ? (v[base] || v.uz || '') : ['title', 'text', 'paras', 'lines', 'stanzas', 'items', 'body', 'need', 'steps'].filter(k => k in v).map(k => P(v[k])).filter(Boolean).join('\n')) : '';
+      const it = entry.item;
+      return P([it.title].concat(entry.type === 'lesson' ? (it.blocks || []) : [it.skills, it.need, it.steps])).replace(/\*\*/g, '').slice(-7000);
+    }
+    // B5 B07: ✓ khi mọi bài tập của bài đã có kết quả
+    function exOf(x) {
+      if (x.type === 'wb') return (x.item.exercise_refs || []).slice();
+      const ids = new Set(); (x.item.blocks || []).forEach(b => (b.exercise_refs || []).forEach(i => ids.add(i)));
+      (book.exercises || []).forEach(e => { if (e.lesson === x.id && (!e.placement || e.placement.includes('lesson'))) ids.add(e.id); });
+      return [...ids].filter(i => B().byId(book.exercises, i));
+    }
+    const isDone = (x) => { const ids = exOf(x); return ids.length > 0 && ids.every(i => T0.store && T0.store.get('res:' + i)); };
+    // B5 A03: màn thuật ngữ (cờ glossary_view)
+    function openGlossary() {
+      const G = book.glossary || [];
+      const box = B().h('div', 't0l-gl');
+      const q = document.createElement('input'); q.type = 'search'; q.className = 't0l-glq'; q.placeholder = t(UI.find); q.setAttribute('aria-label', t(UI.find));
+      const ul = B().h('dl', 't0l-gll');
+      const draw1 = () => {
+        const s = q.value.trim().toLowerCase(); ul.innerHTML = '';
+        G.filter(g => !s || JSON.stringify([g.term, g.definition]).toLowerCase().includes(s)).forEach(g => {
+          const dt = B().h('dt', null, B().tx(g.term, ctx)); const dd = B().h('dd', null, g.definition ? B().tx(g.definition, ctx) : '');
+          const sp = B().h('button', 't0l-btn k-hit t0l-glsay', '🔊'); sp.type = 'button'; sp.setAttribute('aria-label', t(UI.listen) + ': ' + B().plain(g.term));
+          sp.onclick = () => { T0.media.stop(); T0.media.speak([B().plain(g.term), B().plain(g.definition)].filter(Boolean).join('. ')); };
+          dt.prepend(sp); if (g.page != null) dd.append(B().h('small', 't0l-pgl', ' · ' + esc(t(UI.page)) + ' ' + esc(g.page)));
+          ul.append(dt, dd);
+        });
+      };
+      q.oninput = draw1; box.append(q, ul); draw1();
+      T0.ui.modal(box, { title: '📖 ' + t(UI.gloss) + ' (' + G.length + ')', wide: true, onClose: () => T0.media.stop() });
+    }
+    function go(v) { stopQueue(); cur = v; T0.store && T0.store.set('lesson:view', v); writeHash(); draw(); root.scrollIntoView && wrap.scrollIntoView({ block: 'start' }); window.scrollTo && window.scrollTo(0, 0); }
 
     /* bài tập: T0.renderEx của core vẽ phần đầu (prompt), nút Kiểm tra/Làm lại, phản hồi, lưu 'res:<id>' */
     function renderExercise(el, id) {
@@ -119,13 +163,14 @@
       if (!cur) { wrap.innerHTML = `<p class="t0b-missing">${esc(t(UI.none))}</p>`; return; }
       const idx = list.findIndex(x => x.type === cur.type && x.id === cur.id); const entry = list[idx];
       const groups = []; list.forEach((x, k) => { const g = x.unit ? x.unit.id : '_'; let gg = groups.find(y => y.id === g); if (!gg) groups.push(gg = { id: g, unit: x.unit, items: [] }); gg.items.push([x, k]); });
-      const optLabel = x => x.type === 'lesson' ? `${x.item.no ? x.item.no + ' · ' : ''}${B().plain(x.item.title)}` : `${t(UI.workbook)} · ${x.item.no ? x.item.no + ' ' : ''}${B().plain(x.item.title)}`;
+      const optLabel = x => (isDone(x) ? '✓ ' : '') + (x.type === 'lesson' ? `${x.item.no ? x.item.no + ' · ' : ''}${B().plain(x.item.title)}` : `${t(UI.workbook)} · ${x.item.no ? x.item.no + ' ' : ''}${B().plain(x.item.title)}`);
       const hasAudio = entry.type === 'lesson' && (entry.item.blocks || []).some(b => b.audio_ref);
       const base = (book.profile && book.profile.lang_base) || 'uz';
       wrap.innerHTML = `<div class="t0l-bar"><label class="t0l-sel"><span class="t0l-vh">${esc(t(UI.lessons))}</span><select class="k-hit" data-a="sel">${groups.map(g => `<optgroup label="${esc(g.unit ? (g.unit.no != null ? g.unit.no + '. ' : '') + B().plain(g.unit.title) : '—')}">${g.items.map(([x, k]) => `<option value="${k}"${k === idx ? ' selected' : ''}>${esc(optLabel(x))}</option>`).join('')}</optgroup>`).join('')}</select></label>
         <div class="t0l-tools">${hasAudio ? `<button type="button" class="t0l-btn k-hit" data-a="all" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="currentColor"/></svg><span>${esc(t(UI.listenAll))}</span></button>` : ''}
-        ${T0.lang !== base ? `<button type="button" class="t0l-btn k-hit" data-a="dual" aria-pressed="${dual}">${esc(t(UI.orig))}</button>` : ''}
-        ${T0.tutor ? `<button type="button" class="t0l-btn k-hit" data-a="ask">${esc(t(UI.ask))}</button>` : ''}</div></div>
+        ${T0.lang !== base ? `<button type="button" class="t0l-btn k-hit" data-a="dual" aria-pressed="${isDual()}">${esc(t(UI.orig))}</button>` : ''}
+        ${T0.tutor ? `<button type="button" class="t0l-btn k-hit" data-a="ask">${esc(t(UI.ask))}</button>` : ''}
+        ${((T0.features || {}).features || {}).glossary_view && (book.glossary || []).length ? `<button type="button" class="t0l-btn k-hit" data-a="gloss">📖 ${esc(t(UI.gloss))}</button>` : ''}</div></div>
         <article class="t0l-main"></article>
         <nav class="t0l-nav">${idx > 0 ? `<button type="button" class="t0l-btn k-hit" data-a="prev">← ${esc(t(UI.prev))}</button>` : '<span></span>'}${idx < list.length - 1 ? `<button type="button" class="t0l-btn t0l-primary k-hit" data-a="next">${esc(t(UI.next))} →</button>` : '<span></span>'}</nav>`;
       const main = wrap.querySelector('.t0l-main');
@@ -137,7 +182,8 @@
           if (a === 'prev') { const x = list[idx - 1]; go({ type: x.type, id: x.id }); }
           if (a === 'next') { const x = list[idx + 1]; go({ type: x.type, id: x.id }); }
           if (a === 'all') playAll(b);
-          if (a === 'dual') { dual = !dual; T0.store && T0.store.set('lesson:dual', dual); draw(); }
+          if (a === 'dual') { T0.setDual ? T0.setDual(!T0.dual) : draw(); }
+          if (a === 'gloss') openGlossary();
           if (a === 'ask') T0.tutor.open({ role: 'chat', context: contextText(entry) });
         };
       });
@@ -204,8 +250,15 @@
 
     const onLang = () => draw();
     document.addEventListener('t0:lang', onLang);
-    draw();
-    return { unmount() { stopQueue(); clearMounted(); document.removeEventListener('t0:lang', onLang); root.innerHTML = ''; } };
+    // B5 B07: cập nhật ✓ trong danh sách bài khi có kết quả; T01: GV sửa nội dung -> vẽ lại
+    const onRes = () => { const sel = wrap.querySelector('[data-a=sel]'); if (!sel) return; [...sel.options].forEach(o => { const x = list[+o.value]; if (x) { const d = isDone(x); if (d && !o.textContent.startsWith('✓ ')) o.textContent = '✓ ' + o.textContent; } }); };
+    const onEdit = () => draw();
+    document.addEventListener('t0:exresult', onRes);
+    document.addEventListener('t0:contentedit', onEdit);
+    draw(); writeHash();
+    return { unmount() { stopQueue(); clearMounted(); document.removeEventListener('t0:lang', onLang); document.removeEventListener('t0:exresult', onRes); document.removeEventListener('t0:contentedit', onEdit);
+      try { if (/^#[A-Za-z0-9_.\-]+$/.test(location.hash) && list.some(x => '#' + x.id === location.hash)) history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+      root.innerHTML = ''; } };
   }
 
   const css = `
@@ -238,6 +291,12 @@
 .t0l-thumb{border:1px solid var(--color-line);border-radius:var(--radius-sm);background:var(--color-page-paper);padding:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:var(--text-xs);color:var(--color-ink-2)}
 .t0l-thumb img{width:120px;height:auto;display:block}
 .t0l-bigpage{max-width:100%;height:auto;display:block}
+.t0l-glq{width:100%;min-height:var(--touch-min);font:inherit;border:1px solid var(--color-line);border-radius:var(--radius-pill);padding:0 14px;background:var(--color-surface);color:var(--color-ink);margin-bottom:var(--space-3)}
+.t0l-gll{margin:0}.t0l-gll dt{font-weight:700;margin-top:var(--space-3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.t0l-gll dd{margin:4px 0 0 52px;line-height:var(--lh-body)}
+.t0l-gll .t0b-orig,.t0l-gll .t0b-orig{display:block;font-weight:400;font-size:.9em;color:var(--color-ink-2)}
+.t0l-glsay{min-width:44px;justify-content:center;padding:0}
+.t0b-hidden{opacity:.5;outline:2px dashed var(--color-line);outline-offset:4px}
+.t0b-edit{float:right;margin-left:8px}
 .t0l-nav{display:flex;justify-content:space-between;gap:var(--space-3);margin-top:var(--space-5)}
 `;
   if (!document.getElementById('t0l-css')) { const s = document.createElement('style'); s.id = 't0l-css'; s.textContent = css; document.head.append(s); }
