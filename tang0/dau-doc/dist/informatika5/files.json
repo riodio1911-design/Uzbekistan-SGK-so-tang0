@@ -4,6 +4,26 @@
  "old_artifact": "https://claude.ai/artifact/1bQZ8X7rrS8mNcy1usxUrm",
  "note": "files = map cho tham số files của Artifact publish (chép server-side từ artifact cũ). asset_sources (@nguồn/…) chưa có url thì publish riêng. local_samples = file có trong dist để chụp thử.",
  "files": {
+  "mau/informatika5/audio_ru/ru_1.mp3": {
+   "artifact": "https://claude.ai/artifact/1bQZ8X7rrS8mNcy1usxUrm",
+   "path": "audio_ru/ru_1.mp3"
+  },
+  "mau/informatika5/audio_ru/ru_2.mp3": {
+   "artifact": "https://claude.ai/artifact/1bQZ8X7rrS8mNcy1usxUrm",
+   "path": "audio_ru/ru_2.mp3"
+  },
+  "mau/informatika5/audio_ru/ru_3.mp3": {
+   "artifact": "https://claude.ai/artifact/1bQZ8X7rrS8mNcy1usxUrm",
+   "path": "audio_ru/ru_3.mp3"
+  },
+  "mau/informatika5/audio_ru/ru_4.mp3": {
+   "artifact": "https://claude.ai/artifact/1bQZ8X7rrS8mNcy1usxUrm",
+   "path": "audio_ru/ru_4.mp3"
+  },
+  "mau/informatika5/audio_ru/ru_5.mp3": {
+   "artifact": "https://claude.ai/artifact/1bQZ8X7rrS8mNcy1usxUrm",
+   "path": "audio_ru/ru_5.mp3"
+  },
   "mau/informatika5/audio_vi/vi_1.mp3": {
    "artifact": "https://claude.ai/artifact/1bQZ8X7rrS8mNcy1usxUrm",
    "path": "audio_vi/vi_1.mp3"
@@ -721,36 +741,5 @@
    "path": "pages/p176.jpg"
   }
  },
- "local_samples": [
-  {
-   "path": "mau/informatika5/pages/p008.jpg",
-   "bytes": 192642,
-   "sha256": "d26584f72d857c907c81888958d92206be19551221d0ad890bffd4ecd1eea2f6"
-  },
-  {
-   "path": "mau/informatika5/pages/p009.jpg",
-   "bytes": 202303,
-   "sha256": "b0d8737fc5315fdc8e17c8e50d301a0b7535f79f2636d4a2f18ddcb15f9f2053"
-  },
-  {
-   "path": "mau/informatika5/pages/p010.jpg",
-   "bytes": 153032,
-   "sha256": "75c4bd5271684d9e2e146a1c7ae6f8baddba8a7029c5c4741122832ff61d7296"
-  },
-  {
-   "path": "mau/informatika5/pages/p018.jpg",
-   "bytes": 150081,
-   "sha256": "fecf77e94faa8f285d78d27b1c0c2205a6b8f68bf787fde32b7e42a513372c37"
-  },
-  {
-   "path": "mau/informatika5/pages/p066.jpg",
-   "bytes": 129483,
-   "sha256": "3d650829150b1332534427803960ba921497b554a97b35fc67a3f43993317fad"
-  },
-  {
-   "path": "mau/informatika5/pages/p131.jpg",
-   "bytes": 198638,
-   "sha256": "8fec406bcd36e927de96929af4cc0306cc43e78f7a464ad06a29e9b61614fd4e"
-  }
- ]
+ "local_samples": []
 }

@@ -1,0 +1,23 @@
+{
+ "cuon": "informatika5",
+ "url": "https://claude.ai/artifact/1bQZ8X7rrS8mNcy1usxUrm",
+ "title": "Informatika 5 · Trang gốc",
+ "capabilities": "phat-hanh/informatika5/capabilities.json",
+ "ghi_chu": "Publish cập nhật vào url cũ: file không nhắc tới được GIỮ, nên 179 file cũ (ảnh trang, audio uz/vi/ru cũ) không cần gửi lại. Lượt 1 gửi trang + capabilities; lượt sau chỉ thêm files (cùng url, cùng file_path trang).",
+ "luot": [
+  {
+   "so": 1,
+   "bytes": 28774991,
+   "mb": 28.8,
+   "so_file": 6,
+   "files": {
+    "audio_ru/ru_1.mp3": "media/informatika5/audio_ru/ru_1.mp3",
+    "audio_ru/ru_2.mp3": "media/informatika5/audio_ru/ru_2.mp3",
+    "audio_ru/ru_3.mp3": "media/informatika5/audio_ru/ru_3.mp3",
+    "audio_ru/ru_4.mp3": "media/informatika5/audio_ru/ru_4.mp3",
+    "audio_ru/ru_5.mp3": "media/informatika5/audio_ru/ru_5.mp3"
+   }
+  }
+ ],
+ "tong_mb_moi": 28.8
+}
