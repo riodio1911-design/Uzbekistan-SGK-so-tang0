@@ -6,6 +6,8 @@
  *   res/<khóa>               $defs/class_result {set, uid, ok, tot, opd, op, mark, answers, lang, ts} – học sinh ghi (debounce)
  *   grade/<khóa>             $defs/teacher_grade {set, uid, items{<ý>:{score,max,comment,ts}}, mark, by, ts} – chỉ GV ghi
  *   media/<video id>         teacher.media_overrides[id] = {by:{all|uz|ru|vi:{mode,url|asset,title}}} – chỉ GV ghi
+ *   quiz/<id>                ghim GV thêm vào trang, dạng bản cũ Adabiyot 5 (T02b): {kind:'link', pg, y, title, url, work, v}
+ *                            hoặc bộ câu hỏi thêm {qs, pg, y, hidden, v} (id 'x…'); {deleted:true} = đã xoá – chỉ GV ghi
  *   <khóa> = features.classroom.result_key:
  *     '<set>_<uid>'   (D2, phẳng – bảng lớp đọc res where set==; quyền db mặc định: mọi Contributor ghi được mọi dòng)
  *     '<uid>/s/<set>' (đề xuất G, lồng – thêm tài liệu tóm tắt res/<uid>, grade/<uid>; quyền {self}: học sinh chỉ đọc/ghi
@@ -18,7 +20,7 @@
  *
  * NGHE: t0:load (khởi tạo), t0:exresult {id, ok, score, v?, items?} (ghi bài làm), t0:page {page, volume} (thanh điểm vở),
  *       t0:mode, t0:lang, t0:migrated {exercises:[id]} (đẩy kết quả đã chuyển từ bản cũ).
- * PHÁT: t0:clsans {id}, t0:hw {hw}, t0:mediaoverride {id}.
+ * PHÁT: t0:clsans {id}, t0:hw {hw}, t0:mediaoverride {id}, t0:pageadds {page?} (quiz/ đổi).
  *
  * API: T0.classroom.enabled(), .sets(), .setsOf(exId), .exercisesOf(setId), .score(setId), .answers(),
  *      .record(detail), .openHW(), .openSet(id), .openClass(setId), .mediaFor(videoId, lang), .openMedia(),
@@ -319,6 +321,14 @@
         const m = {}; q.docs.forEach((d) => { m[d.id.replace(/~([0-9a-f]{2})/g, (x, h) => String.fromCharCode(parseInt(h, 16)))] = d.data(); });
         applyAll(m);
       }, () => {}));
+      // quiz/: ghim GV thêm vào trang (liên kết / bộ câu hỏi) – dạng bản cũ, T02b
+      try {
+        st.unsub.push(st.db.collection('quiz').onSnapshot((q) => {
+          if (st !== state) return;
+          const m = {}; q.docs.forEach((d) => { m[d.id] = d.data(); });
+          st.adds = m; st.addsFromDb = true; T0.emit('t0:pageadds', {});
+        }, () => {}));
+      } catch (e) { /* */ }
       // media/: video thật GV gắn
       st.unsub.push(st.db.collection(cfg().media).onSnapshot((q) => {
         if (st !== state) return;
@@ -1055,13 +1065,63 @@ body.t0c-has-bar .t0c-fab{display:none}
   };
   C.exportLabel = () => es('exp');
 
+  /* ---------------- T02b (Sửa chung, 21/12/2026): ghim GV thêm vào trang – db quiz/<id>, dạng bản cũ Adabiyot 5 ----------------
+   * Không đổi schema: đọc đúng tài liệu bản cũ đã ghi. {kind:'link', pg, y(% chiều cao trang), title, url, work, v}
+   * | {qs:[{q:{uz,vi,ru}, a:[{uz,vi,ru}], c}], pg, y, hidden, v} (bộ câu hỏi thêm, id 'x…') | {deleted:true}.
+   * Tài liệu ghi đè khối có sẵn của bản cũ (id = mã khối, không có pg) bị bỏ qua ở đây.
+   * API: C.pageAdds(page) -> [{id, kind:'link'|'quiz', pg, y, title, url, work, qs, hidden}] (GV thấy cả mục ẩn),
+   *      C.safeUrl(u) -> chuỗi http/https hoặc null, C.saveLink(id|null, {pg, y, title, url, work}) -> id,
+   *      C.removeAdd(id). Không có db: lưu ở trình duyệt (t0:<book>:cls:quiz). Sự kiện 't0:pageadds'. */
+  const addKey = () => 't0:' + ((T0.book && T0.book.book_id) || '_') + ':cls:quiz';
+  function localAdds() { try { return JSON.parse(localStorage.getItem(addKey()) || '{}') || {}; } catch (e) { return {}; } }
+  C.safeUrl = function (u) {
+    const v = String(u == null ? '' : u).trim();
+    if (!/^https?:\/\/\S+$/i.test(v)) return null;
+    try { const x = new URL(v); return x.protocol === 'http:' || x.protocol === 'https:' ? x.href : null; } catch (e) { return null; }
+  };
+  function normAdd(id, d) {
+    if (!d || typeof d !== 'object' || d.deleted) return null;
+    const pg = Number(d.pg); if (!Number.isFinite(pg) || pg <= 0) return null;
+    const y = Number(d.y); const yy = Number.isFinite(y) ? Math.max(2, Math.min(96, y)) : 10;
+    if (d.kind === 'link' || /^l/.test(id) && d.url) return { id, kind: 'link', pg, y: yy, title: String(d.title || ''), url: C.safeUrl(d.url), rawUrl: String(d.url || ''), work: d.work || '', v: d.v || 0 };
+    if (Array.isArray(d.qs) && d.qs.length && /^x/.test(id)) return { id, kind: 'quiz', pg, y: yy, qs: d.qs, hidden: !!d.hidden, v: d.v || 0 };
+    return null;
+  }
+  function allAdds() { if (!state) return {}; return state.addsFromDb ? (state.adds || {}) : Object.assign({}, localAdds(), state.adds || {}); }
+  C.pageAdds = function (page) {
+    const t = C.canEdit();
+    return Object.entries(allAdds()).map(([id, d]) => normAdd(id, d))
+      .filter((x) => x && (page == null || x.pg === Number(page)) && (t || !x.hidden))
+      .sort((a, b) => a.y - b.y || a.v - b.v);
+  };
+  async function writeAdd(id, d) {
+    if (!state) return;
+    state.adds = Object.assign({}, state.adds || {}, { [id]: d });
+    T0.emit('t0:pageadds', { page: d.pg || null });
+    const p = 'quiz/' + seg(id);
+    if (state.db) await queue(p, () => state.db.doc(p).set(d));
+    else { const m = localAdds(); m[id] = d; try { localStorage.setItem(addKey(), JSON.stringify(m)); } catch (x) { /* */ } }
+  }
+  C.saveLink = async function (id, o) {
+    const url = C.safeUrl(o && o.url); const title = String((o && o.title) || '').trim();
+    if (!url || !title) throw new Error('bad_link');
+    const nid = id || 'l' + Date.now().toString(36);
+    const y = Math.max(2, Math.min(96, Math.round(Number(o.y) || 8)));
+    await writeAdd(nid, { kind: 'link', title, url, work: (o && o.work) || '', pg: Number(o.pg), y, v: Date.now() });
+    return nid;
+  };
+  // xoá như bản cũ: ghi {deleted:true} (bản cũ đọc được, không cần quyền xoá)
+  C.removeAdd = async function (id) { const cur = allAdds()[id] || {}; await writeAdd(id, { deleted: true, pg: cur.pg || null, v: Date.now() }); };
+
   /* ---------------- vòng đời ---------------- */
   function init() {
     if (state) { state.unsub.forEach((u) => { try { u(); } catch (e) { /* */ } }); Object.values(state.pend).forEach(clearTimeout); }
     state = fresh();
     state.edits = {};
+    state.adds = {};
     try { applyAll(localEdits()); } catch (e) { console.error(e); } // sửa của GV lưu cục bộ (khi chưa có db); db ghi đè khi kết nối
     if (state.teacher) setTimeout(() => T0.emit('t0:teacher', { teacher: true }), 0);
+    if (Object.keys(localAdds()).length) setTimeout(() => T0.emit('t0:pageadds', {}), 0); // T02b: ghim GV lưu cục bộ
     if (!C.enabled()) { if (btn) btn.hidden = true; renderBar(); return; }
     if (!btn) { const host = document.getElementById('t0-tools'); C.mountButton(host || null); } else refreshButton();
     renderBar();

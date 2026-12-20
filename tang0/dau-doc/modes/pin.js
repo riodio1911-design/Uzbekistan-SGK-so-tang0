@@ -61,6 +61,21 @@
     write: { uz: 'Javobingiz', ru: 'Ваш ответ', vi: 'Câu trả lời của em' },
     aiFb: { uz: 'Fikr bildirish (AI)', ru: 'Отзыв (ИИ)', vi: 'Nhận xét (AI)' },
     openFull: { uz: 'Topshiriqni ochish', ru: 'Открыть задание', vi: 'Mở bài' },
+    // T02b (21/12): ghim GV thêm vào trang (db quiz/, dạng bản cũ)
+    tLink: { uz: 'O‘qituvchi havolasi', ru: 'Ссылка учителя', vi: 'Liên kết của GV' },
+    tQuiz: { uz: 'O‘qituvchi savollari', ru: 'Вопросы учителя', vi: 'Câu hỏi của GV' },
+    added: { uz: 'kitobda yo‘q, qo‘shimcha', ru: 'нет в книге, добавлено', vi: 'bổ sung, không có trong sách' },
+    openLink: { uz: 'Havolani ochish', ru: 'Открыть ссылку', vi: 'Mở liên kết' },
+    opens: { uz: 'Yangi oynada ochiladi', ru: 'Откроется в новой вкладке', vi: 'Mở ở thẻ mới' },
+    badUrl: { uz: 'Havola xavfsiz emas (faqat http/https)', ru: 'Небезопасная ссылка (только http/https)', vi: 'Liên kết không an toàn (chỉ nhận http/https)' },
+    addLink: { uz: 'Sahifaga havola qo‘shish', ru: 'Добавить ссылку на страницу', vi: 'Thêm liên kết vào trang' },
+    editLink: { uz: 'Havolani tahrirlash', ru: 'Изменить ссылку', vi: 'Sửa liên kết' },
+    lTitle: { uz: 'Nomi', ru: 'Название', vi: 'Tên' },
+    lUrl: { uz: 'Havola (https://…)', ru: 'Ссылка (https://…)', vi: 'Đường dẫn (https://…)' },
+    lY: { uz: 'Balandlik (% sahifa)', ru: 'Высота (% страницы)', vi: 'Vị trí dọc (% trang)' },
+    edit: { uz: 'Tahrirlash', ru: 'Изменить', vi: 'Sửa' },
+    del: { uz: 'O‘chirish', ru: 'Удалить', vi: 'Xoá' },
+    hiddenT: { uz: 'o‘quvchilardan yashirilgan', ru: 'скрыто от учеников', vi: 'đang ẩn với học sinh' },
   };
   // tên bản in theo chính ngôn ngữ của bản đó (tiêu đề khối OCR)
   const ED_NAME = { uz: 'O‘zbekcha nashr', ru: 'Русское издание', vi: 'Bản tiếng Việt', en: 'English edition' };
@@ -82,6 +97,8 @@
     text_anchor: { c: '--pin-audio', l: { uz: 'Tinglash', ru: 'Слушать', vi: 'Nghe' }, i: '<path d="M4 8h3l4-3v10l-4-3H4z" fill="#fff"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>' },
     workbook: { c: '--pin-workbook', l: { uz: 'Mashq daftari', ru: 'Рабочая тетрадь', vi: 'Vở bài tập' }, i: '<rect x="5" y="3" width="10" height="14" rx="1" fill="none" stroke="#fff" stroke-width="2"/>' },
     link: { c: '--pin-workbook', l: { uz: 'Dars ko‘rinishi', ru: 'Урок', vi: 'Bản bài học' }, i: '<path d="M5 6h10M5 10h10M5 14h7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' },
+    tlink: { c: '--pin-video', l: { uz: 'O‘qituvchi havolasi', ru: 'Ссылка учителя', vi: 'Liên kết của GV' }, i: '<path d="M8.5 11.5l3-3M7 9.5l-1.5 1.5a2.5 2.5 0 0 0 3.5 3.5L10.5 13M13 10.5l1.5-1.5a2.5 2.5 0 0 0-3.5-3.5L9.5 7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>' },
+    tquiz: { c: '--pin-workbook', l: { uz: 'O‘qituvchi savollari', ru: 'Вопросы учителя', vi: 'Câu hỏi của GV' }, i: '<path d="M7.5 7.5a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.8.6-.8 1.1v.7" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.1" fill="#fff"/>' },
     term: { c: '--pin-text', l: { uz: 'Atama', ru: 'Термин', vi: 'Thuật ngữ' }, i: '<path d="M6 4h8v12l-4-3-4 3z" fill="#fff"/>' },
     _: { c: '--pin-text', l: { uz: 'Belgi', ru: 'Значок', vi: 'Ghim' }, i: '<circle cx="10" cy="10" r="3" fill="#fff"/>' },
   };
@@ -248,6 +265,17 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
  .pm-side{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:62vh;border-left:0;border-top:1px solid var(--color-line);border-radius:16px 16px 0 0;box-shadow:var(--shadow-2);z-index:calc(var(--z-modal,50) - 2);padding-bottom:max(var(--space-6,32px),env(safe-area-inset-bottom))}
  .pm-side-h{top:calc(-1 * var(--space-3,12px))}
 }
+.pm-pin.pm-add{border-style:dashed}
+.pm-pin.pm-add.hid{opacity:.45}
+.pm-addb a.t0-btn{text-decoration:none}
+.pm-addb .pm-add-h{margin:0 0 4px;font-weight:700;overflow-wrap:anywhere}
+.pm-addb .pm-add-s{margin:0 0 var(--space-2,8px);font-size:.85em;color:var(--color-ink-2,inherit);overflow-wrap:anywhere}
+.pm-addb ol{margin:0 0 var(--space-2,8px);padding-left:1.3em}
+.pm-addb .pm-add-o{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.pm-addb .pm-add-o .ok{outline:2px solid var(--color-ok,#1d7a3a)}.pm-addb .pm-add-o .bad{outline:2px solid var(--color-bad,#b3261e)}
+.pm-addf label{display:block;margin:var(--space-2,8px) 0 4px;font-weight:600}
+.pm-addf input{width:100%;box-sizing:border-box;min-height:var(--touch-min,44px);font:inherit;padding:0 10px;border:1px solid var(--color-line);border-radius:8px;background:var(--color-surface);color:var(--color-ink)}
+.pm-addf .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--space-3,12px)}
 `;
   function css() { if (!document.getElementById('pm-css')) document.head.append(Object.assign(document.createElement('style'), { id: 'pm-css', textContent: CSS })); }
   const icon = (k) => `<svg viewBox="0 0 20 20" aria-hidden="true">${kindOf(k).i}</svg>`;
@@ -457,6 +485,11 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
           bar.append(tb);
         }
       }
+      if (isT() && CL().saveLink && shown().some((p) => !p.volume || p.volume === vol0)) {
+        const ab = E('button', { class: 't0-btn pm-tog', type: 'button', 'data-act': 'addlink', title: U(L.addLink), 'aria-label': U(L.addLink), text: '🔗+' });
+        ab.onclick = () => linkForm(null);
+        bar.append(ab);
+      }
       if (FF.workbook_export && T0.classroom && T0.classroom.exportWork) {
         const xb = E('button', { class: 't0-btn pm-tog', type: 'button', 'data-act': 'export', title: U(L.export), 'aria-label': U(L.export), text: '⬇' });
         xb.onclick = () => T0.classroom.exportWork();
@@ -566,8 +599,81 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
         pins.forEach((pin) => { pin.y = Math.max(pin.y, last + 5.5); last = pin.y; pin.x = 95; });
       }
       pins.forEach((pin) => pg.append(drawPin(pin, p)));
+      drawAdds(pg, p);
       pg._p = p;
       return pg;
+    }
+    /* ---------- T02b (21/12): ghim GV thêm vào trang – T0.classroom.pageAdds (db quiz/, dạng bản cũ) ---------- */
+    const CL = () => T0.classroom || {};
+    const isT = () => !!(CL().canEdit && CL().canEdit());
+    function addsOf(p) { return p && (!p.volume || p.volume === vol0) && CL().pageAdds ? CL().pageAdds(p.n) : []; }
+    function drawAdds(pg, p) {
+      pg.querySelectorAll('.pm-add').forEach((n) => n.remove());
+      addsOf(p).forEach((a) => {
+        const k = kindOf(a.kind === 'link' ? 'tlink' : 'tquiz');
+        const title = U(k.l) + ' · ' + (a.kind === 'link' ? a.title || a.rawUrl : a.qs.length + ' ?');
+        const b = E('button', { class: 'pm-pin k-hit pm-add ' + (a.kind === 'link' ? 'tlink' : 'tquiz') + (a.hidden ? ' hid' : ''), type: 'button', style: { left: '95%', top: a.y + '%', '--pc': `var(${k.c})` }, 'aria-label': title, title, 'data-add': a.id, 'data-kind': a.kind, html: icon(a.kind === 'link' ? 'tlink' : 'tquiz') });
+        b.onclick = (e) => { e.stopPropagation(); openAdd(a, b, pg); };
+        pg.append(b);
+      });
+    }
+    function refreshAdds() {
+      closeBub();
+      spread.querySelectorAll('.pm-page:not(.pm-blank)').forEach((pg) => { if (pg._p) { drawAdds(pg, pg._p); spreadPins(pg); } });
+    }
+    function openAdd(a, btn, pg) {
+      const body = E('div', { class: 'pm-addb' });
+      const btns = [];
+      if (a.kind === 'link') {
+        body.append(E('p', { class: 'pm-add-h', text: a.title || a.rawUrl }));
+        if (a.url) {
+          let host = ''; try { host = new URL(a.url).host; } catch (e) { /* */ }
+          body.append(E('p', { class: 'pm-add-s', text: U(L.added) + (host ? ' · ' + host : '') + ' · ' + U(L.opens) }));
+          btns.push(E('a', { class: 't0-btn primary', href: a.url, target: '_blank', rel: 'noopener noreferrer', 'data-open': a.id, text: '↗ ' + U(L.openLink) }));
+        } else body.append(E('p', { class: 'pm-add-s', role: 'alert', text: U(L.badUrl) }));
+      } else {
+        body.append(E('p', { class: 'pm-add-s', text: U(L.added) + (a.hidden ? ' · ' + U(L.hiddenT) : '') }));
+        const ol = E('ol');
+        a.qs.forEach((q) => {
+          const li = E('li', {}, E('div', { text: T0.t(q.q || {}) || '' }));
+          const opts = E('div', { class: 'pm-add-o' });
+          (q.a || []).forEach((o, j) => { const ob = T0.ui.button(T0.t(o) || '', () => { opts.querySelectorAll('button').forEach((x) => x.classList.remove('ok', 'bad')); ob.classList.add(j === (q.c | 0) ? 'ok' : 'bad'); }); opts.append(ob); });
+          li.append(opts); ol.append(li);
+        });
+        body.append(ol);
+      }
+      if (isT() && a.kind === 'link') {
+        btns.push(T0.ui.button('✎ ' + U(L.edit), () => { closeBub(); linkForm(a); }));
+        btns.push(T0.ui.button('🗑 ' + U(L.del), async () => { closeBub(); try { await CL().removeAdd(a.id); } catch (e) { T0.ui.toast(T0.t((CL().STR || {}).save_fail) || '!'); } }));
+      }
+      bubAt(pg, btn, rectPct(btn, pg), body, btns);
+    }
+    // GV thêm/sửa liên kết trên trang (ghi quiz/<id> {kind:'link'…} như bản cũ)
+    function linkForm(a) {
+      const tb = (x) => x && (!x.volume || x.volume === vol0);
+      const cand = shown().filter(tb);
+      const cur = pages[real(idx).includes(anchor) ? anchor : idx];
+      const p = a ? pages.find((x) => x.n === a.pg && tb(x)) || pages[idx] : (tb(cur) ? cur : cand[0] || pages[idx]);
+      const f = E('form', { class: 'pm-addf' });
+      const ps = E('select', { id: 'pm-add-p', class: 'pm-sel' });
+      (a ? [p] : cand).forEach((x) => ps.append(new Option(pageName(x), String(x.n), false, x === p)));
+      const ti = E('input', { type: 'text', id: 'pm-add-t', value: a ? a.title : '', required: true });
+      const ui = E('input', { type: 'url', id: 'pm-add-u', value: a ? a.rawUrl : '', placeholder: 'https://…', required: true, inputmode: 'url' });
+      const yi = E('input', { type: 'number', id: 'pm-add-y', min: '2', max: '96', value: String(a ? Math.round(a.y) : 8) });
+      const msg = E('p', { class: 'pm-add-s', role: 'status' });
+      f.append(E('label', { for: 'pm-add-p', text: U(L.page) }), ps, E('label', { for: 'pm-add-t', text: U(L.lTitle) }), ti, E('label', { for: 'pm-add-u', text: U(L.lUrl) }), ui, E('label', { for: 'pm-add-y', text: U(L.lY) }), yi, msg);
+      const save = E('button', { class: 't0-btn primary', type: 'submit', text: T0.s('save') || 'OK' });
+      f.append(E('div', { class: 'r' }, save));
+      const m = T0.ui.modal(f, { title: '🔗 ' + U(a ? L.editLink : L.addLink) });
+      f.onsubmit = async (e) => {
+        e.preventDefault();
+        if (!CL().safeUrl(ui.value) || !ti.value.trim()) { msg.textContent = U(L.badUrl); return; }
+        const cn = ctxNow();
+        try { await CL().saveLink(a ? a.id : null, { pg: +ps.value || p.n, y: +yi.value, title: ti.value, url: ui.value, work: a ? a.work : (cn && cn.lesson) || '' }); m.close(); }
+        catch (err) { msg.textContent = U(L.badUrl); }
+      };
+      setTimeout(() => ti.focus(), 30);
+      return m;
     }
     function layoutPage(pg) {
       if (!pg.isConnected) return;
@@ -1508,6 +1614,8 @@ button.pm-f.multi{white-space:normal;align-items:flex-start;padding-top:.4cqw}
       if (!e.target.closest('.pm-bub')) closeBub();
     });
     cleanup.push(T0.on('t0:lang', () => { drawBar(); drawPages(); }));
+    cleanup.push(T0.on('t0:pageadds', () => refreshAdds()));
+    cleanup.push(T0.on('t0:teacher', () => { drawBar(); refreshAdds(); }));
     cleanup.push(T0.on('t0:exresult', (e) => {
       const b = scroll.querySelector(`.pm-pin[data-ref="${e.detail.id}"]`); if (b) b.classList.add('done');
       const r = side.querySelector(`.pm-tri[data-ex="${e.detail.id}"] .row`); if (r && !r.querySelector('.ok')) r.append(E('span', { class: 'ok', text: '✓' }));
