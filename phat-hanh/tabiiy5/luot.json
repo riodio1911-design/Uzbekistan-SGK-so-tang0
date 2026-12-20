@@ -1,0 +1,21 @@
+{
+ "cuon": "tabiiy5",
+ "url": "https://claude.ai/artifact/MGvL84TKgp3AJe1vno1E5q",
+ "title": "Tabiiy fanlar 5 · Trang gốc",
+ "capabilities": "phat-hanh/tabiiy5/capabilities.json",
+ "ghi_chu": "Publish cập nhật vào url cũ: file không nhắc tới được GIỮ, nên 449 file cũ (ảnh trang, audio uz/vi/ru cũ) không cần gửi lại. Lượt 1 gửi trang + capabilities; lượt sau chỉ thêm files (cùng url, cùng file_path trang).",
+ "luot": [
+  {
+   "so": 1,
+   "bytes": 18561773,
+   "mb": 18.6,
+   "so_file": 4,
+   "files": {
+    "audio_ru/ru_1.mp3": "media/tabiiy5/audio_ru/ru_1.mp3",
+    "audio_ru/ru_2.mp3": "media/tabiiy5/audio_ru/ru_2.mp3",
+    "audio_ru/ru_3.mp3": "media/tabiiy5/audio_ru/ru_3.mp3"
+   }
+  }
+ ],
+ "tong_mb_moi": 18.6
+}

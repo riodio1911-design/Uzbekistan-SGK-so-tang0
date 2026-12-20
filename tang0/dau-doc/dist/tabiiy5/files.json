@@ -124,6 +124,18 @@
    "artifact": "https://claude.ai/artifact/MGvL84TKgp3AJe1vno1E5q",
    "path": "audio2/ch9-vi.mp3"
   },
+  "mau/tabiiy5/audio_ru/ru_1.mp3": {
+   "artifact": "https://claude.ai/artifact/MGvL84TKgp3AJe1vno1E5q",
+   "path": "audio_ru/ru_1.mp3"
+  },
+  "mau/tabiiy5/audio_ru/ru_2.mp3": {
+   "artifact": "https://claude.ai/artifact/MGvL84TKgp3AJe1vno1E5q",
+   "path": "audio_ru/ru_2.mp3"
+  },
+  "mau/tabiiy5/audio_ru/ru_3.mp3": {
+   "artifact": "https://claude.ai/artifact/MGvL84TKgp3AJe1vno1E5q",
+   "path": "audio_ru/ru_3.mp3"
+  },
   "mau/tabiiy5/img/acid-statue.jpg": {
    "artifact": "https://claude.ai/artifact/MGvL84TKgp3AJe1vno1E5q",
    "path": "img/acid-statue.jpg"
@@ -1801,156 +1813,5 @@
    "path": "wbpages/w117.jpg"
   }
  },
- "local_samples": [
-  {
-   "path": "mau/tabiiy5/audio2/ch1-ru.mp3",
-   "bytes": 5469120,
-   "sha256": "2f5147eb550f08d30b1c7691981c5c824a0b5246389e0a8f8822d6cd8d38021f"
-  },
-  {
-   "path": "mau/tabiiy5/audio2/ch1-uz.mp3",
-   "bytes": 5369904,
-   "sha256": "655414014b8deeb5e858af1d1cdf105382efcb1a200d4c4eaf525e37fc322a1b"
-  },
-  {
-   "path": "mau/tabiiy5/audio2/ch1-vi.mp3",
-   "bytes": 4346208,
-   "sha256": "df5e9968e2cbc7c36d82b0e64bf79f6dc8ab92c5b675bdf477fd0a7e486ae2d6"
-  },
-  {
-   "path": "mau/tabiiy5/img/beaver2.jpg",
-   "bytes": 18957,
-   "sha256": "57a9f73a9cded066bbd2e3eccd1cd6901bb22ddd0acd1d9664ee782c19280e60"
-  },
-  {
-   "path": "mau/tabiiy5/img/bee-sunflower.jpg",
-   "bytes": 60980,
-   "sha256": "e626ff581bd44e49b681bbaf60ba853fefa06aa4b03c982c5c37ceafd4388509"
-  },
-  {
-   "path": "mau/tabiiy5/img/cactus.jpg",
-   "bytes": 143821,
-   "sha256": "64832d7712addb4465fb60f2477dc854b7ce37498b3319c8f47b32fc4b799da8"
-  },
-  {
-   "path": "mau/tabiiy5/img/camel.jpg",
-   "bytes": 131668,
-   "sha256": "b086452882062750c8b3342c92236a26c116ce7d72cc57fc18c35c6543553a05"
-  },
-  {
-   "path": "mau/tabiiy5/img/daffodil.png",
-   "bytes": 130474,
-   "sha256": "6ed0b69ca88eaf12f9a78b174fbadde49b50a2075e0f11f0faf5c3fc199a612d"
-  },
-  {
-   "path": "mau/tabiiy5/img/daisy.jpg",
-   "bytes": 63018,
-   "sha256": "3188bbc6313a30fce26a0eb7e79de8528f353e81bc897d81bf16d1cd26711af4"
-  },
-  {
-   "path": "mau/tabiiy5/img/fern.jpg",
-   "bytes": 16373,
-   "sha256": "388bbfcb13b9550978493a8dff694c05f775624ff1b21a31ccc7ce4a3fe3ce54"
-  },
-  {
-   "path": "mau/tabiiy5/img/lotus2.jpg",
-   "bytes": 103305,
-   "sha256": "b5c1f5087487b0a162c2843ee6d8b1dfd4d64ce1721725373be589aac1fe1e8c"
-  },
-  {
-   "path": "mau/tabiiy5/img/pine.jpg",
-   "bytes": 25967,
-   "sha256": "a19666b178d7e457de80140f6d6ab56263632fdfa130c1e493a319f455f92048"
-  },
-  {
-   "path": "mau/tabiiy5/img/polar-bear.jpg",
-   "bytes": 83150,
-   "sha256": "ef84cc32eb4936e99e8019de35fd4405c7147b2a1ab7d20bb4c53afe4cfffcc6"
-  },
-  {
-   "path": "mau/tabiiy5/img/rose.jpg",
-   "bytes": 32699,
-   "sha256": "6839f3997d18ee9af1a57a4112a725342dcb82809ac30aef94a0723727856d2d"
-  },
-  {
-   "path": "mau/tabiiy5/img/water-strider.jpg",
-   "bytes": 66807,
-   "sha256": "533d9d5513c9ba214c3869983b836f4b8a62019dffb8561a961031aa38809a4a"
-  },
-  {
-   "path": "mau/tabiiy5/sim/flower.svg",
-   "bytes": 2024,
-   "sha256": "49f497eaa2a74be5858058a4df430ee1747202be6e9000db578b57b133ea8986"
-  },
-  {
-   "path": "mau/tabiiy5/sim/order12-0.svg",
-   "bytes": 535,
-   "sha256": "4d4f6d31454de7e6399e339b44d406b8b3ef82f75084b9ffd1be98e94bd38f21"
-  },
-  {
-   "path": "mau/tabiiy5/sim/order12-1.svg",
-   "bytes": 885,
-   "sha256": "f1e39ca5aeceb09168ae1179e0b0050a7a3f625a57277f57e231312182942eeb"
-  },
-  {
-   "path": "mau/tabiiy5/sim/order12-2.svg",
-   "bytes": 961,
-   "sha256": "c3877ca326025f49cc0b1fd3783449f72f6a5f2295f336fb38390b2688f2851e"
-  },
-  {
-   "path": "mau/tabiiy5/sim/order12-3.svg",
-   "bytes": 1456,
-   "sha256": "2a2804c646ad30d61510cbc4eb3b2470784c9620f1f5d90e354db27d72b6efd6"
-  },
-  {
-   "path": "mau/tabiiy5/sim/wb1.a12.plate-0.svg",
-   "bytes": 535,
-   "sha256": "4d4f6d31454de7e6399e339b44d406b8b3ef82f75084b9ffd1be98e94bd38f21"
-  },
-  {
-   "path": "mau/tabiiy5/sim/wb1.a12.plate-1.svg",
-   "bytes": 885,
-   "sha256": "f1e39ca5aeceb09168ae1179e0b0050a7a3f625a57277f57e231312182942eeb"
-  },
-  {
-   "path": "mau/tabiiy5/sim/wb1.a12.plate-2.svg",
-   "bytes": 961,
-   "sha256": "c3877ca326025f49cc0b1fd3783449f72f6a5f2295f336fb38390b2688f2851e"
-  },
-  {
-   "path": "mau/tabiiy5/sim/wb1.a12.plate-3.svg",
-   "bytes": 1456,
-   "sha256": "2a2804c646ad30d61510cbc4eb3b2470784c9620f1f5d90e354db27d72b6efd6"
-  },
-  {
-   "path": "mau/tabiiy5/wbpages/w001.jpg",
-   "bytes": 120764,
-   "sha256": "761c62448bcb98212d3b27bfbbd631e09e6f1cebace898e3e8e616ee934e05b9"
-  },
-  {
-   "path": "mau/tabiiy5/wbpages/w014.jpg",
-   "bytes": 169466,
-   "sha256": "32f0ffaf8c0fa465f50a83e5f82fca24af2aff7b78ce26e7438a866a427837e5"
-  },
-  {
-   "path": "mau/tabiiy5/wbpages/w016.jpg",
-   "bytes": 85834,
-   "sha256": "28133af7a122563caa7583f6192ef004f251e0469f99871064631026a6dbc00a"
-  },
-  {
-   "path": "mau/tabiiy5/pages/p009.jpg",
-   "bytes": 235590,
-   "sha256": "f07b9fecf4fc32d7f153adf5ff2101266259a7df1d258d3c5a722347a4d3fe7c"
-  },
-  {
-   "path": "mau/tabiiy5/pages/p010.jpg",
-   "bytes": 271226,
-   "sha256": "163e7a6cc751a4d7db8572ab37b51a1c20f20a115495d1ea518d7778c2d8e0cd"
-  },
-  {
-   "path": "mau/tabiiy5/pages/p026.jpg",
-   "bytes": 199604,
-   "sha256": "6509ccad1ebf47862dac3c692a9f8de7cd69fa5a7530424abe02426d6708aa69"
-  }
- ]
+ "local_samples": []
 }
