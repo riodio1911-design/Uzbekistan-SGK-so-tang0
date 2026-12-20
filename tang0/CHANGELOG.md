@@ -30,6 +30,13 @@ Làm lại đợt sửa ngày 27/11, bị mất khi container bị thay. Báo c�
     - Có màn thuật ngữ theo cờ `glossary_view` (B5 A03).
     - Truyền `ai_context` là văn bản của bài (A5 B02).
   - Khối bài và bài tập có nút ✎ cho GV; khối/bài bị ẩn thì học sinh không thấy (A5/B5 T01).
+- **R, Robo:**
+  - Bong bóng Robo khi sang bài mới đã chạy, vì trang nay phát `t0:route` (T5 R07).
+  - `prompts.json`: `hint` và `open_grade` có khối `{{#context}}` tùy chọn; `open_feedback` đã có `{{context}}` (A5 B02). `kiem-tra-loi-nhac.py` đạt.
+  - Hướng dẫn có thêm thẻ "Gõ đáp án thế nào?" dựng từ dữ liệu cuốn và thẻ "Nghe sách thế nào?" (R05/R06/R12).
+  - Nhập khóa cũ `robo:tasks` (R08). Nút "🤖 Đố nhanh" trong Bài học (R09).
+- P2 khác: ô bỏ trống không tô đỏ (`short_answer`, M5/A5 B02).
+- Kimyo 8 và Fizika 8 (`_thu/sua/hoi-quy.js`, so trước và sau ở 390 và 1280): không có mục nào tụt, 0 lỗi console.
 
 ## v0.10.0-dev, đợt 1, agent A (id và chỗ lệch): 19–20/11/2026
 - **015 id bền:** quy tắc `<tập><trang>[.<series>].q<slug>` được ghi trong `schema/README.md`. Schema có thêm `$defs/exercise_series` `{kind, no, group, title}` và `exercise.series`. Công cụ `schema/_tools/id_ben.py` dùng được cả như thư viện lẫn để sinh lại id. Đã sinh lại id: matematika5 23, informatika5 115, kimyo8 38, fizika8 57 (gồm 24 hình `chizma`→`rasm_`). Id cũ được đưa vào `legacy_ids`. Mọi tham chiếu đã đổi theo. Nhãn tạm TC5/TC6 của matematika5 đã bỏ.

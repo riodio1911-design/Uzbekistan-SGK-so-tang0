@@ -22,7 +22,8 @@
     none: { uz: 'Bu kitobda dars bloklari yo‘q.', ru: 'В этой книге нет блоков урока.', vi: 'Cuốn này chưa có dữ liệu bài học.' },
     gloss: { uz: 'Atamalar lug‘ati', ru: 'Словарь терминов', vi: 'Thuật ngữ' },
     find: { uz: 'Qidirish…', ru: 'Поиск…', vi: 'Tìm…' },
-    listen: { uz: 'Tinglash', ru: 'Слушать', vi: 'Nghe' }
+    listen: { uz: 'Tinglash', ru: 'Слушать', vi: 'Nghe' },
+    quiz: { uz: 'Tezkor test', ru: 'Быстрый тест', vi: 'Đố nhanh' }
   };
   const B = () => T0.blocks.u;
   const t = o => (T0.t ? T0.t(o) : (o && (o[T0.lang] || o.uz))) || '';
@@ -170,6 +171,7 @@
         <div class="t0l-tools">${hasAudio ? `<button type="button" class="t0l-btn k-hit" data-a="all" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="currentColor"/></svg><span>${esc(t(UI.listenAll))}</span></button>` : ''}
         ${T0.lang !== base ? `<button type="button" class="t0l-btn k-hit" data-a="dual" aria-pressed="${isDual()}">${esc(t(UI.orig))}</button>` : ''}
         ${T0.tutor ? `<button type="button" class="t0l-btn k-hit" data-a="ask">${esc(t(UI.ask))}</button>` : ''}
+        ${T0.robo && T0.robo.quiz && entry.type === 'lesson' && (book.exercises || []).some(e => (e.lesson === entry.id) && (e.items || []).some(it => it.options && it.correct != null)) ? `<button type="button" class="t0l-btn k-hit" data-a="quiz">🤖 ${esc(t(UI.quiz))}</button>` : ''}
         ${((T0.features || {}).features || {}).glossary_view && (book.glossary || []).length ? `<button type="button" class="t0l-btn k-hit" data-a="gloss">📖 ${esc(t(UI.gloss))}</button>` : ''}</div></div>
         <article class="t0l-main"></article>
         <nav class="t0l-nav">${idx > 0 ? `<button type="button" class="t0l-btn k-hit" data-a="prev">← ${esc(t(UI.prev))}</button>` : '<span></span>'}${idx < list.length - 1 ? `<button type="button" class="t0l-btn t0l-primary k-hit" data-a="next">${esc(t(UI.next))} →</button>` : '<span></span>'}</nav>`;
@@ -184,6 +186,7 @@
           if (a === 'all') playAll(b);
           if (a === 'dual') { T0.setDual ? T0.setDual(!T0.dual) : draw(); }
           if (a === 'gloss') openGlossary();
+          if (a === 'quiz') T0.robo.quiz(entry.id); // R09: lối tắt "Robo đố nhanh" trong bài
           if (a === 'ask') T0.tutor.open({ role: 'chat', context: contextText(entry) });
         };
       });

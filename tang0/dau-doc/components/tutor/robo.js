@@ -195,10 +195,13 @@
     store.set('legacy', true);
     try {
       const pre = new Set();
-      for (let i = 0; i < localStorage.length; i++) { const m = /^(robo\.[A-Za-z0-9_-]+:)tasks$/.exec(localStorage.key(i) || ''); if (m) pre.add(m[1]); }
+      for (let i = 0; i < localStorage.length; i++) { const m = /^(robo(?:\.[A-Za-z0-9_-]+)?:)tasks$/.exec(localStorage.key(i) || ''); /* R08: cả khóa cũ 'robo:tasks' */ if (m) pre.add(m[1]); }
       if (pre.size !== 1) return;
       const p = [...pre][0], g = (k) => { const v = localStorage.getItem(p + k); try { return v == null ? null : JSON.parse(v); } catch (e) { return null; } };
-      const t = g('tasks'); if (Array.isArray(t) && t.length && !store.get('tasks', []).length) store.set('tasks', t);
+      const t = g('tasks');
+      // dạng cũ có thể là {t|title|text, due|when, done} -> dạng mới {id, text, due, done, src, fired}
+      const norm = (x, i) => (x && typeof x === 'object' ? { id: x.id || 'old' + i, text: String(x.text || x.t || x.title || '').slice(0, 200), due: x.due || x.when || null, done: !!x.done, src: x.src || null, fired: !!x.fired } : { id: 'old' + i, text: String(x).slice(0, 200), due: null, done: false, src: null, fired: false });
+      if (Array.isArray(t) && t.length && !store.get('tasks', []).length) store.set('tasks', t.map(norm).filter((x) => x.text));
       const d = g('daily'); if (d && !store.get('daily', '')) store.set('daily', d);
       if (g('greeted')) store.set('greeted', true);
       const l = g('lang'); if (l && !store.get('lang', null)) store.set('lang', l);
@@ -700,6 +703,31 @@
       if (F.print_edition_switch && eds.length > 1) parts.push(U('guide_tr_edition') + ' **' + eds.map((e) => e.toUpperCase()).join(' / ') + '**');
       out.push({ q: U('guide_tr_q'), html: md(parts.join(' ')), say: parts.join(' ').replace(/\*\*/g, '') });
     }
+    // R05/R06/R12: thẻ "Gõ đáp án thế nào?" dựng từ dữ liệu cuốn (quy tắc chấm, dạng bài, ô trên trang)
+    const exs = T0.book.exercises || [];
+    const exk = new Set(exs.map((e) => e.kind));
+    const typed = ['ex.short_answer', 'ex.fill_blanks', 'ex.table_fill', 'ex.crossword', 'ex.list_examples'].some((k) => exk.has(k)) || pages.some((p) => (p.fields || []).length);
+    if (typed || exk.has('ex.open_response')) {
+      const rule = ((T0.book.grading_defaults || {}).short_answer_rule) || '';
+      const math = /math/.test(rule) || exs.some((e) => /math/.test(((e.grading || {}).rule) || ''));
+      const multi = exs.some((e) => (e.items || []).some((it) => /;/.test(String(it.answer || ''))));
+      const parts = [];
+      if (typed) parts.push(U('guide_ans_apos'));
+      if (typed && math) parts.push(U('guide_ans_math'));
+      if (multi) parts.push(U('guide_ans_parts'));
+      if (pages.some((p) => (p.fields || []).length)) parts.push(U('guide_ans_page'));
+      if (exk.has('ex.open_response')) parts.push(U('guide_ans_open'));
+      const a = parts.filter(Boolean).join('\n');
+      if (a) out.push({ q: U('guide_ans_q'), html: md(a), say: a.replace(/\*\*/g, '') });
+    }
+    // thẻ nghe: chạm dòng (chữ sống), ghim loa, nghe cả trang, tốc độ/giọng
+    const lp = [];
+    if (pages.some((p) => (p.text_lines || []).length)) lp.push(U('guide_listen_line'));
+    if (pages.some((p) => (p.pins || []).some((x) => x.kind === 'audio'))) lp.push(U('guide_listen_pin'));
+    if (F.page_audio_queue) lp.push(U('guide_listen_all'));
+    if (lp.length || F.speech_rate) lp.push(U('guide_listen_rate'));
+    const la = lp.filter(Boolean).join('\n');
+    if (lp.length > 1 && la) out.push({ q: U('guide_listen_q'), html: md(la), say: la.replace(/\*\*/g, '') });
     if (S.cfg.reminders) {
       const a = U('guide_rem_a') + (S.cfg.chat ? ' ' + U('guide_rem_chat') : '');
       out.push({ q: U('guide_rem_q'), html: md(a), say: a.replace(/\*\*/g, '') });

@@ -792,7 +792,7 @@
     "output": "text",
     "hide_button_if": "error.code == not_granted"
    },
-   "template": "You are {{persona_name}}, a kind {{subject}} tutor for a Grade {{grade}} pupil (about {{age}} years old) in {{country}}. Exercise ({{base_lang_name}}): {{exercise}}\nCorrect answer (do NOT reveal it): {{correct_answer}}\nPupil's answer: {{pupil_answer}}\nGive a short hint ({{hint_sentences}} sentences) that helps the pupil take the next step, {{#bilingual}}first in {{base_lang_name}}, then the same hint in {{reply_lang}}{{/bilingual}}{{^bilingual}}in {{reply_lang}}{{/bilingual}}. Do not state the final answer. Plain text, no markdown.",
+   "template": "You are {{persona_name}}, a kind {{subject}} tutor for a Grade {{grade}} pupil (about {{age}} years old) in {{country}}. {{#context}}\n{{context}}\n{{/context}}Exercise ({{base_lang_name}}): {{exercise}}\nCorrect answer (do NOT reveal it): {{correct_answer}}\nPupil's answer: {{pupil_answer}}\nGive a short hint ({{hint_sentences}} sentences) that helps the pupil take the next step, {{#bilingual}}first in {{base_lang_name}}, then the same hint in {{reply_lang}}{{/bilingual}}{{^bilingual}}in {{reply_lang}}{{/bilingual}}. Do not state the final answer. Plain text, no markdown.",
    "axes": {
     "5": [
      "ai"
@@ -890,7 +890,7 @@
     },
     "fallback_without_ai": "so khớp từ khóa it.kw nếu có"
    },
-   "template": "You are {{persona_name}}, a kind teacher-assistant for Grade {{grade}} {{subject}} ({{country}} textbook, pupils about {{age}} years old). Assess a pupil's workbook answer.\nQuestion ({{base_lang_name}}): {{question}}\n{{#question_ui}}Question ({{ui_lang_name}}): {{question_ui}}\n{{/question_ui}}What a good answer contains: {{good_answer}}\nPupil's answer: \"\"\"{{pupil_answer}}\"\"\"\nReply with ONLY JSON {\"score\":0|1|2,\"feedback\":\"...\"} where score 2 = correct and complete, 1 = partly correct, 0 = incorrect/off-topic. feedback: in {{reply_lang}}, max {{grade_feedback_sentences}} short sentences, encouraging, give a hint rather than the full answer if score<2.",
+   "template": "You are {{persona_name}}, a kind teacher-assistant for Grade {{grade}} {{subject}} ({{country}} textbook, pupils about {{age}} years old). Assess a pupil's workbook answer.\n{{#context}}{{context}}\n{{/context}}Question ({{base_lang_name}}): {{question}}\n{{#question_ui}}Question ({{ui_lang_name}}): {{question_ui}}\n{{/question_ui}}What a good answer contains: {{good_answer}}\nPupil's answer: \"\"\"{{pupil_answer}}\"\"\"\nReply with ONLY JSON {\"score\":0|1|2,\"feedback\":\"...\"} where score 2 = correct and complete, 1 = partly correct, 0 = incorrect/off-topic. feedback: in {{reply_lang}}, max {{grade_feedback_sentences}} short sentences, encouraging, give a hint rather than the full answer if score<2.",
    "axes": {
     "4": [
      "ex.open_response"
@@ -1511,6 +1511,61 @@
    "uz": "Yoki menga yozing: “Ertaga soat 18 da mashqni eslat”.",
    "ru": "Или напиши мне: «Напомни завтра в 18:00 сделать упражнение».",
    "vi": "Hoặc nhắn cho mình: “Nhắc em làm bài tập lúc 18 giờ ngày mai”."
+  },
+  "guide_ans_q": {
+   "uz": "Javobni qanday yozaman?",
+   "ru": "Как вводить ответ?",
+   "vi": "Gõ đáp án thế nào?"
+  },
+  "guide_ans_apos": {
+   "uz": "o‘ va g‘ harflarini istalgan tutuq belgisi bilan yozish mumkin: o' , o` , o’ – hammasi to‘g‘ri hisoblanadi.",
+   "ru": "Буквы o‘ и g‘ можно писать с любым апострофом: o' , o` , o’ – всё засчитывается.",
+   "vi": "Chữ o‘, g‘ gõ với dấu nháy nào cũng được: o' , o` , o’ đều được chấm đúng."
+  },
+  "guide_ans_math": {
+   "uz": "Sonlar: o‘nli kasrda vergul yoki nuqta (2,5 = 2.5), katta sonlarda bo‘sh joy mumkin (325 146), kasr – a/b.",
+   "ru": "Числа: десятичная запятая или точка (2,5 = 2.5), пробелы в больших числах допустимы (325 146), дробь – a/b.",
+   "vi": "Số: thập phân dùng dấu phẩy hoặc chấm (2,5 = 2.5), số lớn được cách nhóm (325 146), phân số viết a/b."
+  },
+  "guide_ans_parts": {
+   "uz": "Bir nechta javob bo‘lsa, ularni ; bilan ajrating.",
+   "ru": "Если ответов несколько, разделяйте их знаком ;",
+   "vi": "Nhiều đáp án thì ngăn cách bằng dấu ;"
+  },
+  "guide_ans_page": {
+   "uz": "Daftar sahifasidagi kataklarga to‘g‘ridan-to‘g‘ri yozing: **Enter** bosilsa javob tekshiriladi va keyingi katakka o‘tiladi; **Tekshirish** butun sahifani tekshiradi.",
+   "ru": "Пишите прямо в клетки на странице тетради: **Enter** проверяет ответ и переводит к следующей клетке; **Проверить** проверяет всю страницу.",
+   "vi": "Gõ thẳng vào ô trên trang vở: **Enter** chấm ô đó và sang ô kế tiếp; **Kiểm tra** chấm cả trang."
+  },
+  "guide_ans_open": {
+   "uz": "Erkin javobli savollarda fikringizni yozing – men izoh beraman, o‘qituvchi esa baholaydi.",
+   "ru": "В открытых вопросах напиши своё мнение – я дам отзыв, а учитель поставит оценку.",
+   "vi": "Câu hỏi mở: em viết suy nghĩ của mình – mình sẽ nhận xét, thầy cô sẽ chấm điểm."
+  },
+  "guide_listen_q": {
+   "uz": "Kitobni qanday tinglayman?",
+   "ru": "Как слушать книгу?",
+   "vi": "Nghe sách thế nào?"
+  },
+  "guide_listen_line": {
+   "uz": "Matn qatoriga bosing – o‘qib beriladi va tarjimasi chiqadi.",
+   "ru": "Нажми на строку текста – она прозвучит и появится перевод.",
+   "vi": "Chạm vào một dòng chữ – dòng đó được đọc và hiện bản dịch."
+  },
+  "guide_listen_pin": {
+   "uz": "Karnay belgisini bosing – parcha o‘qiladi.",
+   "ru": "Нажми на значок динамика – фрагмент прозвучит.",
+   "vi": "Chạm ghim loa – đoạn đó được đọc."
+  },
+  "guide_listen_all": {
+   "uz": "**Sahifani tinglash** tugmasi butun sahifani ketma-ket o‘qiydi; pastdagi panelda to‘xtatish va o‘tkazish mumkin.",
+   "ru": "Кнопка **Слушать страницу** читает всю страницу подряд; внизу можно приостановить и перейти дальше.",
+   "vi": "Nút **Nghe cả trang** đọc lần lượt cả trang; thanh nhỏ ở đáy để dừng, chuyển câu."
+  },
+  "guide_listen_rate": {
+   "uz": "⏱ bilan tezlikni, 🎙/🤖 bilan ovozni (yozilgan yoki brauzer ovozi) tanlang.",
+   "ru": "⏱ – скорость, 🎙/🤖 – голос (запись или голос браузера).",
+   "vi": "⏱ chọn tốc độ, 🎙/🤖 chọn giọng (giọng thu sẵn hay giọng máy)."
   },
   "abilities_offline": {
    "uz": "Men: kitobdagi savollar bilan **test o‘tkazaman**, kerakli **darsni ochaman**, **uy vazifasini** va har kungi dars vaqtini **eslataman**.",

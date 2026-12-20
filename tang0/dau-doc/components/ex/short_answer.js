@@ -47,7 +47,7 @@
             if (g === null) return;
             n++;
             if (g) right++;
-            r.inp.classList.add(g ? 'ok' : 'bad');
+            if (g || String(r.inp.value).trim()) r.inp.classList.add(g ? 'ok' : 'bad'); // M5/A5 B02 (P2): ô bỏ trống không tô đỏ (vẫn tính là chưa đúng)
           });
           if (ctx.store) ctx.store.set(key, vals);
           if (!n) return { ok: null, score: null };
