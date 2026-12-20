@@ -31,3 +31,13 @@ Dựng lại: `cd $T/dau-doc && python3 -I build.py --book kimyo8` (và `--book 
 
 ## Đầu ra
 Mã + `$T/dau-doc/BAO-CAO-DOIDANG-<R|L|N>.md` (≤ 250 chữ): mục nào đã thành ngang/hơn (kèm ảnh mới), mục nào còn kém và vì sao, yêu cầu gửi/nhận. Trả lời ngắn: file đã tạo/sửa + 5 dòng nổi bật.
+
+## Lệnh điều khiển từ Phòng điều phối (áp dụng cho MỌI agent)
+Phòng điều phối (`https://claude.ai/artifact/KsG6KuCrx3YBAqUMQFJsBw`) có nút Tạm dừng / Tiếp tục / Dừng. Lệnh ở collection `lenh`: doc `<id agent>` và doc `_tat_ca`, dạng `{lenh: "tam_dung"|"tiep_tuc"|"dung", t, xu_ly}`.
+- Ở MỖI mốc tiến độ: `ArtifactData get` hai doc đó. Lệnh có hiệu lực = doc chưa xu_ly có `t` mới hơn lần bạn bắt đầu/tiếp tục.
+- `tam_dung`: ghi xong file đang dở, viết `_DIEM-DUNG.md` trong thư mục làm việc (đã xong gì, bước kế tiếp), update agents/<id> `trang_thai:"tam_dung"`, event loai "tam_dung"; update lenh/<id> `xu_ly:true` (không đánh dấu `_tat_ca`); kết thúc lượt bằng câu bắt đầu "TẠM DỪNG".
+- `dung`: như trên nhưng `trang_thai:"dung"`, event "dung", trả lời bắt đầu "ĐÃ DỪNG".
+- Khi được gọi tiếp tục: đọc `_DIEM-DUNG.md`, đặt lại `dang_chay`, làm tiếp.
+
+## Lưu bền (bắt buộc từ 20/12/2026)
+Thư mục làm việc là repo `/home/claude/uzbekistan-sgk-so-tang0` (không dùng scratchpad cho sản phẩm). Sau mỗi mốc lớn: `git add` các file của mình, `git commit` (kèm dòng ghi công trong hướng dẫn của điều phối viên) và `git push`. Lý do: container từng bị thay, mọi file ngoài repo đã push bị mất.
