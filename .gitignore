@@ -12,3 +12,6 @@ vanhoc11/_mau/
 khung/dist/*/pages/
 khung/dist/*/img/
 khung/_thu/anh/
+media/*/_cache/
+media/*/audio_ru/
+media/*/_spr_*.pcm
