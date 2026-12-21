@@ -13,9 +13,22 @@ import argparse, json, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
+# thứ tự nạp cố định; tệp chưa có trên đĩa (của agent khác chưa nộp) được bỏ qua
 SCRIPTS = ['loi/core.js', 'loi/nap.js', 'goi/{goi}/hang-so.js', 'goi/{goi}/goi.js', 'goi/{goi}/helpdata.js',
-           'doc/doc.js', 'doc/danh-dau.js', 'doc/so-tay.js', 'doc/tim-kiem.js', 'ai/ai.js',
-           'lop/live.js', 'lop/lop-hoc.js', 'loi/help.js', 'loi/khoi-dong.js']
+           'doc/doc.js', 'doc/danh-dau.js', 'doc/so-tay.js', 'doc/hoat-dong.js', 'doc/tim-kiem.js', 'doc/phu-luc.js', 'doc/dich-trang.js', 'doc/qr.js',
+           'ai/ai.js', 'ai/ai-them.js', 'lop/gui-gv.js', 'lop/quan-ly.js',
+           'lop/live.js', 'lop/slide-css.js', 'lop/slide-kieu.js', 'lop/trinh-chieu.js', 'lop/lop-hoc.js', 'loi/help.js', 'loi/khoi-dong.js']
+# tệp dữ liệu tuỳ chọn của cuốn: ở gốc <src>/ (ưu tiên) hoặc <src>/_tu-mau/ (sinh từ bản mẫu, KHÔNG commit)
+OPT_FILES = ['vi.json', 'glossary.json', 'timeline.json', 'characters.json', 'lessons.json', 'doi-chieu.json', 'langx.json', 'mediax.json',
+             'qr.json', 'theory.json', 'shelf.json', 'world.json', 'ten-bai.json', 'helpdata-them.json']
+# bộ chọn của giao diện bản mẫu (trong helpdata-them.json) -> bộ chọn của khung
+HELP_SEL = {'#bRail': '#bMenu', '#bMore': '#more', '#lang': '#bLang', '#tPath': '#stabs [data-tab="path"]', '#tNb': '#stabs [data-tab="nb"]',
+            '#tJr': '#stabs [data-tab="jr"]', '#tIn': '#stabs [data-tab="in"]', '.layers': '.lay', '#bCls': '#nav [data-v="cls"]', '#bWb': '#nav [data-v="apx"]',
+            '#bTr': '#bTr', '.qrov': '.qrov', '#bRead': '#nav [data-v="book"]'}
+HELP_GO = {'wb': 'apx', 'read': 'unit', 'book': 'unit'}
+# tệp lớn chỉ cần khi vào Lớp học số / Phụ lục: không tải lúc mở sách (KH.napLuoi(tên))
+LAZY = ('lessons.json', 'shelf.json', 'theory.json', 'world.json')
+BLOCK_ID = re.compile(r'^p\d{3}-b\d+$')
 QRJS = '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>'
 SUP = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹', '0123456789')
 
@@ -178,13 +191,75 @@ def convert_v1(src):
     gl = [{'term': g['term'], 'uz': g.get('definition', ''), 'p': g.get('page')} for g in V.get('glossary', [])]
     tl = [{'y': t.get('years', ''), 't': {'vi': t.get('author', ''), 'uz': t.get('author', '')}, 'u': t.get('lesson')} for t in V.get('timeline', [])]
     extra = {'glossary.json': gl, 'timeline.json': tl}
-    for f in ('vi.json', 'characters.json', 'lessons.json', 'doi-chieu.json'):
-        p = os.path.join(src, f)
-        if os.path.exists(p):
-            extra[f] = json.load(open(p, encoding='utf-8'))
-    if 'vi.json' in extra:  # khoá theo id khối V1 -> "trang:chỉ số"
-        key = {ref: f'{n}:{j}' for n, items in page_items.items() for j, (_, ref) in enumerate(items)}
+    tm = os.path.join(src, '_tu-mau')
+    for f in OPT_FILES:
+        p, q = os.path.join(src, f), os.path.join(tm, f)
+        if f == 'vi.json' and os.path.exists(p) and os.path.exists(q):   # gộp: tệp gốc thắng
+            extra[f] = {**json.load(open(q, encoding='utf-8')), **json.load(open(p, encoding='utf-8'))}
+        elif os.path.exists(p) or os.path.exists(q):
+            extra[f] = json.load(open(p if os.path.exists(p) else q, encoding='utf-8'))
+    # khoá/tham chiếu theo id khối V1 ("p025-b07") -> "trang:chỉ số" của bản dựng
+    key = {ref: f'{n}:{j}' for n, items in page_items.items() for j, (_, ref) in enumerate(items)}
+    miss = set()
+
+    def rekey(o, field=''):
+        if isinstance(o, dict):
+            return {k: (v if k.endswith('_mau') or k in ('id_v1',) else rekey(v, k)) for k, v in o.items()}
+        if isinstance(o, list):
+            return [rekey(x, field) for x in o]
+        if isinstance(o, str) and BLOCK_ID.match(o):
+            if o not in key:
+                miss.add(o)
+            return key.get(o, o)
+        return o
+    if 'vi.json' in extra:
         extra['vi.json'] = {key.get(k, k): v for k, v in extra['vi.json'].items()}
+    for f in ('lessons.json', 'langx.json', 'qr.json', 'theory.json', 'shelf.json', 'world.json', 'timeline.json'):
+        if f in extra:
+            extra[f] = rekey(extra[f])
+    if miss:
+        print(f'⚠ {len(miss)} id khối không có trong bản dựng (giữ nguyên): {sorted(miss)[:6]}…', file=sys.stderr)
+    # tài sản: "/_blob/<id-mẫu>" và id trần trong look.bg -> url đích theo blob-map.json (thiếu bảng: giữ nguyên + cảnh báo)
+    bm_p = next((x for x in (os.path.join(src, 'blob-map.json'), os.path.join(tm, 'blob-map.json')) if os.path.exists(x)), None)
+    bmap = json.load(open(bm_p, encoding='utf-8')) if bm_p else {}
+    blobs, nomap = set(), set()
+
+    def reblob(o, bg=False):
+        if isinstance(o, dict):
+            return {k: reblob(v, k == 'bg') for k, v in o.items()}
+        if isinstance(o, list):
+            return [reblob(x, bg) for x in o]
+        if isinstance(o, str):
+            m = re.fullmatch(r'/_blob/([\w-]+)', o) or (re.fullmatch(r'([0-9a-f]{32})', o) if bg else None)
+            if m:
+                blobs.add(m.group(1))
+                v = bmap.get(m.group(1))
+                if isinstance(v, dict):
+                    v = v.get('url') or v.get('url_dich')
+                if v:
+                    return v
+                nomap.add(m.group(1))
+        return o
+    for f in ('lessons.json', 'world.json'):
+        if f in extra:
+            extra[f] = reblob(extra[f])
+    if nomap:
+        print(f'⚠ tài sản: {len(nomap)}/{len(blobs)} id /_blob/ chưa có trong blob-map.json{" (không có bảng)" if not bm_p else ""} — giữ nguyên', file=sys.stderr)
+    # trợ giúp bổ sung: đổi bộ chọn của giao diện mẫu sang khung
+    if 'helpdata-them.json' in extra:
+        H = extra['helpdata-them.json']
+        arts = H.get('arts', H) if isinstance(H, dict) else H
+        for a in arts:
+            for st in a.get('s', []):
+                if len(st) > 2 and isinstance(st[2], str):
+                    st[2] = HELP_SEL.get(st[2], st[2])
+                if len(st) > 3 and isinstance(st[3], dict):
+                    o = st[3]
+                    if o.get('pre') in HELP_SEL:
+                        o['pre'] = HELP_SEL[o['pre']]
+                    if o.get('go') in HELP_GO:
+                        o['go'] = HELP_GO[o['go']]
+        extra['helpdata-them.json'] = {'arts': arts, 'guides': H.get('guides', {}) if isinstance(H, dict) else {}}
     return book, geo, extra
 
 
@@ -194,6 +269,8 @@ def build_page(goi, cfg):
     js = []
     for s in SCRIPTS:
         p = os.path.join(HERE, s.format(goi=goi))
+        if not os.path.exists(p):
+            continue
         code = open(p, encoding='utf-8').read().replace('</script', '<\\/script')
         js.append(f'<script>/* ==== {s.format(goi=goi)} ==== */\n{code}\n</script>')
     title = cfg['title']['vi'] if isinstance(cfg.get('title'), dict) else str(cfg.get('title', ''))
@@ -229,7 +306,7 @@ def main():
     cfg = {'book': book.get('book_id', bid), 'title': book.get('title') or bid, 'ban': a.ban, 'lang_src': book.get('lang_src', 'uz'),
            'sub': {'vi': 'Giáo trình số · Lớp học số · Trải nghiệm AI', 'uz': 'Raqamli darslik · Raqamli sinf · AI tajribasi'},
            'urls': {'sach': a.url_sach}, 'files': {'book': 'book.json', 'geo': 'geo.json'},
-           'opt': [k for k in ('vi.json', 'glossary.json', 'timeline.json', 'characters.json', 'lessons.json', 'doi-chieu.json') if k in extra]}
+           'opt': [k for k in OPT_FILES if k in extra and k not in LAZY], 'lazy': [k for k in LAZY if k in extra], 'guides': {}}
     files = {}
 
     def put(name, obj):
@@ -244,8 +321,8 @@ def main():
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
     nmed = 0
     if not a.no_media:
-        for sub in ('pages', 'img'):
-            d = os.path.join(src, sub)
+        for base, sub in ((src, 'pages'), (src, 'img'), (os.path.join(src, '_tu-mau'), 'img')):   # _tu-mau/img/* (bìa, img/x/*): tệp gốc thắng
+            d = os.path.join(base, sub)
             if not os.path.isdir(d):
                 continue
             for root, _, fs in os.walk(d):
@@ -253,7 +330,9 @@ def main():
                     if not f.endswith(('.webp', '.jpg', '.png')):
                         continue
                     s = os.path.join(root, f)
-                    rel = os.path.relpath(s, src).replace(os.sep, '/')
+                    rel = os.path.relpath(s, base).replace(os.sep, '/')
+                    if rel in files:
+                        continue
                     dst = os.path.join(out, rel)
                     os.makedirs(os.path.dirname(dst), exist_ok=True)
                     try:

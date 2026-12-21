@@ -13,3 +13,7 @@
 4. **qr.json** (C2 làm): khung trình chiếu tự `fetch("qr.json")` = `{số: {kind, urls, page, ten}}` cho "Mã QR số" trong slide media.
 
 Không cần sửa `khung.html`: CSS mới được chèn từ `lop/slide-css.js`.
+
+> ✓ k-vh11-a đã làm (K7, 21/12): SCRIPTS có `lop/slide-css.js`, `lop/slide-kieu.js`, `lop/trinh-chieu.js` (bỏ qua nếu chưa có trên đĩa); lessons.json (đổi mọi id khối `pNNN-bMM` → `trang:j`), mediax.json, qr.json (khoá `k` đã đổi), ảnh `_tu-mau/img/**` → `dist/img/**`.
+> Lưu ý: `lessons.json`, `shelf.json`, `theory.json`, `world.json` là **dữ liệu lười** — không có lúc mở sách, được nạp lúc rảnh ngay sau đó vào `KH.B.lessons`… Mã cần chắc chắn có dữ liệu thì `await KH.napLuoi('lessons.json')` (trả về dữ liệu, có cache) hoặc nghe `KH.on('luoi', k => …)`.
+> Các tệp khác đã có sẵn trong `KH.B`: `langx, mediax, qr, theory, shelf, world, tl (trục thời gian đầy đủ {rows, era, seg, ticks})`. Hộp thoại trong trang: `KH.confirm / KH.prompt / KH.alert`.

@@ -1,16 +1,69 @@
 {
   "db": {
     "rules": [
-      {"path": "qa", "read": "admin", "write": "admin"},
-      {"path": "qa/{self}", "read": "interact", "write": "interact"},
-      {"path": "ans", "read": "admin", "write": "admin"},
-      {"path": "ans/{self}", "read": "interact", "write": "admin"},
-      {"path": "sub", "read": "admin", "write": "admin"},
-      {"path": "sub/{self}", "read": "interact", "write": "interact"},
-      {"path": "cfg", "read": "view", "write": "admin"},
-      {"path": "roster", "read": "view", "write": "admin"}
+      {
+        "path": "qa",
+        "read": "admin",
+        "write": "admin"
+      },
+      {
+        "path": "qa/{self}",
+        "read": "interact",
+        "write": "interact"
+      },
+      {
+        "path": "ans",
+        "read": "admin",
+        "write": "admin"
+      },
+      {
+        "path": "ans/{self}",
+        "read": "interact",
+        "write": "admin"
+      },
+      {
+        "path": "cfg",
+        "read": "view",
+        "write": "admin"
+      },
+      {
+        "path": "wall",
+        "read": "view",
+        "write": "admin"
+      },
+      {
+        "path": "wall/{self}",
+        "read": "view",
+        "write": "interact"
+      },
+      {
+        "path": "anon",
+        "read": "view",
+        "write": "interact"
+      },
+      {
+        "path": "faq",
+        "read": "view",
+        "write": "admin"
+      },
+      {
+        "path": "sub",
+        "read": "admin",
+        "write": "admin"
+      },
+      {
+        "path": "sub/{self}",
+        "read": "interact",
+        "write": "interact"
+      },
+      {
+        "path": "roster",
+        "read": "view",
+        "write": "admin"
+      }
     ]
   },
+  "assets": {},
   "room": {},
   "sample": {},
   "tts": {},

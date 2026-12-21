@@ -63,6 +63,21 @@ nhom('p0', async (browser, base) => {
   await P.ctx.close();
 });
 
+/* ---------------- K7 hạ tầng dữ liệu ---------------- */
+nhom('k7', async (browser, base) => {
+  const P = await phien(browser, base, {w: 1280, h: 800, tag: 'k7'}); const pg = await P.mk('hs'); await sleep(2500);
+  const r = await pg.evaluate(() => ({lx: Object.keys(KH.B.langx).length, mx: Object.keys(KH.B.mediax).length, qr: Object.keys(KH.B.qr).length, les: Object.keys(KH.B.lessons || {}).length,
+    sh: (KH.B.shelf || []).length, th: (KH.B.theory || []).length, help: (window.HELPDATA.arts || window.HELPDATA).length, vi: Object.keys(KH.B.vi).length,
+    lxk: Object.values(KH.B.langx)[0]?.[0]?.k, tl: !!KH.B.tl, t: KH.B.units.find(u => u.id === 'c03-l02')?.title_vi, cov: document.querySelectorAll('img[src*="cover"]').length}));
+  ok('K7 langx nạp, khoá trang:j', r.lx > 10 && /^\d+:\d+$/.test(r.lxk || ''), JSON.stringify(r));
+  ok('K7 qr / mediax / vi', r.qr >= 20 && r.mx >= 1 && r.vi >= 500);
+  ok('K7 dữ liệu lớn nạp lười (lessons, shelf, theory)', r.les >= 20 && r.sh > 0 && r.th > 0);
+  ok('K7 trợ giúp nối helpdata-them (≥ 33 bài)', r.help >= 33, String(r.help));
+  ok('K7 tên bài có tác phẩm + bìa', /“/.test(r.t || '') && r.cov > 0, r.t);
+  ok('không lỗi trang (k7)', !P.errs.length, P.errs.slice(0, 3).join(' | '));
+  await P.ctx.close();
+});
+
 (async () => {
   const {s, base} = await serve(VH); const browser = await chromium.launch();
   try { for (const [ten, f] of Object.entries(NHOM)) { if (CHI && !ten.includes(CHI)) continue; console.log(`\n== ${ten}`); try { await f(browser, base); } catch (e) { ok(ten + ' chạy hết', false, e.message.split('\n')[0]); } } }

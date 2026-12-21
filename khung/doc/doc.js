@@ -5,8 +5,8 @@ const KH = window.KH, {$, $$, esc, strip, pad3} = KH.u, G = () => window.GOI || 
 const R = KH.R = {u: null, view: KH.ls.get('view') || 'text', LAY: Object.assign({mk: true, kw: true, au: true, ai: true, vi: false}, KH.ls.get('lay') || {}), PROG: KH.ls.get('prog') || {}};
 KH.on('db', async () => { const pg = await KH.loadDoc('prog', null); if (pg) { R.PROG = Object.assign({}, pg, R.PROG); KH.persist('prog', R.PROG); toc(); } });
 
-const secT = s => KH.L2(G().tenPhan?.(s)) || KH.B.secName[s] || s;
-const uTitle = u => (KH.lang === 'vi' && u.title_vi) ? u.title_vi : u.title;
+const secT = s => (KH.B.secTen?.[s] && KH.L2(KH.B.secTen[s])) || KH.L2(G().tenPhan?.(s)) || KH.B.secName[s] || s;
+const uTitle = u => !u ? '' : (KH.lang === 'vi' && u.title_vi) ? u.title_vi : (KH.lang === 'uz' && u.title_uz) ? u.title_uz : u.title;
 KH.uTitle = uTitle; KH.secT = secT;
 
 /* ---------- mục lục ---------- */
