@@ -23,3 +23,17 @@ doi-dang/*/_cu/
 mau/
 vanhoc11/_tu-mau/
 khung/_thu/parity/_anh/
+
+# k-vh11-a: dữ liệu sinh từ bản mẫu (vanhoc11/_tu-mau) mà build.py chép vào dist — KHÔNG commit
+khung/dist/*/lessons.json
+khung/dist/*/vi.json
+khung/dist/*/langx.json
+khung/dist/*/mediax.json
+khung/dist/*/qr.json
+khung/dist/*/timeline.json
+khung/dist/*/theory.json
+khung/dist/*/shelf.json
+khung/dist/*/world.json
+khung/dist/*/helpdata-them.json
+khung/dist/*/files.json
+khung/_thu/k-vh11-a/_anh/

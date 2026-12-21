@@ -66,7 +66,22 @@ KH.mergeMap = (a, b) => { const o = JSON.parse(JSON.stringify(b || {})); for (co
 KH.toast = msg => { const el = $('#toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(KH.toast.h); KH.toast.h = setTimeout(() => el.style.display = 'none', 2600); };
 KH.dialog = (title, html) => { $('#dT').textContent = title; $('#dB').innerHTML = html; const d = $('#dlg'); if (!d.open) d.showModal(); return $('#dB'); };
 $('#dX').onclick = () => $('#dlg').close();
-KH.confirm = msg => Promise.resolve(window.confirm(msg));
+/* hộp xác nhận / nhập trong trang — khung xem claude.ai chặn confirm()/prompt()/alert() của trình duyệt.
+   KH.confirm(msg) → true|false · KH.prompt(msg, mặcĐịnh) → chuỗi|null · KH.alert(msg) → undefined */
+KH.uiBox = (msg, o = {}) => new Promise(res => {
+  const d = document.createElement('div'); d.className = 'uic';
+  d.innerHTML = `<div role="dialog" aria-modal="true" class="uicb"><p></p>${o.input ? `<input type="text" class="uici">` : ''}<div class="row" style="justify-content:flex-end;margin:0">${o.ok1 ? '' : `<button class="btn ghost" data-v="0"></button>`}<button class="btn" data-v="1">OK</button></div></div>`;
+  d.querySelector('p').textContent = msg; const c = d.querySelector('[data-v="0"]'); if (c) c.textContent = KH.tx('Huỷ', 'Bekor qilish');
+  const inp = d.querySelector('input'); if (inp) inp.value = o.def ?? '';
+  const done = ok => { d.remove(); document.removeEventListener('keydown', k, true); res(o.input ? (ok ? inp.value : null) : ok); };
+  const k = e => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); done(e.key === 'Enter'); } else e.stopImmediatePropagation(); };
+  d.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-v]'); if (b) done(b.dataset.v === '1'); else if (e.target === d) done(false); });
+  document.addEventListener('keydown', k, true);
+  const host = document.fullscreenElement || ($('#dlg').open ? $('#dlg') : document.body); host.appendChild(d); (inp || d.querySelector('[data-v="1"]')).focus();
+});
+KH.confirm = msg => KH.uiBox(msg);
+KH.prompt = (msg, def = '') => KH.uiBox(msg, {input: true, def});
+KH.alert = msg => KH.uiBox(msg, {ok1: true}).then(() => {});
 KH.download = async (filename, data) => {
   if (KH.cap.dl) { try { await KH.cap.dl.save({filename, data}); return; } catch (e) {} }
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type: 'text/plain'})); a.download = filename; a.click(); } catch (e) { KH.toast('⚠'); }

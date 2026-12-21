@@ -9,6 +9,7 @@ KH.on('db', async () => {
   if (fc) { R.FC = Object.assign({}, fc, R.FC); KH.persist('fc', R.FC); }
   const {db, uid: me} = KH.cap;
   try { const s = await db.doc(`qa/${me}`).get(); if (s.exists) { R.MYQ = KH.mergeById(R.MYQ, s.data().items || []); KH.persist('myq', R.MYQ); } } catch (e) {}
+  await loadMySub();
   try { db.doc(`ans/${me}`).onSnapshot(s => { R.ANS = s.exists ? (s.data().items || {}) : {}; if (TAB === 'in' || TAB === 'nb') side(); }, () => {}); } catch (e) {}
   side();
 });
@@ -77,7 +78,20 @@ KH.askTeacher = S => {
   };
 };
 async function pushQ() { const {db, uid: me} = KH.cap; if (!db) return false; try { await db.doc(`qa/${me}`).set({items: R.MYQ.slice(-200), t: Date.now()}); return true; } catch (e) { return false; } }
-async function pushSub() { const {db, uid: me} = KH.cap; if (!db) return false; try { await db.doc(`sub/${me}`).set({items: R.SUB.slice(-100), name: KH.ls.get('name') || '', cls: KH.ls.get('cls') || '', t: Date.now()}); return true; } catch (e) { return false; } }
+/* bài nộp: luôn đọc sub/<uid> (có thể có bài nộp từ máy khác) và GỘP theo id trước khi ghi — không bao giờ ghi đè mất bài cũ.
+   Giữ nguyên các trường khác của tài liệu (vd. units/báo cáo do mô-đun khác ghi). */
+let SUBDOC = null;
+async function loadMySub() {
+  const {db, uid: me} = KH.cap; if (!db || !me) return null;
+  try { const s = await db.doc(`sub/${me}`).get(); SUBDOC = s.exists ? (s.data() || {}) : {}; R.SUB = KH.mergeById(R.SUB, SUBDOC.items || []).sort((a, b) => (a.t || 0) - (b.t || 0)); KH.ls.set('sub', R.SUB); return SUBDOC; } catch (e) { return null; }
+}
+KH.loadMySub = loadMySub;
+async function pushSub() {
+  const {db, uid: me} = KH.cap; if (!db) return false;
+  const cur = await loadMySub(); if (cur === null) return false;
+  try { await db.doc(`sub/${me}`).set(Object.assign({}, cur, {items: R.SUB.slice(-100), name: KH.ls.get('name') || cur.name || '', cls: KH.ls.get('cls') || cur.cls || '', t: Date.now()})); return true; } catch (e) { return false; }
+}
+KH.pushSub = pushSub;
 KH.submit = async (title, text, u) => { R.SUB.push({id: uid(), u: u || R.u?.id, title: String(title).slice(0, 200), text: String(text).slice(0, 8000), t: Date.now()}); KH.ls.set('sub', R.SUB); const ok = await pushSub(); KH.toast(ok ? '📤 ✓' : KH.tx('Đã lưu, chưa gửi được (cần đăng nhập/quyền).', 'Saqlandi')); KH.emit('side'); };
 KH.addTab('in', 't_in', pane => {
   const ok = !!KH.cap.db;
