@@ -33,8 +33,10 @@ async function loadCfg(u) {
   const {db} = KH.cap; if (!db) return; const c = clsNow();
   try {
     let s = c ? await db.doc(`cfg/${u.id}@${c}`).get() : null; CFGSRC[u.id] = s?.exists ? 'cls' : 'all';
-    if (!s?.exists) s = await db.doc(`cfg/${u.id}`).get();
-    CFG[u.id] = s.exists ? s.data() : null; KH.ls.set(cfgKey(u), CFG[u.id]);
+    const planF = d => d && ['hooks', 'add', 'del', 'off'].some(f => f in d);
+    let d = s?.exists ? s.data() : null;
+    if (!d || !planF(d)) { const g = await db.doc(`cfg/${u.id}`).get(); const gd = g.exists ? g.data() : null; d = d ? {...(gd || {}), ...d} : gd; }   // tài liệu lớp chỉ có world (do Lớp học số ghi) → lấy kế hoạch chung
+    CFG[u.id] = d; KH.ls.set(cfgKey(u), CFG[u.id]);
   } catch (e) {}
 }
 async function saveCfg(u, c) {
@@ -49,11 +51,13 @@ KH.on('cfg', ({u, id, data}) => {
   const c = clsNow(), mineCls = c && id === `${u}@${c}`;
   if (id.includes('@') && !mineCls) return;
   if (!mineCls && CFGSRC[u] === 'cls') return;
-  if (mineCls && !data) { delete CFG[u]; const uu = KH.B.unitById[u]; if (uu) loadCfg(uu).then(() => { KH.reRender(); KH.emit('side'); }); return; }
+  if (mineCls && (!data || !['hooks', 'add', 'del', 'off'].some(f => f in data))) { delete CFG[u]; const uu = KH.B.unitById[u]; if (uu) loadCfg(uu).then(() => { KH.reRender(); KH.emit('side'); }); return; }
   CFG[u] = data; CFGSRC[u] = mineCls ? 'cls' : 'all'; const uu = KH.B.unitById[u]; if (uu) KH.ls.set(cfgKey(uu), data);
   if (R.u?.id === u) { KH.reRender(); KH.emit('side'); }
 });
 AI.cfgOf = u => CFG[u.id] || null; AI.loadCfg = loadCfg;
+/* lưu tư liệu dẫn nhập mà không làm mất kế hoạch con đường đang áp dụng (dùng cho Lớp học số) */
+AI.saveWorld = async (u, world) => { await loadCfg(u); const cf = JSON.parse(JSON.stringify(CFG[u.id] || {})); if (world) cf.world = world; else delete cf.world; await saveCfg(u, cf); };
 const PLANS = {};
 const hk = h => h && h.page != null ? h.page + ':' + (h.j || 0) : null;
 AI.plan = u => {

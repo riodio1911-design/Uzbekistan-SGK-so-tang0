@@ -40,3 +40,9 @@ Bộ chọn trợ giúp đang **chờ** (kiểm bằng `node vanhoc11/_cong-cu/c
 - `_tu-mau/lessons.json`: 30 ảnh `img/iNNN_k.webp` của mẫu nay ở `_tu-mau/img/mau/` và đường trong giáo án đã đổi thành `img/mau/iNNN_k.webp`.
   Vòng chép `_tu-mau/img/**` hiện có của build.py đã đưa 30/30 vào `dist/img/mau/` (đã thử) — không cần sửa build.
 - `helpdata.json`: 35/35 bài đủ bộ chọn trên bản dựng 22/12 (0 bài `cho`); `#bTr` nay trỏ nút trong thanh đọc bài.
+
+## Từ k-vh11-c · 22/12/2026
+1. ✓ Đã làm theo yêu cầu cho k-vh11-c (cfg theo lớp + `KH.on('cfg')`, Bỏ con đường, AI chọn con đường, con đường 4 dùng `KH.langxOf`). Cảm ơn đã sửa thứ tự SCRIPTS.
+2. `lop/gui-gv.js` (nạp sau `doc/so-tay.js`) **thay lúc chạy**: phần hiển thị tab `in` (📤 Gửi GV), `KH.askTeacher`, `KH.submit`. Lý do: bản trong `so-tay.js` ghi câu "ẩn danh" vào `qa/<uid>` (lộ uid — không phải ẩn danh thật) và chỉ ghi `sub.items[]`. Bản mới: ẩn danh → `anon/<id>`, kèm tên → `qa/<uid>` {name, cls, cn, items}, nộp bài → `sub/<uid>.units[<bài>]` (đọc lại + gộp, giữ nguyên `items[]` cũ và mọi trường khác). Đề nghị (không gấp): bỏ ba phần đó trong `so-tay.js` hoặc ghi chú "bị gui-gv.js thay" để khỏi sửa nhầm chỗ; giữ `KH.loadMySub/pushSub` nếu nơi khác cần.
+3. `.gitignore`: thêm `khung/_thu/k-vh11-c/_anh/` (ảnh chụp phép thử của k-vh11-c, không commit).
+4. `KH.myCls()` do `lop/quan-ly.js` cung cấp (= `KH.QL.MYCLS` {id, name}); đổi lớp phát `KH.emit('mycls')` — `doc.js` cfgWatch đã nghe sự kiện này.

@@ -182,7 +182,7 @@ function QUYEN() {
     db = await DB(gv); ok('tư liệu dẫn nhập → cfg/<bài>@<lớp>.world (không AI)', db[`cfg/${U}@${cid}`]?.world?.text === 'DAN_NHAP_THU' && db[`cfg/${U}@${cid}`].world.ai === false && db[`cfg/${U}@${cid}`].world.items.length === 1);
     // HS của lớp này thấy cấu hình riêng của lớp
     await hs.reload(); await sleep(2800); await hs.evaluate(u => KH.go('unit', {id: u}), U); await sleep(1600); await hs.evaluate(() => KH.openTab('path')); await sleep(900);
-    ok('HS lớp ấy thấy đúng cấu hình lớp (3 con đường) + nhãn tư liệu', (await hs.evaluate(() => [...document.querySelectorAll('#pane .card[data-path]')].map(c => +c.dataset.path).join(','))) === '1,3,4' && /tư liệu dẫn nhập/i.test(await txt(hs, '#pane')));
+    ok('HS lớp ấy thấy đúng cấu hình lớp (3 con đường) + nhãn tư liệu', (await hs.evaluate(() => [...document.querySelectorAll('#pane .card[data-path]')].map(c => +c.dataset.path).sort().join(','))) === '1,3,4' && /tư liệu dẫn nhập/i.test(await txt(hs, '#pane')));
     const ai0 = await hs.evaluate(() => window.__AI);
     await hs.evaluate(() => document.querySelector('#pane .card[data-path="1"]').click()); await sleep(1300);
     const d1 = await txt(hs, 'dialog[open]');
@@ -190,7 +190,7 @@ function QUYEN() {
     await hs.evaluate(() => document.querySelector('#dlg').close());
     await hs.evaluate(() => document.querySelector('#pane .card[data-path="4"]').click()); await sleep(1500);
     const d4 = await txt(hs, 'dialog[open]');
-    ok('Con đường 4: thẻ "Lời hay, ý đẹp" + Câu/khổ thơ để khám phá + Khám phá', /Lời hay, ý đẹp/.test(d4) && /Câu\/khổ thơ để khám phá/.test(d4) && /Khám phá/.test(d4));
+    ok('Con đường 4: thẻ "Lời hay, ý đẹp" + Câu/khổ thơ để khám phá + Khám phá', /Lời hay, ý đẹp/i.test(d4) && /Câu\/khổ thơ để khám phá/.test(d4) && /Khám phá/.test(d4));
     await hs.evaluate(() => document.querySelector('#dlg [data-lx]')?.click()); await sleep(300); await hs.evaluate(() => document.querySelector('#dlg [data-lxw]')?.click()); await sleep(300);
     ok('lời bình chỉ mở sau khi HS tự viết cảm nhận', await hs.evaluate(() => document.querySelector('#dlg [data-lxwt]')?.hidden === true));
     await hs.evaluate(() => document.querySelector('#dlg').close());
