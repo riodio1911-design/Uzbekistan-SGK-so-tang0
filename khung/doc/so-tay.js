@@ -69,7 +69,7 @@ KH.addTab('fc', () => `${KH.t('t_fc')}${due().length ? ' · ' + due().length : '
     <div class="fc" data-flipc>${FLIP ? `<div><div>${esc(c.note || KH.tx('(Chưa có ghi chú – bấm “Đến chỗ này” để đọc lại và thêm ghi chú.)', '(Izoh yoʻq)'))}</div><small class="hint">${esc(KH.uTitle(unitOf(c.u)) || '')} · ${where(c.k)}</small></div>` : esc(c.text)}</div>
     <div class="row" style="justify-content:center">${FLIP ? `<button class="btn" data-fc="1">✓ ${esc(KH.tx('Đã nhớ', 'Esladim'))}</button><button class="btn ghost" data-fc="0">✗ ${esc(KH.tx('Chưa nhớ', 'Eslay olmadim'))}</button>` : `<button class="btn ghost" data-flipc>${esc(KH.tx('Lật thẻ', 'Aylantirish'))}</button>`}<a href="#" data-go2="${c.u}|${c.k}">${esc(KH.t('go'))}</a></div>`;
 });
-/* ---------- Gửi giáo viên ---------- */
+/* ---------- Gửi giáo viên ---------- (dự phòng: lop/gui-gv.js nạp sau và THAY askTeacher, submit, tab 📤 lúc chạy — ẩn danh thật ghi anon/<id>; sửa ở gui-gv.js) */
 KH.askTeacher = S => {
   const body = KH.dialog('❓ ' + KH.t('ask'), `<blockquote class="src">${esc(S.text)}</blockquote><textarea id="aq" placeholder="${esc(KH.tx('Em chưa hiểu điều gì ở đoạn này?', 'Nimani tushunmadingiz?'))}"></textarea>
     <div class="row"><label><input type="checkbox" id="aan" checked> 🙈 ${esc(KH.tx('Gửi ẩn danh', 'Anonim'))}</label><input type="text" id="anm" placeholder="${esc(KH.tx('Tên (nếu không ẩn danh)', 'Ism'))}" value="${esc(KH.ls.get('name') || KH.cap.me?.name || '')}" style="max-width:220px"></div>

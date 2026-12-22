@@ -54,7 +54,7 @@ async function worldSave(id, w) {
   const {db} = KH.cap; const path = `cfg/${id}${CL.cls ? '@' + CL.cls : ''}`;
   LP.W[id] = w || null;
   if (!db) { KH.toast(tx('Đã lưu trên máy này', 'Qurilmada saqlandi')); return; }
-  try { await db.doc(path).set({world: w || null}, {merge: true}); KH.toast('✓ ' + tx('Đã lưu tư liệu', 'Saqlandi') + (CL.cls ? ' · ' + (QL().clsName?.(CL.cls) || CL.cls) : '')); } catch (e) { KH.toast('⚠ ' + (e?.code || '')); }
+  try { if (KH.ai?.saveWorld && KH.B.unitById?.[id]) await KH.ai.saveWorld(KH.B.unitById[id], w || null); else await db.doc(path).set({world: w || null}, {merge: true}); KH.toast('✓ ' + tx('Đã lưu tư liệu', 'Saqlandi') + (CL.cls ? ' · ' + (QL().clsName?.(CL.cls) || CL.cls) : '')); } catch (e) { KH.toast('⚠ ' + (e?.code || '')); }
 }
 let ASSETS;
 async function uploadImg(blob) {

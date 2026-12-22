@@ -51,7 +51,8 @@ function soLieuVH(dir) {
   return {lessonsUnits: Object.keys(L).length, slides, slideTypes: [...types], actvi: Object.keys(av).length + Object.keys(vi).filter(k => /\|/.test(k)).length, vi: Object.keys(vi).length,
     langx: Object.values(lx).reduce((a, x) => a + (Array.isArray(x) ? x.length : 0), 0), langxUnits: Object.keys(lx).length,
     qrMedia: Object.keys(qr).length || (book.qr || []).filter(q => q && (q.media || q.href)).length, geoLinesPerPage: gl.length ? Math.round(gl.reduce((a, b) => a + b, 0) / gl.length) : 0,
-    timeline: Array.isArray(tl) ? tl.length : 0, theory: Array.isArray(th) ? th.length : Object.keys(th).length, shelf: Array.isArray(sh) ? sh.length : Object.keys(sh).length,
+    timeline: Array.isArray(tl) ? tl.length : (tl.rows || []).reduce((a, r) => a + (r.y || []).filter(Boolean).length + (r.ev || []).length, 0) + (tl.era || []).length, /* 22/12: VH11 chốt dạng {rows, era}; đếm như mẫu: năm sinh/mất + sự kiện + thời đại */
+    guides: (() => { const h = rj(path.join(dir, 'helpdata.json')) || {}; return h.guides || {}; })(), theory: Array.isArray(th) ? th.length : Object.keys(th).length, shelf: Array.isArray(sh) ? sh.length : Object.keys(sh).length,
     glossary: (rj(path.join(dir, 'glossary.json')) || []).length, doiChieu: Object.keys(rj(path.join(dir, 'doi-chieu.json')) || {}).length, htmlKB: Math.round(html.length / 1024)};
 }
 const bundle = {mau: ['app.js', 'live.js', 'help.js', 'helpdata.js', 'index.html'].map(f => rd(path.join(MAU, f))).join('\n'), vh: rd(path.join(VH, 'index.html'))};
@@ -181,7 +182,7 @@ const F = [
 /* ---------------- TRỢ GIÚP ---------------- */
 {ma: 'A-H-01', nhom: 'Trợ giúp', ten: 'Nút ❓ trợ giúp theo vai, hướng dẫn từng bước có tô chỗ bấm, hỏi AI', mo: 'help.js dùng chung', nm: 'help.js; HELP.init L2567', dl: 'helpdata', p: [V('có nút ❓', v => v.helpBtn > 0), S('help', /Chỉ cho tôi/)]},
 {ma: 'A-H-02', nhom: 'Trợ giúp', ten: 'Đủ bài trợ giúp cho mọi tính năng (mẫu 33: 13 HS, 16 GV, 4 sự cố)', mo: 'Mỗi tính năng mới phải có bài hướng dẫn', nm: 'helpdata.js', dl: 'helpdata.js của gói', chu: 'C', muc: 'P1', p: [V('≥ 30 bài', v => v.helpArts >= 30), V('≥ 13 bài HS', v => (v.helpRoles || {}).hs >= 13), V('≥ 15 bài GV', v => (v.helpRoles || {}).gv >= 15)]},
-{ma: 'A-H-03', nhom: 'Trợ giúp', ten: 'Liên kết tài liệu hướng dẫn HS / GV (artifact riêng)', mo: 'guides: {hs, gv}', nm: 'HELP.init guides L2572', dl: 'URL tài liệu hướng dẫn', chu: 'C', muc: 'P2', p: [M(/guides:\s*\{\s*hs:\s*'https/)]},
+{ma: 'A-H-03', nhom: 'Trợ giúp', ten: 'Liên kết tài liệu hướng dẫn HS / GV (artifact riêng)', mo: 'guides: {hs, gv}', nm: 'HELP.init guides L2572', dl: 'URL tài liệu hướng dẫn', chu: 'C', muc: 'P2', p: [{k: 'M|D', d: 'guides.hs https (mã viết tay ở mẫu, hoặc helpdata.json nạp lúc chạy ở VH11)', f: (R, Dd, B) => /guides:\s*\{\s*hs:\s*'https/.test(B) || /^https:/.test((Dd.guides || {}).hs || '')}]},
 
 /* ---------------- GV trong Giáo trình số ---------------- */
 {ma: 'A-G-01', nhom: 'GV', ten: 'GV thấy tab Gửi GV như HS + lối tắt mở Lớp học số', mo: '"Bạn đang là giáo viên… Mở Lớp học số"', nm: 'sendHTML L1335', dl: '—', chu: 'K', muc: 'P2', p: [M(/Bạn đang là <b>giáo viên<\/b>|Bạn đang là giáo viên/)]},
