@@ -42,6 +42,10 @@ KH.addTab('nb', 't_nb', pane => {
     h += `<h4 class="sh">${esc(KH.colorName(c))} · ${L.length}</h4>` + L.map(m => `<div class="note ${c}"><q>${esc(m.text)}</q><small>${where(m.k)} · <a href="#" data-go="${m.k}">${esc(KH.t('go'))}</a> · <a href="#" data-delm="${m.id}">${esc(KH.t('del'))}</a></small><textarea data-note="${m.id}" placeholder="${esc(KH.t('notePh'))}">${esc(m.note || '')}</textarea></div>`).join('');
   }
   if (qs.length) h += `<h4 class="sh">❓ ${esc(KH.tx('Câu hỏi của em', 'Savollaringiz'))} · ${qs.length}</h4>` + qs.map(q => { const a = R.ANS[q.id]; return `<div class="note"><q>${esc(q.quote)}</q>${esc(q.q)}<small style="display:block">${where(q.k)} · ${q.anon ? '🙈 ' + esc(KH.tx('ẩn danh', 'anonim')) : esc(q.name || '')}</small>${a ? `<div class="msg ai" data-l="${esc(KH.tx('Giáo viên', 'Oʻqituvchi'))}">${esc(a.a)}</div>` : ''}</div>`; }).join('');
+  const myA = KH.hd ? KH.hd.myAnswers(u) : [];
+  h += `<h4 class="sh">✎ ${esc(KH.tx('Bài làm của em', 'Javoblaringiz'))} · ${myA.length}</h4>` + (myA.map(a => `<div class="note"><q>${esc(snip(a.q, 90))}</q><div style="white-space:pre-wrap">${esc(snip(a.text, 300))}</div><small>${a.k.includes(':') && !a.k.startsWith('after') ? `${where(a.k)} · <a href="#" data-go="${a.k}">${esc(KH.t('go'))}</a>` : ''}${a.sh ? ' · 👥' : ''}</small></div>`).join('') || `<p class="hint">${esc(KH.tx('Trả lời các hoạt động của sách ngay trong trang (✎ Em trả lời).', 'Topshiriqlarga sahifada javob yozing.'))}</p>`);
+  const reds = ms.filter(m => m.c === 'r');
+  h += `<div class="row"><button class="btn ghost" data-red ${reds.length ? '' : 'disabled'}>✦ ${esc(KH.tx('Nhờ AI giải nghĩa các chỗ 🔴', 'AI 🔴 joylarni izohlasin'))}${reds.length ? ' · ' + reds.length : ''}</button></div><div id="redOut"></div>`;
   h += `<div class="row"><button class="btn ghost" data-exp>${esc(KH.t('exportNb'))}</button></div>`;
   pane.innerHTML = h;
 });
@@ -110,6 +114,7 @@ $('#pane').addEventListener('click', async e => {
   const g2 = e.target.closest('[data-go2]'); if (g2) { e.preventDefault(); const [u, k] = g2.dataset.go2.split('|'); KH.go('unit', {id: u, k}); return; }
   const d = e.target.closest('[data-delm]'); if (d) { e.preventDefault(); const id = R.u.id; R.NB[id] = (R.NB[id] || []).filter(m => m.id !== d.dataset.delm); KH.persist('nb', R.NB); KH.repaint(); side(); return; }
   if (e.target.closest('[data-exp]')) { exportMd(); return; }
+  if (e.target.closest('[data-red]')) { askRed(); return; }
   if (e.target.closest('[data-flipc]')) { FLIP = !FLIP; side(); return; }
   const f = e.target.closest('[data-fc]'); if (f) { const D = due(); const c = D[FCI % D.length]; const s = R.FC[c.id] || {lv: 0}; s.lv = f.dataset.fc === '1' ? Math.min(IV.length, s.lv + 1) : 0; s.due = f.dataset.fc === '1' ? Date.now() + IV[s.lv - 1] * DAY : Date.now() + 6e4; R.FC[c.id] = s; KH.persist('fc', R.FC); FLIP = false; if (f.dataset.fc === '0') FCI++; side(); return; }
   const sj = e.target.closest('[data-sendjr]'); if (sj) { e.preventDefault(); const j = R.JR.find(x => x.id === sj.dataset.sendjr); if (j) KH.submit(KH.tx('Nhật ký', 'Kundalik') + ' · ' + (KH.uTitle(unitOf(j.u)) || ''), j.text, j.u); return; }
@@ -123,7 +128,15 @@ function exportMd() {
   const u = R.u; let md = `# ${KH.L2(KH.cfg.title)} · ${KH.uTitle(u)}\n\n`;
   for (const c of ['y', 'g', 'r']) { const L = KH.unitMarks(u).filter(m => m.c === c); if (!L.length) continue; md += `## ${KH.colorName(c)}\n\n`; for (const m of L) md += `> ${m.text}\n\n(${where(m.k)})${m.note ? ' — ' + m.note : ''}\n\n`; }
   const J = R.JR.filter(j => j.u === u.id); if (J.length) { md += `## ${KH.t('t_jr')}\n\n`; for (const j of J) md += `- ${new Date(j.t).toLocaleDateString()}: ${j.text.replace(/\n/g, ' ')}\n`; }
+  const A = KH.hd ? KH.hd.myAnswers(u) : []; if (A.length) { md += `\n## ${KH.tx('Bài làm của em', 'Javoblaringiz')}\n\n`; for (const a of A) md += `### ${String(a.q).replace(/\n/g, ' ')}\n\n${a.text}\n\n`; }
   KH.download(`${KH.cfg.book}-${u.id}.md`, md);
+}
+/* A-L1-17: AI giải nghĩa gộp mọi chỗ tô "Thắc mắc" (đỏ) của bài — mức giải nghĩa, không cảm nhận thay */
+async function askRed() {
+  const reds = KH.unitMarks().filter(m => m.c === 'r'); const out = $('#redOut'); if (!reds.length || !out) return;
+  out.innerHTML = `<div class="role">${esc(KH.tx('Vai của AI: giải nghĩa (chỉ hỗ trợ)', 'AI roli: izoh'))}</div><div class="msg ai" data-l="AI"></div>`;
+  const G = window.GOI || {}; const list = reds.map((m, i) => `${i + 1}. «${m.text}» (${where(m.k)})${m.note ? ' — student note: ' + m.note : ''}`).join('\n');
+  await KH.ai?.ask(`${G.nguyenTac ? G.nguyenTac() : ''}\n\nLEVEL-2 TASK (explanation only): the student marked these passages as puzzling. For each, in 1–3 short lines, explain difficult words, archaic forms, allusions or context so they can reread it on their own. Number your answers like the list. Do not interpret feelings or give a model reading; end with one question that sends the student back to the text.\n\nPUZZLING PASSAGES:\n${list}\n\nUNIT TEXT:\n${KH.B.unitText(R.u, 7000)}`, out.querySelector('.msg'));
 }
 KH.on('book', side); KH.on('marks', () => side());
 })();

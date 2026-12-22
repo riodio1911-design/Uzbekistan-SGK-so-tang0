@@ -95,11 +95,14 @@ function renderUnit(arg) {
       h += `<div class="simgw"><img class="simg" loading="lazy" src="pages/p${pad3(p.n)}.webp" alt="${esc(KH.t('pg'))} ${p.n}" onerror="this.closest('.simgw').classList.add('noimg')"><div class="ov" data-n="${p.n}"></div></div>`;
       h += `<div class="pbody sr" aria-hidden="false">${p.b.map((b, j) => blockHTML(b, p.n + ':' + j)).join('')}</div>`;
     } else {
-      h += `<div class="pbody">${p.b.map((b, j) => { const k = p.n + ':' + j; return chipsFor(k) + blockHTML(b, k) + extras(b, k); }).join('')}</div>`;
+      const HD = KH.hd;
+      h += `<div class="pbody">${p.b.map((b, j) => { const k = p.n + ':' + j; let bh = blockHTML(b, k); const c = HD ? HD.cls(k) : ''; if (c) bh = bh.replace('class="blk', 'class="blk' + c);
+        return chipsFor(k) + (HD ? HD.before(k) : '') + bh + extras(b, k) + (HD ? HD.after(k) : '') + (KH.qrAfter ? KH.qrAfter(p.n, j) : ''); }).join('')}</div>`;
     }
     h += '</section>';
   }
   const done = R.PROG[u.id]?.read;
+  if (KH.hd) h += KH.hd.endHTML();
   h += `<div class="uhead" style="text-align:center"><button class="btn${done ? ' ghost' : ''}" data-done>${esc(KH.t(done ? 'endDone' : 'endBtn'))}</button>
     <div class="row" style="justify-content:center">${u.i > 0 ? `<button class="ib" data-u2="${KH.B.units[u.i - 1].id}">← ${esc(KH.u.snip(uTitle(KH.B.units[u.i - 1]), 40))}</button>` : ''}${u.i < KH.B.units.length - 1 ? `<button class="ib" data-u2="${KH.B.units[u.i + 1].id}">${esc(KH.u.snip(uTitle(KH.B.units[u.i + 1]), 40))} →</button>` : ''}</div></div>`;
   const keep = same ? scrollY : 0;

@@ -16,7 +16,7 @@ REPO = os.path.dirname(HERE)
 # thứ tự nạp cố định; tệp chưa có trên đĩa (của agent khác chưa nộp) được bỏ qua
 SCRIPTS = ['loi/core.js', 'loi/nap.js', 'goi/{goi}/hang-so.js', 'goi/{goi}/goi.js', 'goi/{goi}/helpdata.js',
            'doc/doc.js', 'doc/danh-dau.js', 'doc/so-tay.js', 'doc/hoat-dong.js', 'doc/tim-kiem.js', 'doc/phu-luc.js', 'doc/dich-trang.js', 'doc/qr.js',
-           'ai/ai.js', 'ai/ai-them.js', 'lop/gui-gv.js', 'lop/quan-ly.js',
+           'ai/ai.js', 'ai/ai-them.js', 'lop/quan-ly.js', 'lop/gui-gv.js',
            'lop/live.js', 'lop/slide-css.js', 'lop/slide-kieu.js', 'lop/trinh-chieu.js', 'lop/lop-hoc.js', 'loi/help.js', 'loi/khoi-dong.js']
 # tệp dữ liệu tuỳ chọn của cuốn: ở gốc <src>/ (ưu tiên) hoặc <src>/_tu-mau/ (sinh từ bản mẫu, KHÔNG commit)
 OPT_FILES = ['vi.json', 'glossary.json', 'timeline.json', 'characters.json', 'lessons.json', 'doi-chieu.json', 'langx.json', 'mediax.json',

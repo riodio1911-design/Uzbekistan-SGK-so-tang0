@@ -11,7 +11,7 @@ KH.unitMarks = (u = R.u) => (R.NB[u?.id] || []);
 
 /* ---------- vị trí chữ ---------- */
 function textNodes(el) {
-  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest('sup,.au,.tr,.chip') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest('sup,.au,.tr,.chip,.atag,.ansbox,.actbar') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
   const nodes = []; let full = '';
   while (w.nextNode()) { nodes.push([w.currentNode, full.length]); full += w.currentNode.nodeValue; }
   return {nodes, full};
@@ -73,6 +73,8 @@ function paintScan(n) {
   const page = R.u.pages.find(p => p.n === n);
   if (R.LAY.au && page) page.b.forEach((b, j) => { if (b.t === 'v' || (b.t === 'p' && KH.B.plain(b).length > 160)) { const l = first(j); if (l) h += `<button class="pin au" data-say="${n}:${j}" style="left:${l[1] / 10}%;top:${l[2] / 10}%" aria-label="${esc(KH.t('listen'))}">🔊</button>`; } });
   if (R.LAY.ai) for (const a of KH.anchors(R.u).filter(a => a.k.split(':')[0] == n && (a.on || KH.cap.isT))) { const l = first(+a.k.split(':')[1]); h += `<button class="chip${a.on ? '' : ' off'}" data-path="${a.n}" data-k="${a.k}" style="top:${(l ? l[2] : 40) / 10}%">✦ ${esc(a.label)}</button>`; }
+  if (KH.hd) h += KH.hd.scanHTML(n);
+  if (KH.scanExtra) h += KH.scanExtra(n);
   if (SEL && SEL.n === n) for (const x of rectsFor(n, SEL.j, SEL.a, SEL.b)) h += rectHTML(x, 'sel');
   ov.innerHTML = h;
 }
@@ -115,7 +117,7 @@ function lineAt(ov, ev) {
   return bd < 40 ? best : null;
 }
 let drag = null;
-$('#main').addEventListener('pointerdown', e => { const ov = e.target.closest('.ov'); if (!ov || e.target.closest('.chip,.pin,i.r[data-id]')) return; const l = lineAt(ov, e); if (!l) return; drag = {ov, l0: l, l1: l}; });
+$('#main').addEventListener('pointerdown', e => { const ov = e.target.closest('.ov'); if (!ov || e.target.closest('.chip,.achip,.pin,.qrov,i.r[data-id]')) return; const l = lineAt(ov, e); if (!l) return; drag = {ov, l0: l, l1: l}; });
 $('#main').addEventListener('pointermove', e => { if (!drag) return; const l = lineAt(drag.ov, e); if (l && l[0] === drag.l0[0]) drag.l1 = l; });
 $('#main').addEventListener('pointerup', e => {
   if (!drag) return; const {ov, l0, l1} = drag; drag = null; const n = +ov.dataset.n, j = l0[0], k = n + ':' + j;

@@ -78,6 +78,72 @@ nhom('k7', async (browser, base) => {
   await P.ctx.close();
 });
 
+/* ---------------- K1 hoạt động của sách tại chỗ ---------------- */
+const moBai = async (pg, id) => { await pg.evaluate(id => KH.go('unit', {id}), id); await sleep(900); if (await pg.evaluate(() => KH.R.view) !== 'text') { await pg.click('[data-view="text"]'); await sleep(700); } };
+nhom('k1', async (browser, base) => {
+  for (const cf of [{w: 1280, h: 800, role: 'hs', tag: 'k1-d-hs'}, {w: 390, h: 844, role: 'hs', tag: 'k1-m-hs'}, {w: 1280, h: 800, role: 'gv', tag: 'k1-d-gv'}, {w: 390, h: 844, role: 'gv', lang: 'uz', dark: true, tag: 'k1-m-gv-uz'}]) {
+    const P = await phien(browser, base, cf); const pg = await P.mk(cf.role); await moBai(pg, 'c03-l02'); const T = cf.tag + ' ';
+    const n = await pg.evaluate(() => ({acts: KH.hd.acts().length, types: [...new Set(KH.hd.acts().map(a => a.ty))], all: KH.hd.allActs().length, allT: [...new Set(KH.hd.allActs().map(a => a.ty))].length, tags: document.querySelectorAll('#main .atag').length}));
+    ok(T + 'A-L1-24 nhận diện hoạt động + nhãn trong văn bản', n.acts > 3 && n.tags === n.acts, JSON.stringify(n));
+    if (cf.tag === 'k1-d-hs') ok(T + 'A-L1-24 đủ 9 loại trên cả sách', n.allT === 9, String(n.allT));
+    // mở hoạt động qua nhãn → hộp thoại, trả lời, lưu
+    const tag = await pg.$('#main .atag.act-disc, #main .atag.act-think, #main .atag.act-task'); await tag.scrollIntoViewIfNeeded(); await tag.click(); await sleep(500);
+    const d1 = await pg.innerText('dialog[open]');
+    ok(T + 'A-L1-24 hộp hoạt động có “Em trả lời”', /Em trả lời|Javob yozish/.test(d1));
+    if (!cf.lang) ok(T + 'A-L1-15 dịch VI + Nguyên văn tiếng Uzbek', /Nguyên văn tiếng Uzbek/.test(d1));
+    await pg.click('dialog[open] [data-aw="open"]'); await pg.fill('dialog[open] textarea[data-awta]', 'Câu trả lời thử ' + cf.tag); await pg.click('dialog[open] [data-aw="save"]'); await sleep(400);
+    const d2 = await pg.innerText('dialog[open]');
+    ok(T + 'A-L1-25 lưu + Sửa', /Sửa|Tahrirlash/.test(d2) && await pg.evaluate(t => JSON.stringify(localStorage).includes(t), 'Câu trả lời thử ' + cf.tag));
+    ok(T + 'A-L1-27/28 Chia sẻ + AI', /Chia sẻ với lớp|Sinf bilan/.test(d2) && /Nhận phản hồi|AI hỏi thêm|AI savoli|Fikr olish/.test(d2));
+    const ai0 = await pg.evaluate(() => window.__AI); await pg.click('dialog[open] [data-aw="ai"]'); await sleep(500); ok(T + 'A-L1-28 AI phản hồi gọi sample', (await pg.evaluate(() => window.__AI)) > ai0);
+    await pg.click('dialog[open] [data-aw="share"]'); await sleep(400);
+    ok(T + 'A-L1-27 chia sẻ ghi wall/<uid>', Object.keys(await db(pg)).some(k => k.startsWith('wall/')));
+    await pg.evaluate(() => document.querySelector('dialog[open]').close());
+    // ô trả lời ngay trong trang (văn bản)
+    const ib = await pg.$('#main .ansbox [data-aw="open"]'); if (ib) { await ib.scrollIntoViewIfNeeded(); await ib.click(); await sleep(200); await pg.fill('#main textarea[data-awta]', 'Trả lời tại chỗ'); await pg.click('#main [data-aw="save"]'); await sleep(300); }
+    ok(T + 'A-L1-25 trả lời ngay trong trang', !!ib && await pg.evaluate(() => JSON.stringify(localStorage).includes('Trả lời tại chỗ')));
+    // tab Hoạt động
+    if (cf.w < 800) { await pg.click('#bSide'); await sleep(300); }
+    await pg.click('#stabs [data-tab="act"]'); await sleep(300); const tb = await pg.innerText('#side');
+    ok(T + 'A-L1-26 tab Hoạt động x/y', /(Trang|Bet) \d+ · \d+\/\d+/.test(tb), tb.slice(0, 80).replace(/\n/g, ' '));
+    ok(T + 'A-L1-27 Bức tường lớp', /Bức tường lớp|Sinf devori/.test(tb));
+    await pg.click('#side [data-hd="wallu"]'); await sleep(500); ok(T + 'A-L1-27 tường hiện câu trả lời đã chia sẻ', (await pg.innerText('dialog[open]')).includes('Câu trả lời thử')); await pg.evaluate(() => document.querySelector('dialog[open]').close());
+    await pg.click('#stabs [data-tab="nb"]'); await sleep(300); const nb = await pg.innerText('#side');
+    ok(T + 'A-L1-16 Sổ tay: Bài làm của em', /Bài làm của em|Javoblaringiz/i.test(nb)); ok(T + 'A-L1-17 nút AI chỗ 🔴', /🔴/.test(nb));
+    if (cf.w < 800) await pg.evaluate(() => document.getElementById('side').classList.remove('open'));
+    // trước – sau khi đọc
+    const pre = await pg.evaluate(() => { const a = KH.hd.acts().find(a => a.ty === 'pre'); if (!a) return null; KH.R.AW[a.items[0]] = {text: 'TRUOC_DOC', t: Date.now(), u: KH.R.u.id}; KH.reRender(); return a.k; });
+    await sleep(500); ok(T + 'A-L1-29 Trước và sau khi đọc ở cuối bài', !pre || /Trước và sau khi đọc|Oʻqishdan oldin va keyin/.test(await pg.innerText('#main')));
+    // trang gốc: chip hoạt động
+    await pg.click('[data-view="scan"]'); await sleep(1200);
+    ok(T + 'A-L1-01 chip hoạt động trên trang gốc', await pg.evaluate(() => document.querySelectorAll('#main .ov .achip').length) > 0);
+    await pg.click('[data-view="text"]'); await sleep(500);
+    await P.shot(pg, 'bai');
+    ok(T + 'không tràn ngang', await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 2);
+    ok(T + 'không lỗi trang', !P.errs.length, P.errs.slice(0, 3).join(' | '));
+    await P.ctx.close();
+  }
+  // bảng nhóm + sáng tạo + kiến thức + đọc thêm
+  const P = await phien(browser, base, {w: 1280, h: 800, tag: 'k1-nhom'}); const pg = await P.mk('hs');
+  const u = await pg.evaluate(() => { for (const u of KH.B.units) { const L = KH.hd.acts(u); if (L.some(a => KH.hd.isGrp(a))) return u.id; } });
+  await moBai(pg, u);
+  const k = await pg.evaluate(() => KH.hd.acts().find(a => KH.hd.isGrp(a)).k);
+  await pg.evaluate(k => KH.hd.open(k), k); await sleep(400);
+  await pg.click('dialog[open] [data-hd="grp"][data-g="2"]'); await sleep(400);
+  await pg.fill('dialog[open] textarea[data-grpta]', 'BANG_NHOM_2'); await sleep(1500);
+  ok('A-L1-30 bảng nhóm ghi grp/', JSON.stringify(Object.entries(await db(pg)).filter(([k]) => k.startsWith('grp/'))).includes('BANG_NHOM_2'));
+  ok('A-L1-30 Người phản biện / Trợ lý nhóm', /Người phản biện|Trợ lý nhóm/.test(await pg.innerText('dialog[open]')));
+  await pg.evaluate(() => document.querySelector('dialog[open]').close());
+  const has = await pg.evaluate(() => { const o = {}; for (const u of KH.B.units) for (const a of KH.hd.acts(u)) o[a.ty] = o[a.ty] || [u.id, a.k]; return o; });
+  for (const [ty, re] of [['create', /Gợi ý ý tưởng[\s\S]*tách biệt với nguyên tác|tách biệt với nguyên tác[\s\S]*Gợi ý ý tưởng/], ['know', /Tự kiểm tra[\s\S]*Tìm ví dụ trong bài/], ['media', /Tìm bản ghi/], ['read', /phút đọc/]]) {
+    if (!has[ty]) { ok('loại ' + ty + ' có trong sách', false); continue; }
+    await moBai(pg, has[ty][0]); await pg.evaluate(k => KH.hd.open(k), has[ty][1]); await sleep(400);
+    ok(`A-L1-3x ${ty}: ${re}`, re.test(await pg.innerText('dialog[open]'))); await pg.evaluate(() => document.querySelector('dialog[open]').close());
+  }
+  ok('không lỗi trang (k1-nhom)', !P.errs.length, P.errs.slice(0, 3).join(' | '));
+  await P.ctx.close();
+});
+
 (async () => {
   const {s, base} = await serve(VH); const browser = await chromium.launch();
   try { for (const [ten, f] of Object.entries(NHOM)) { if (CHI && !ten.includes(CHI)) continue; console.log(`\n== ${ten}`); try { await f(browser, base); } catch (e) { ok(ten + ' chạy hết', false, e.message.split('\n')[0]); } } }

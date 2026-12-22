@@ -77,7 +77,26 @@ const checkpoint = {
 const nhanVatPrompt = (nv, u, ctx) => `${nguyenTac()}\n\n${TASK2.char}\n\nCHARACTER: ${L2(nv.n)}${nv.role ? ' — ' + L2(nv.role) : ''}.\nWORK: ${u.title}.\n\nTEXT:\n${ctx}`;
 const vietPhanHoi = () => `Give feedback on the student's writing about the work, on four criteria, one or two lines each: argument (luận điểm), evidence from the text (dẫn chứng — quoted?), structure (cấu trúc), expression (diễn đạt). Name one strength first. Do NOT rewrite the text, do NOT supply a model answer, do NOT give a grade. End with one question that sends the student back to a specific line.`;
 
+/* ---------- hoạt động của sách: 9 loại (khung nhận diện từ label.kind của V1, nhãn chữ là dự phòng) ---------- */
+const hoatDong = {
+  loai: {truoc_khi_doc: 'pre', nhac_lai: 'pre', thao_luan: 'disc', nhom: 'group', tranh_luan: 'group', sang_tao: 'create', phong_thi_nghiem_van: 'create',
+    nhiem_vu: 'task', nghien_cuu: 'task', suy_ngam: 'think', bay_to: 'think', kien_thuc: 'know', ly_thuyet: 'know', thu_vi: 'know', luu_y: 'know',
+    goi_y: 'media', doc_them: 'read', doc_doc_lap: 'read'},
+  nhan: [[/MUTOLAADAN\s+OLDIN/i, 'pre'], [/^\s*Eslang/i, 'pre'], [/KELING|MUHOKAMA/i, 'disc'], [/Guruh|munozara/i, 'group'],
+    [/Ijodiy|Loyiha|Sahna|LABORATORIYA|Taqdimot|Ko.rsatma|^\s*Bugun|Kelajakda/i, 'create'], [/Topshiriq|^\s*Baho|Tadqiq/i, 'task'],
+    [/O.ylab\s+ko.ring|Munosabat/i, 'think'], [/Bilib\s+oling|NAZARIY|Bu\s*.\s*qiziq|Eslatma/i, 'know'], [/Tavsiya/i, 'media'], [/Mutolaa|Mustaqil/i, 'read']],
+  /* một khối là "câu hỏi/nhiệm vụ" cần ô trả lời: có dấu hỏi, đánh số, hoặc kết thúc bằng thức mệnh lệnh tiếng Uzbek (-ing, -ng) */
+  cauHoi: /\?|(i?ng|ing|lang|ring|ting)[.!]?\s*$|^\s*\d+\s*\.|^\s*[•●]/,
+  noiTiep: /^[a-zʻ‘’]/,
+  ten: {pre: ['🔮', 'Trước khi đọc', 'Oʻqishdan oldin'], disc: ['💬', 'Thảo luận', 'Muhokama'], think: ['💭', 'Suy ngẫm', 'Mulohaza'], task: ['✎', 'Nhiệm vụ', 'Topshiriq'],
+    create: ['🎨', 'Sáng tạo', 'Ijod'], group: ['👥', 'Hoạt động nhóm', 'Guruh'], know: ['💡', 'Kiến thức', 'Bilim'], media: ['🎧', 'Nghe – xem', 'Tinglash'], read: ['📖', 'Đọc thêm', 'Mutolaa']},
+  tranhLuan: /munozara/i,
+  tieuChi: [['Bám văn bản, có dẫn chứng', 'Matnga tayangan, dalilli'], ['Mỗi thành viên đều có phần', 'Har bir aʼzoning hissasi bor'], ['Trình bày rõ ràng, đúng giờ', 'Aniq va oʻz vaqtida taqdimot'], ['Có cách hiểu riêng của nhóm', 'Guruhning oʻz talqini']],
+  vai: [['Trưởng nhóm', 'Guruh sardori'], ['Thư ký', 'Kotib'], ['Người tìm dẫn chứng', 'Dalil izlovchi'], ['Người trình bày', 'Taqdimotchi'], ['Người phản biện', 'Opponent']]
+};
+
 window.GOI = {
+  hoatDong,
   ten: 'van-hoc', tenDayDu: ['Văn học · ASLEM', 'Adabiyot · ASLEM'],
   mau: {y: ['Ấn tượng', 'Taʼsirli'], g: ['Lời hay · từ ngữ', 'Goʻzal soʻz'], r: ['Thắc mắc', 'Savol']},
   baLop: [[['I · Giáo trình số', 'I · Raqamli darslik'], ['Đọc nguyên tác (văn bản và trang gốc), đánh dấu, ghi chú, sổ tay, thẻ ôn.', 'Asl matn, belgilar, daftar, kartochkalar.']],
