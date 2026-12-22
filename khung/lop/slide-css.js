@@ -502,7 +502,10 @@ input.t.mins{width:68px;display:inline-block;padding:4px 6px}
 .pres-th-ink[data-ly=left] .ps-slide h2::after{margin-left:0}
 .pres-th-ink .ls-card{border:0;border-left:3px solid #141414;border-radius:0;background:#ffffffb8}
 .pres-th-ink .ps-bgi{filter:grayscale(1) contrast(1.15)}
-</style>
+#pres #psLive.ps-live{top:auto;right:12px;bottom:68px;background:#fff;color:#111;z-index:7;text-align:left;font:14px/1.4 var(--sans);padding:14px;border-radius:16px;max-height:calc(100% - 90px);overflow:auto}
+#pres #psLive .lvx{position:absolute;right:8px;top:6px;border:0;background:none;font-size:18px;color:#555;cursor:pointer}
+.cls .clbar select{width:auto;max-width:min(420px,100%)}
+@media(max-width:600px){#pres #psLive.ps-live{left:8px;right:8px;bottom:60px;gap:10px}#pres #psLive .lvc{min-width:0}}
 /* ---- khớp khung: #pres có sẵn trong khung.html (#psv/#psbar cũ bị thay khi trình chiếu) ---- */
 #pres.pres{display:block;background:var(--ps-bg);color:var(--ps-ink)}
 #pres.pres.blk .ps-stage{opacity:0}
