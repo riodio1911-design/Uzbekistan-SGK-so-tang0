@@ -35,3 +35,8 @@ Bộ chọn trợ giúp đang **chờ** (kiểm bằng `node vanhoc11/_cong-cu/c
 - `[data-apx="tl"|"th"|"sh"|"gr"]` trên 4 tab Phụ lục (trục lịch sử · sổ tay lý luận · giá sách · dự án & nhóm) — hs-wb, gv-wb.
 - `[data-langx]` trên thẻ “lời hay ý đẹp” (langx) trong bài — hs-lx.
 - `.lay [data-lay="vi"]` (đã có mã, chỉ hiện khi `vi.json` được nạp) — hs-view.
+
+## Từ c2-vh11 · 22/12 — ảnh giáo án mẫu + trợ giúp (chỉ báo, không cần sửa)
+- `_tu-mau/lessons.json`: 30 ảnh `img/iNNN_k.webp` của mẫu nay ở `_tu-mau/img/mau/` và đường trong giáo án đã đổi thành `img/mau/iNNN_k.webp`.
+  Vòng chép `_tu-mau/img/**` hiện có của build.py đã đưa 30/30 vào `dist/img/mau/` (đã thử) — không cần sửa build.
+- `helpdata.json`: 35/35 bài đủ bộ chọn trên bản dựng 22/12 (0 bài `cho`); `#bTr` nay trỏ nút trong thanh đọc bài.

@@ -34,6 +34,7 @@ AP = re.compile(r"[ʻʼ‘’`'´ʹ]")
 SUPD = re.compile(r'[⁰¹²³⁴⁵⁶⁷⁸⁹]')
 TAG = re.compile(r'<[^>]+>')
 SUPT = re.compile(r'<sup[^>]*>[^<]*</sup>')
+IMGM = re.compile(r'^img/(i\d{3}_\d+\.webp)$')   # ảnh giáo án của mẫu -> _tu-mau/img/mau/ (build chép cả cây _tu-mau/img/** vào dist/img/**)
 BLOB = re.compile(r'/_blob/([0-9a-f]{32})|^([0-9a-f]{32})$')
 
 
@@ -113,7 +114,7 @@ class Trang:
 SEL = {
     '.top .brand': '#brand', '.hm-act [data-hu]': '[data-cont]', '.hm-secs': '.grid', '.hm-ft': '.layers3',
     '#bRail': '#bMenu', '#bMore': '#more', '#bSide': '#bSide', '#q': '#q', '#toc': '#toc', '#lang': '#bLang', '#bTheme': '#bTheme',
-    '#bTr': '.lay [data-lay="vi"]', '.pbody': '.pbody', '.layers': '.lay', '.qrov': '[data-qr]',
+    '#bTr': '#bTr', '.pbody': '.pbody', '.layers': '.lay', '.qrov': '[data-qr]',
     '#tNb': '#stabs [data-tab="nb"]', '#tJr': '#stabs [data-tab="jr"]', '#tPath': '#stabs [data-tab="path"]', '#tIn': '#stabs [data-tab="in"]',
     '#pane': '#pane', '#bLive': '#bLive', '#bWb': '#nav [data-v="apx"]', '#bCls': '#nav [data-v="cls"]',
     '[data-cl="unit"]': '#cu', '[data-cl="classes"]': '#cnew', '[data-cl="mode"]': '.ctabs',
@@ -126,13 +127,16 @@ GO = {'wb': 'apx'}
 # đổi tên nút trong lời hướng dẫn cho khớp khung (nhãn giao diện)
 CHU = [('logo **11 · Adabiyot**', '**tên sách**'), ('**11 · Adabiyot**', '**tên sách**'), ('**VI ▾**', '**⋯**'), ('VI ▾', '⋯'),
        ('**🏫 Lớp học số**', '**II · Lớp học số**'), ('🏫 Lớp học số', 'II · Lớp học số'), ('tab **✎ Hoạt động**', 'tab **✦ Trải nghiệm**'),
-       ('**📋 Các bước giáo án**', '**🗺 I · Giáo án**'), ('**🎞 Dàn slide**', '**🖼 II · Dàn slide**'), ('tab **❓ Câu hỏi**', 'tab **❓ Hộp câu hỏi**'),
-       ('**Dịch trang sách**', 'Chip **Bản dịch**')]
+       ('**📋 Các bước giáo án**', '**🗺 I · Giáo án**'), ('**🎞 Dàn slide**', '**🖼 II · Dàn slide**'), ('tab **❓ Câu hỏi**', 'tab **❓ Hộp câu hỏi**')]
+# bộ chọn chỉ có ở màn đọc bài (mẫu đặt ở hàng cài đặt chung): thêm go 'unit'
+GO_SEL = {'#bTr': 'unit'}
 # bài chỉ có lời (không bộ chọn): phép thử tính năng khung tương ứng [bộ chọn, {go, pre}]
 CAN = {
-    'hs-lx': [['[data-langx]', {'go': 'unit'}]], 'gv-live': [['[data-pk="live"]', {'go': 'cls', 'pre': '[data-present]'}]],
-    'gv-branch': [['[data-br]', {'go': 'cls', 'pre': '[data-present]'}]], 'gv-console': [['[data-pk="ctl"]', {'go': 'cls', 'pre': '[data-present]'}]],
-    'fx-popup': [['[data-pk="ctl"]', {'go': 'cls', 'pre': '[data-present]'}]], 'gv-lx': [['[data-m="read.lang"]', {'go': 'cls'}]],
+    'hs-lx': [['[data-langx]', {'go': 'unit'}]], 'gv-live': [['[data-pr="live"]', {'go': 'cls', 'pre': '[data-present]'}]],
+    'gv-branch': [['[data-pr="br"]', {'go': 'cls', 'pre': '[data-present]'}]], 'gv-console': [['[data-pr="ctlwin"]', {'go': 'cls', 'pre': '[data-present]'}]],
+    'fx-popup': [['[data-pr="ctlwin"]', {'go': 'cls', 'pre': '[data-present]'}]], 'gv-lx': [['[data-m="read.lang"]', {'go': 'cls'}]],
+    'gv-present': [['[data-pr="notes"]', {'go': 'cls', 'pre': '[data-present]'}], ['[data-pr="timer"]', {'go': 'cls', 'pre': '[data-present]'}],
+                   ['[data-pr="black"]', {'go': 'cls', 'pre': '[data-present]'}]],
     'hs-wb': [['[data-apx="tl"]', {'go': 'apx'}], ['[data-apx="th"]', {'go': 'apx'}], ['[data-apx="sh"]', {'go': 'apx'}]],
     'gv-wb': [['[data-apx="sh"]', {'go': 'apx'}], ['[data-apx="gr"]', {'go': 'apx'}]],
     'fx-qr': [['[data-qr]', {'go': 'unit', 'pre': '[data-view="scan"]'}]], 'hs-qr': [['[data-qr]', {'go': 'unit', 'pre': '[data-view="scan"]'}]],
@@ -145,6 +149,8 @@ def help_map(step):
         st[0] = st[0].replace(a_, b_)
     if len(st) > 2 and st[2]:
         st[2] = SEL.get(st[2], st[2])
+        if st[2] in GO_SEL:
+            st += [{}] * (4 - len(st)); st[3] = dict(st[3] or {}, go=GO_SEL[st[2]])
     if len(st) > 3 and st[3]:
         o = dict(st[3])
         if 'pre' in o:
@@ -299,19 +305,23 @@ def main():
         if isinstance(o, list):
             return [walk(x, uid, use, path) for x in o]
         if isinstance(o, str):
+            mi = IMGM.match(o)
+            if mi:
+                use['img'].append(mi.group(1))
+                return 'img/mau/' + mi.group(1)
             m = BLOB.search(o)
             if m:
                 use['blob'].append((m.group(1) or m.group(2), '/'.join(path)))
         return o
-    lessons, slide_t, slide_f, uses = {}, collections.Counter(), collections.defaultdict(set), {'from': [], 'blob': []}
+    lessons, slide_t, slide_f, uses = {}, collections.Counter(), collections.defaultdict(set), {'from': [], 'blob': [], 'img': []}
     blob_dung = collections.defaultdict(list)
     for uid, L in sorted(LES.items()):
         vid = U[uid]['vh']
-        use = {'from': [], 'blob': []}
+        use = {'from': [], 'blob': [], 'img': []}
         L2 = walk(L, uid, use, [vid])
         L2['_mau'] = uid; L2['_phu'] = U[uid]['phu']
         lessons[vid] = L2
-        uses['from'] += use['from']
+        uses['from'] += use['from']; uses['img'] += use['img']
         for bid, where in use['blob']:
             blob_dung[bid].append(where)
         for st in L.get('st', []):
@@ -346,6 +356,17 @@ def main():
         ts.append({'id': i, 'url_mau': '/_blob/' + i, 'loai': ty, 'byte': sz, 'dung_o': where,
                    'trong_artifact_mau': i in art,
                    'ke_hoach': 'copy_asset' if where and i in art else ('thieu_trong_artifact_mau' if where else 'khong_dung_trong_giao_an')})
+    # ảnh giáo án img/iNNN_k.webp của mẫu: chép sang _tu-mau/img/mau/ (đường trong lessons.json đã đổi thành img/mau/…)
+    img_mau, img_thieu = sorted(set(uses['img'])), []
+    os.makedirs(os.path.join(OUT, 'img', 'mau'), exist_ok=True)
+    vfig = collections.Counter(f['page'] for f in V.get('figures', []))
+    for f in img_mau:
+        sp = os.path.join(a.mau, 'img', f)
+        if not os.path.exists(sp):
+            img_thieu.append(f); continue
+        shutil.copy2(sp, os.path.join(OUT, 'img', 'mau', f))
+        ts.append({'id': 'img/mau/' + f, 'url_mau': 'img/' + f, 'loai': 'image/webp', 'byte': os.path.getsize(sp), 'dung_o': ['lessons'],
+                   'trong_artifact_mau': None, 'ke_hoach': 'chep_tep: _tu-mau/img/mau -> dist/img/mau (files)', 'hinh_v1_cung_trang': vfig.get(int(f[1:4]), 0)})
     imgx = os.path.join(a.mau, 'img', 'x')
     os.makedirs(os.path.join(OUT, 'img', 'x'), exist_ok=True)
     for f in sorted(os.listdir(imgx)) if os.path.isdir(imgx) else []:
@@ -572,6 +593,8 @@ def main():
           'qr': dict(qr_st), 'timeline': {'hang': len(rows), **moc, 'moc': moc['nam_sinh_mat'] + moc['su_kien'] + moc['thoi_dai']},
           'theory': {'muc': len(theory), **th_st}, 'shelf': {'muc': len(shelf), **sh_st, 'loai': dict(collections.Counter(x['kind'] for x in shelf))},
           'helpdata': hd_st, 'ten_bai': {'bai': len(tb), **tb_st, 'chuong': len(chuong)}, 'bia': bool(bia), 'world': 0,
+          'anh_giao_an': {'tep': len(img_mau), 'luot': len(uses['img']), 'thieu': img_thieu,
+                          'trang_co_hinh_v1': sum(1 for f in img_mau if vfig.get(int(f[1:4])))},
           'mediax_bai': len(mx), 'help_mau': len(HD['arts']), 'help_khung': len(co), 'help_them': [x['id'] for x in them]}
     put('so-lieu.json', sl)
     print(json.dumps({k: v for k, v in sl.items() if k not in ('loai_slide', 'bai')}, ensure_ascii=False, indent=1))

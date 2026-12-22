@@ -1,4 +1,4 @@
-# Báo cáo chuyển nội dung tác giả Adabiyot 11 (mẫu) → Văn học 11 (khung) — agent C-VH11
+# Báo cáo chuyển nội dung tác giả Adabiyot 11 (mẫu) → Văn học 11 (khung) — agent C-VH11 (C0–C3) + C2-VH11 (C4–C7)
 
 Báo cáo **chỉ chứa số liệu và cấu trúc**. Mọi dữ liệu sinh ra nằm ở `vanhoc11/_tu-mau/` (đã gitignore, chỉ trên máy;
 chỉ đi vào artifact riêng tư Văn học 11 qua điều phối viên). Nguồn: `mau/adabiyot11/` (chỉ đọc). Ngày: 2026-12-21.
@@ -8,7 +8,14 @@ chỉ đi vào artifact riêng tư Văn học 11 qua điều phối viên). Ngu�
 node     vanhoc11/_cong-cu/chuyen-mau/trich-js.js mau/adabiyot11 vanhoc11/_tu-mau     # JS mẫu -> _tu-mau/_tho/*.json (chạy trong vm cô lập)
 # _tu-mau/_tho/artifact-assets.tsv: danh sách tài sản artifact mẫu (id, loại, byte) lấy bằng MCP list_assets (chỉ đọc)
 python3 -I vanhoc11/_cong-cu/chuyen-mau/chuyen.py --mau mau/adabiyot11 --vh vanhoc11 --khung khung
+# C7 – thử bài trợ giúp trên bản dựng tạm, rồi chạy lại chuyen.py để ghi dấu "cho":
+python3 -I khung/build.py --book vanhoc11 --out /tmp/vh11-tg
+node     vanhoc11/_cong-cu/chuyen-mau/kiem-tro-giup.js /tmp/vh11-tg vanhoc11/_tu-mau      # -> _tu-mau/kiem-tro-giup.json (Playwright, 1280 + 390 px)
+python3 -I vanhoc11/_cong-cu/chuyen-mau/chuyen.py
 ```
+`trich-js.js` (C2) còn lấy các hằng dữ liệu của `app.js` mẫu bằng cách thử biên dịch literal (`QRMEDIA, QRCAP, QRS, TL, TL_EV, TL_SEG, TH_DEF, TH_USE,
+VI_TERM, VI_DEF, VI_UT, VI_SEC, VI_SH, VI_ACTT`, `guides` của HELP.init) → `_tho/app-const.json`, và chạy `computeActs` của mẫu trên `book.json`/`geo.json` mẫu
+(giá sách + điểm neo QR) → `_tho/ke-sach.json`.
 Kịch bản không nhúng nội dung mẫu; chạy lại cho cùng kết quả (tất định). Không đổi id khối nào của `vanhoc11/book.json`
 (khoá `2026-12-20-v1`: 0 id ánh xạ nằm ngoài khoá).
 
@@ -19,9 +26,18 @@ Kịch bản không nhúng nội dung mẫu; chạy lại cho cùng kết quả 
 | `vi.json` | `{id khối VH11: bản dịch vi}` (định dạng build.py đã đọc: khoá id khối → build đổi sang `trang:j`) | 530 khoá (từ 572/583 mục ACTVI) |
 | `langx.json` | `{id bài VH11: [{q, pg, d:[vi,uz], w:[vi,uz], a:[vi,uz], k: id khối VH11, u: id bài VH11}]}` | 17 bài · 114 mục |
 | `mediax.json` + `img/x/*.webp` | `{id bài VH11: [{src:"img/x/…", cap:[vi,uz], cr}]}` ảnh minh hoạ của mẫu (hằng `MEDIAX` trong app.js mẫu) | 2 bài · 4 ảnh |
-| `helpdata-them.json` | `{arts:[bài trợ giúp mẫu khung chưa có], start_mau, khung_da_co}` — dạng bước `[vi, uz, selector?, {go,…}?]` | 21 bài |
+| `helpdata-them.json` | `{arts:[bài trợ giúp mẫu khung chưa có, bộ chọn đã đổi sang khung], guides, start, start_mau, khung_da_co}` (giữ cho build.py hiện tại) | 21 bài |
 | `tai-san.json` | `[{id, url_mau, loai, byte, dung_o:[đường dẫn trường], trong_artifact_mau, ke_hoach}]` | 49 mục (45 blob + 4 img/x) |
 | `anh-xa-mau.json` | `{bai, vh_khong_co_giao_an_mau, trang, khoi:{"uNN|n:j": {ids, cach, diem, loai}}, khoa_id, id_ngoai_khoa}` | 2 930 khối mẫu |
+| `qr.json` | `{số in: {kind, urls, page, bbox, k, k_mau, id_v1, nhan, ten:[vi,uz], u}}` | 21 mã (14 bài… xem mục 9) |
+| `timeline.json` | `{rows:[{u, a, y, folk, world, survey, pg, ev}], era, seg, ticks}` | 19 hàng · 43 mốc (30 năm sinh/mất + 9 sự kiện + 4 thời đại) |
+| `theory.json` | `[{id, ten:[vi,uz], loai, dn:{pg,k,u}|null, vi, rx, dung, so_lan, so_lan_mau}]` | 33 khái niệm (12 định nghĩa + 21 dùng) |
+| `shelf.json` | `[{id, u, kind, ten:[vi,uz], mo_ta:[vi,uz], nhan, tac_gia, pg, k, kb, qr, key_mau}]` | 26 mục (9 xem · 3 nghe · 14 đọc) |
+| `ten-bai.json` + `img/cover.webp` | `{bai:{id:{ten:[vi,uz], tac_pham:[{uz,vi,w}], tac_gia, _mau}}, chuong, bia}` | 26 bài · 7 chương · 27 tác phẩm · bìa 15 254 B |
+| `helpdata.json` | `{arts, start, guides, guides_nguon, nguon, cho, kiem}` — bộ chọn đã là của khung | 35 bài (≥ 33) · 105 bước |
+| `kiem-tro-giup.json` | kết quả thử từng bộ chọn trợ giúp trên bản dựng (máy tính/điện thoại) | 35 bài · 70 phép thử |
+| `img/mau/*.webp` | ảnh giáo án của mẫu, đường trong `lessons.json` đã đổi sang `img/mau/…` | 30 ảnh |
+| `world.json` | — không sinh: mẫu không có dữ liệu tĩnh “bước vào thế giới tác phẩm” (GV soạn trong db `cfg/<bài>.world`) | 0 |
 | `so-lieu.json` | số liệu của báo cáo này | |
 | `_tho/` | JSON thô trích từ JS mẫu + `artifact-assets.tsv` | |
 
@@ -144,3 +160,47 @@ gv-deck, gv-branch, gv-console, gv-route, gv-sub, gv-wb, fx-send, fx-popup, fx-q
    `table.head/rows`; `cp.opts` + nhánh 🔁/🚀; `video` phát `<video>`; `mission`, `sim.sc`, `imm.hs`, `chat.who`, `ai.o`; `sq`/`sw` sinh từ db `qa`/`sub`), dùng `look` (chủ đề, chuyển cảnh, nền `bg`), `lsai`, `tg`.
    Lưu ý: giáo án được gắn theo id bài VH11; khung chỉ dùng `v.tpl && KH.B.lessons[u.id]`, nên 6 bài phụ chưa có mẫu.
 8. Giao diện đọc: hiển thị `langx` (thẻ ngôn ngữ nghệ thuật theo khối `k`) và `mediax` (ảnh minh hoạ theo bài).
+
+## 9. C4 · QR → `qr.json`
+- Mẫu: `QRMEDIA` 21 mã (V video 11 · A audio 7 · P pdf 3), `QRCAP` 21 tên song ngữ, `QRS` 21 vị trí trên 18 trang. V1: 21 QR trên 18 trang.
+- Ghép theo trang, thứ tự từ trên xuống: **18/18 trang cùng số mã, 21/21 mã ghép được với V1** (`id_v1`, `bbox` pt của V1); 21/21 có tư liệu.
+- Khối neo: `k` = `near_block` của V1; `k_mau` = khối neo theo cách mẫu (dòng gần nhất trên `geo.json`, đổi sang id V1).
+  20/21 cách nhau ≤ 2 khối cùng trang (V1 neo vào nhãn rubrik, mẫu vào đoạn chữ ngay cạnh), 1/21 lệch xa hơn (QR số 6, trang 24: 6 khối). 0 trùng tuyệt đối.
+
+## 10. C5 · Trục lịch sử, Sổ tay lý luận, Giá sách
+- `timeline.json`: 19 hàng (mẫu `TL` u02–u20) → 19 bài VH11 chính; 16 hàng có năm sinh/mất (**16/16 khớp `timeline` của V1**), 1 dân gian, 2 bài khái quát;
+  9 sự kiện có số trang; 4 mốc thời đại (`TL_EV`) kèm trang và bài; `seg` (rút gọn 1540–1840) và `ticks` như mẫu. Tổng 43 mốc.
+- `theory.json`: 12 khái niệm sách định nghĩa → **12/12 neo đủ khối** (`dn.k`, 1–5 khối/khái niệm; `dn.u` là bài chứa khối: c03-l03, c07-l05… đúng bài Nazariy);
+  21 khái niệm sách dùng không định nghĩa → 21/21 có mặt trong VH11. Số lần xuất hiện (cùng biểu thức như mẫu): VH11 319 khối · mẫu 303 khối
+  (23/33 bằng nhau; 10 khái niệm VH11 nhiều hơn 1–3 do VH11 tách khổ thơ/đoạn thành nhiều khối). Bản dịch `vi` (VI_DEF) 12/12, tên `ten[0]` (VI_TERM) 33/33.
+- `shelf.json`: chạy `computeActs` của mẫu → 26 mục “Tavsiya/Mutolaa” (9 xem · 3 nghe · 14 đọc) = 26/26 mục `VI_SH`; **26/26 neo được khối VH11**;
+  15/26 có mã QR in gần (cùng luật `shQR` của mẫu), 11 mục “Mutolaa” không có QR (đúng như mẫu). `key_mau` giữ khoá mẫu để không mất `cfg/shelf.links`/phiếu đọc trong db.
+- `world.json`: 0 — mẫu không có dữ liệu tĩnh (chỉ db `cfg/<bài>[@lớp].world` do GV soạn).
+
+## 11. C6 · Tên bài có tác phẩm, tên chương, bìa
+- `ten-bai.json`: 26/26 bài có `ten:[vi, uz]`: 20 bài theo tên mẫu (`VI_UT` + tiêu đề mẫu, có tên tác phẩm), 6 bài không có giáo án mẫu theo tên V1
+  (Lab: “Phòng thí nghiệm văn học”; Nazariy: “Kiến thức lý luận · ” + tên các khái niệm sách định nghĩa trong bài).
+  27 tác phẩm (từ `works` của V1) gắn vào bài, 19/27 có tên tiếng Việt (8 bài thơ của Rauf Parfi, Baxtiyor Genjamurod và tác phẩm Biyigul: mẫu không dịch).
+- `chuong`: 7/7 chương có tên vi (`VI_SEC`) + uz. Bìa `img/cover.webp` (15 254 B) chép sang `_tu-mau/img/` (build chép vào dist).
+
+## 12. C7 · Trợ giúp → `helpdata.json`
+- 35 bài (mẫu 33 + 2 bài chỉ khung có: hs-read, hs-ai): 21 bài lấy từ mẫu, 12 bài trùng id gộp (lời khung + bước mẫu có bộ chọn khác), 2 bài khung.
+  15 HS · 16 GV · 4 chung; 105 bước, 54 bước có bộ chọn. `start` hs 7 · gv 6; `guides` hs/gv (đường dẫn hướng dẫn của mẫu — cần thay bằng bản Văn học 11).
+- Bộ chọn mẫu → khung: 37 cặp (ví dụ `#bRail→#bMenu`, `#tPath→#stabs [data-tab="path"]`, `[data-cl="mode"][data-m="deck"]→[data-ct="deck"]`, `.stage→.stg`);
+  nhãn nút trong lời hướng dẫn đổi theo khung (11 cặp). Bài chỉ có lời được thử bằng `can` (11 bài).
+- Thử Playwright trên bản dựng khung (máy tính 1280 + điện thoại 390, vai HS/GV giả lập): xem mục 13 (lần chạy cuối).
+  Bộ chọn trình chiếu theo k-vh11-b (22/12): `[data-pr="live"|"ctlwin"|"br"|"notes"|"timer"|"black"]`; `#bTr` nay ở thanh đọc bài (thêm `go: unit`).
+
+## 13. Bài trợ giúp còn chờ tính năng khung (`cho`)
+Lần chạy cuối (22/12, bản dựng khung sau K1, K4, K5 của k-vh11-a và K3/K6 của k-vh11-b; bộ chọn trình chiếu mới theo `khung/_yeu-cau/c2-vh11.md`):
+**35/35 bài đủ, 0 bài chờ**; 70 phép thử: 65 thấy trên máy tính, 64 trên điện thoại.
+- 3 phép thử `can` chỉ xác nhận bằng mã (phần tử hiện theo trạng thái lớp trực tiếp): `[data-pr="br"]` (gv-branch), `[data-pr="ctlwin"]` (gv-console, fx-popup).
+- Chỉ hiện trên một khổ màn hình (bình thường): `#bMenu`, `#more` chỉ có trên điện thoại; `#q`, `#bLang`, `#bTheme` trên điện thoại nằm trong hộp ⋯ dưới id khác
+  → trợ giúp hiện lời nhắc “nút chưa hiện” ở 3 bước này trên điện thoại (hs-nav, hs-view).
+- Lần chạy trước (21/12, trước K4/K5/K3) có 9 bài chờ: hs-view, hs-qr, hs-wb, hs-lx, gv-deck, gv-route, gv-paths, gv-wb, fx-qr.
+
+## 14. Ảnh giáo án của mẫu (`img/iNNN_k.webp`)
+- `lessons.json` dùng **30 ảnh** (84 lượt) theo đường của mẫu `img/iNNN_k.webp`; bản dựng VH11 không có các tệp này (ảnh V1 tên `pNNN-fNNN.webp`).
+- Kịch bản chép 30/30 ảnh sang `_tu-mau/img/mau/` (0 thiếu) và đổi đường trong `lessons.json` thành `img/mau/iNNN_k.webp`;
+  build.py đã chép cả cây `_tu-mau/img/**` vào `dist/img/**` → **30/30 có trong bản dựng thử** (`dist/img/mau/`), không cần sửa build.
+  30/30 trang của các ảnh này cũng có hình trong V1 (`hinh_v1_cung_trang` ghi trong `tai-san.json` nếu sau này muốn dùng ảnh V1 thay ảnh mẫu).
