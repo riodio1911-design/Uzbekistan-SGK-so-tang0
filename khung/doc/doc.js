@@ -87,7 +87,7 @@ function renderUnit(arg) {
   const u = KH.B.unitById[arg?.id] || KH.B.units[0]; const same = R.u === u;
   R.u = u; KH.ls.set('last', u.id);
   if (location.hash.slice(1).split('/')[0] !== u.id) history.replaceState(null, '', '#' + u.id);
-  let h = `<div class="uhead"><div class="sec">${esc(secT(u.sec))}</div><h1>${esc(uTitle(u))}</h1>
+  let h = `<div class="uhead"><div class="sec">${esc(secT(u.sec))}</div><h1>${esc(uTitle(u))}</h1>${KH.eraOf?.(u) ? `<button class="ib erachip" data-apx="tl">🕰 ${esc(KH.eraOf(u))} · ${esc(KH.tx('xem trên trục lịch sử', 'tarix chizigʻida'))}</button>` : ''}
     <div class="vbar"><button class="ib" data-view="text" aria-pressed="${R.view === 'text'}">${esc(KH.t('v_text'))}</button><button class="ib" data-view="scan" aria-pressed="${R.view === 'scan'}">${esc(KH.t('v_scan'))}</button>${layBar()}</div></div>`;
   for (const p of u.pages) {
     h += `<section class="page${R.view === 'scan' ? ' sheet' : ''}" id="pg${p.n}" data-n="${p.n}"><div class="phead"><span>${esc(KH.t('pg'))} ${p.n}</span><button data-flip="${p.n}">${R.view === 'scan' ? esc(KH.t('v_text')) : esc(KH.t('v_scan'))}</button></div>`;

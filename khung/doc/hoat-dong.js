@@ -36,7 +36,7 @@ KH.on('db', async () => {
   KH.persist('aw', R.AW); if (R.u && KH.view.k === 'unit') KH.reRender(); KH.emit('side');
 });
 const myCls = () => { if (KH.myCls) return KH.myCls(); const m = KH.ls.get('mycls'); return m && typeof m === 'object' ? m : {id: '', name: KH.ls.get('cls') || ''}; };
-const clsNow = () => KH.cap.isT ? (KH.ls.get('tcls') || '') : (myCls().id || '');
+const clsNow = () => KH.QL?.clsNow ? KH.QL.clsNow() : KH.cap.isT ? (KH.ls.get('tcls') || '') : (myCls().id || '');
 const myName = () => KH.ls.get('name') || KH.cap.me?.name || '';
 async function setShare(k, on) {
   R.AW[k].sh = on; KH.persist('aw', R.AW); refresh(k);
@@ -187,6 +187,7 @@ function grpWrite(k, field, val) {
 const GX = {};
 const gxDef = () => ({n: 4, roles: {}, fb: {}, crit: (HDG().tieuChi || []).map(x => KH.L2(x))});
 async function loadGx(u, k) {
+  if (KH.QL?.loadGx) return KH.QL.loadGx(u, k);
   const id = gxDoc(u, k); const {db} = KH.cap; if (!db) return GX[id] = GX[id] || gxDef();
   try { const sn = await db.doc(id).get(); GX[id] = sn.exists ? Object.assign(gxDef(), JSON.parse(JSON.stringify(sn.data()))) : (GX[id] || gxDef()); } catch (e) { GX[id] = GX[id] || gxDef(); }
   return GX[id];
@@ -213,6 +214,7 @@ const wallRow = r => `<div class="note"><small style="color:var(--acc);font-weig
 async function openWall(k) {
   const L = k ? [actOf(k)].filter(Boolean) : acts().filter(a => ['pre', 'disc', 'think', 'task', 'create'].includes(a.ty));
   const keysOf = a => a.items.length ? a.items : [a.k];
+  if (KH.QL?.openWall) return KH.QL.openWall(R.u, k && L[0] ? keysOf(L[0]) : null, k && L[0] ? aTitle(L[0]) : '');   // có kiểm duyệt của GV (cfg/wall)
   const mine = KH.cap.isT || L.some(a => keysOf(a).some(x => R.AW[x]?.text));
   const body = KH.dialog(`${s('wall')} · ${k && L[0] ? aTitle(L[0]) : KH.uTitle(R.u)}`, `<div id="wallB" class="hint">${mine ? '…' : esc(k ? s('wallLock') : KH.tx('Em hãy trả lời ít nhất một câu hỏi trong bài và bấm “👥 Chia sẻ với lớp”, rồi quay lại đây để xem các bạn nghĩ gì.', 'Avval javob berib ulashing.'))}</div>`);
   if (!mine) return; const {db} = KH.cap; if (!db) { body.querySelector('#wallB').textContent = s('grpNoDb'); return; }

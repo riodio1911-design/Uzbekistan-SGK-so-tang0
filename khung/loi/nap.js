@@ -49,7 +49,15 @@ KH.nap = async onProg => {
   /* trục thời gian: dạng V1 [{y,t,u}] hoặc dạng đầy đủ {rows, era, seg, ticks} */
   if (B.timeline && !Array.isArray(B.timeline)) { B.tl = B.timeline; B.timeline = []; }
   /* trợ giúp bổ sung (helpdata-them.json): nối vào HELPDATA, không trùng id */
-  const HT = extra.helpdataThem;
+  /* trợ giúp đầy đủ (helpdata.json): thay hẳn bài + lối bắt đầu; bài còn "chờ" bộ chọn chưa có thì ẩn */
+  const HD = extra.helpdata;
+  if (HD && window.HELPDATA) {
+    const D = window.HELPDATA, arts = (HD.arts || []).filter(a => !a.cho);
+    if (Array.isArray(D.arts)) D.arts.splice(0, D.arts.length, ...arts); else D.arts = arts;
+    if (HD.start) D.start = HD.start;
+    Object.assign(KH.cfg.guides = KH.cfg.guides || {}, HD.guides || {});
+  }
+  const HT = HD ? null : extra.helpdataThem;
   if (HT && window.HELPDATA) {
     const arts = window.HELPDATA.arts || window.HELPDATA; const have = new Set(arts.map(a => a.id));
     for (const a of HT.arts || []) if (!have.has(a.id)) arts.push(a);

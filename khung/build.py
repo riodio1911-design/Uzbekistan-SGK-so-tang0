@@ -20,7 +20,7 @@ SCRIPTS = ['loi/core.js', 'loi/nap.js', 'goi/{goi}/hang-so.js', 'goi/{goi}/goi.j
            'lop/live.js', 'lop/slide-css.js', 'lop/slide-kieu.js', 'lop/trinh-chieu.js', 'lop/lop-hoc.js', 'loi/help.js', 'loi/khoi-dong.js']
 # tệp dữ liệu tuỳ chọn của cuốn: ở gốc <src>/ (ưu tiên) hoặc <src>/_tu-mau/ (sinh từ bản mẫu, KHÔNG commit)
 OPT_FILES = ['vi.json', 'glossary.json', 'timeline.json', 'characters.json', 'lessons.json', 'doi-chieu.json', 'langx.json', 'mediax.json',
-             'qr.json', 'theory.json', 'shelf.json', 'world.json', 'ten-bai.json', 'helpdata-them.json']
+             'qr.json', 'theory.json', 'shelf.json', 'world.json', 'ten-bai.json', 'helpdata-them.json', 'helpdata.json']
 # bộ chọn của giao diện bản mẫu (trong helpdata-them.json) -> bộ chọn của khung
 HELP_SEL = {'#bRail': '#bMenu', '#bMore': '#more', '#lang': '#bLang', '#tPath': '#stabs [data-tab="path"]', '#tNb': '#stabs [data-tab="nb"]',
             '#tJr': '#stabs [data-tab="jr"]', '#tIn': '#stabs [data-tab="in"]', '.layers': '.lay', '#bCls': '#nav [data-v="cls"]', '#bWb': '#nav [data-v="apx"]',
@@ -245,6 +245,12 @@ def convert_v1(src):
             extra[f] = reblob(extra[f])
     if nomap:
         print(f'⚠ tài sản: {len(nomap)}/{len(blobs)} id /_blob/ chưa có trong blob-map.json{" (không có bảng)" if not bm_p else ""} — giữ nguyên', file=sys.stderr)
+    # trợ giúp đầy đủ (helpdata.json của c2, bộ chọn đã là của khung) thay cho helpdata-them.json
+    if 'helpdata.json' in extra:
+        H = extra['helpdata.json']
+        cho = {c['id'] for c in H.get('cho', []) if isinstance(c, dict)}
+        extra['helpdata.json'] = {'arts': [dict(a, cho=True) if a['id'] in cho else a for a in H.get('arts', [])], 'start': H.get('start', {}), 'guides': H.get('guides', {})}
+        extra.pop('helpdata-them.json', None)
     # trợ giúp bổ sung: đổi bộ chọn của giao diện mẫu sang khung
     if 'helpdata-them.json' in extra:
         H = extra['helpdata-them.json']

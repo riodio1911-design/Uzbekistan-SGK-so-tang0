@@ -1,4 +1,4 @@
-/* KHUNG · Lớp I: tìm kiếm toàn sách và Phụ lục (thuật ngữ, trục thời gian, đối chiếu nguồn, mục lục). */
+/* KHUNG · Lớp I: tìm kiếm toàn sách (Phụ lục ở doc/phu-luc.js). */
 (() => {
 'use strict';
 const KH = window.KH, {$, esc, fold} = KH.u;
@@ -13,15 +13,5 @@ KH.search = search;
 $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); search(e.target.value); } });
 $('#q').addEventListener('search', e => { if (e.target.value) search(e.target.value); });
 
-KH.addView('apx', {nav: ['Phụ lục', 'Ilovalar'], icon: '📑', show() {
-  const B = KH.B; let h = `<div class="home"><h1 style="font:600 26px var(--serif)">📑 ${esc(KH.t('apx'))}</h1>`;
-  if (B.timeline.length) h += `<h3 class="sh">🕰 ${esc(KH.tx('Trục thời gian', 'Vaqt chizigʻi'))}</h3>` + B.timeline.map(x => `<div class="note"><b>${esc(x.y)}</b> — ${esc(KH.L2(x.t))}${x.u && B.unitById[x.u] ? ` · <a href="#${x.u}">${esc(KH.uTitle(B.unitById[x.u]))}</a>` : ''}</div>`).join('');
-  if (B.glossary.length) h += `<h3 class="sh">📐 ${esc(KH.tx('Thuật ngữ', 'Atamalar'))} · ${B.glossary.length}</h3>` + B.glossary.slice().sort((a, b) => a.term.localeCompare(b.term)).map(g => `<div class="note"><b>${esc(g.term)}</b> — ${esc(KH.L2({vi: g.vi, uz: g.uz}))}${g.p ? ` <small>· ${KH.t('pg')} ${g.p}</small>` : ''}</div>`).join('');
-  /* đối chiếu nguồn: chữ đọc lại so với ảnh trang — phục vụ Kiểm định */
-  const dc = B.doiChieu, nOk = Object.values(dc).filter(x => x.ok).length, nAll = B.nPages;
-  h += `<h3 class="sh">🔍 ${esc(KH.tx('Đối chiếu nguồn (chữ ↔ ảnh trang)', 'Manba bilan solishtirish'))}</h3><p class="hint">${nOk}/${nAll} ${esc(KH.tx('trang đã soát', 'bet tekshirildi'))}${Object.keys(dc).length ? '' : ' · ' + esc(KH.tx('chưa có doi-chieu.json', 'maʼlumot yoʻq'))}</p>`;
-  const bad = Object.entries(dc).filter(([, v]) => !v.ok); if (bad.length) h += bad.map(([n, v]) => `<div class="note r"><a href="#${B.unitOfPage(+n)?.id || ''}/${n}">${KH.t('pg')} ${n}</a> — ${esc(v.ghi_chu || '')}</div>`).join('');
-  if (!B.timeline.length && !B.glossary.length) h += `<p class="hint">${esc(KH.tx('Cuốn này chưa có dữ liệu thuật ngữ/trục thời gian (glossary.json, timeline.json).', 'Maʼlumot yoʻq.'))}</p>`;
-  $('#main').innerHTML = h + '</div>'; scrollTo(0, 0); KH.emit('side');
-}});
+/* Phụ lục: doc/phu-luc.js */
 })();

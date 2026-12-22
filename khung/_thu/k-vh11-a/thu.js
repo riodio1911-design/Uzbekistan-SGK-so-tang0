@@ -144,6 +144,43 @@ nhom('k1', async (browser, base) => {
   await P.ctx.close();
 });
 
+/* ---------------- K4 Phụ lục ---------------- */
+nhom('k4', async (browser, base) => {
+  for (const cf of [{w: 1280, h: 800, role: 'hs', tag: 'k4-d-hs'}, {w: 1280, h: 800, role: 'gv', tag: 'k4-d-gv'}, {w: 390, h: 844, role: 'hs', tag: 'k4-m-hs'}, {w: 390, h: 844, role: 'gv', lang: 'uz', dark: true, tag: 'k4-m-gv-uz'}]) {
+    const P = await phien(browser, base, cf); const pg = await P.mk(cf.role); const T = cf.tag + ' '; await sleep(1500); const vi = !cf.lang;
+    await moBai(pg, 'c03-l02'); const unit = await pg.innerText('#main');
+    ok(T + 'A-L1-22 chip thời đại → trục lịch sử', /trục lịch sử|tarix chizigʻida/i.test(unit));
+    await pg.click('#main .erachip'); await sleep(700);
+    const tab = async t => { await pg.click(`#main [data-apx="${t}"]`); await sleep(900); return pg.innerText('#main'); };
+    const tl = await tab('tl'); await P.shot(pg, 'tl');
+    ok(T + 'A-L1-38 trục lịch sử: tác giả, thế giới, sự kiện có trang', (vi ? /Cuộc đời tác giả/i.test(tl) && /Văn học thế giới/i.test(tl) : /Hayot yillari/.test(tl)) && await pg.evaluate(() => document.querySelectorAll('#main .tldot').length) > 5 && await pg.evaluate(() => document.querySelectorAll('#main .tlbar').length) > 10);
+    ok(T + 'A-L1-39 so sánh hai tác phẩm', vi ? /Tác phẩm 1/.test(tl) : /1-asar/.test(tl));
+    const ai0 = await pg.evaluate(() => window.__AI); await pg.click('#main [data-cmp]'); await sleep(500); ok(T + 'A-L1-39 AI gợi câu hỏi', (await pg.evaluate(() => window.__AI)) > ai0);
+    const th = await tab('th'); await P.shot(pg, 'th');
+    ok(T + 'A-L1-40 sổ tay lý luận', vi ? /Sách định nghĩa/.test(th) && /Tìm ví dụ ở các bài khác/.test(th) && /Sách dùng mà chưa định nghĩa/.test(th) : /taʼriflari/.test(th));
+    await pg.click('#main [data-thfc]'); await sleep(300); await pg.click('#main [data-thflip]'); await sleep(200); await pg.click('#main [data-thfn="1"]'); await sleep(300);
+    ok(T + 'A-L1-41 thẻ ghi nhớ lý luận', vi ? /Ôn bằng thẻ ghi nhớ/.test(th) && await pg.evaluate(() => Object.keys(KH.PL.th).length) > 0 : true);
+    const sh = await tab('sh'); await P.shot(pg, 'sh');
+    ok(T + 'A-L1-42 giá sách (lọc, phiếu đọc, QR)', vi ? /Giá sách mở rộng/.test(sh) && /Phiếu đọc/.test(sh) && /Chưa làm/.test(sh) && /NXB/.test(sh) : /Tavsiya javoni/.test(sh));
+    await pg.click('#main [data-shnote]'); await sleep(300); await pg.fill('dialog[open] [data-shf2="a"]', 'PHIEU_DOC'); await pg.click('dialog[open] #shOk'); await sleep(300);
+    ok(T + 'A-L1-42 phiếu đọc lưu', await pg.evaluate(() => JSON.stringify(localStorage).includes('PHIEU_DOC')));
+    if (cf.role === 'gv') { ok(T + 'A-G-02 GV thêm tư liệu / link đã kiểm tra', /Thêm tư liệu|Qoʻshish/.test(sh) && /Link đã kiểm tra|Tekshirilgan/.test(sh));
+      await pg.click('#main [data-shadd]'); await sleep(300); await pg.fill('dialog[open] #axT', 'TU_LIEU_GV'); await pg.fill('dialog[open] #axL', 'https://example.org/x'); await pg.click('dialog[open] #axOk'); await sleep(600);
+      ok(T + 'A-G-02 lưu cfg/shelf', JSON.stringify(await db(pg)).includes('TU_LIEU_GV')); }
+    const gr = await tab('gr');
+    ok(T + 'A-L1-43 dự án & nhóm', vi ? /Hoạt động nhóm & dự án/i.test(gr) : /Guruh ishlari/i.test(gr));
+    await pg.click('#main [data-grsel]'); await sleep(1000); const gr2 = await pg.innerText('#main'); await P.shot(pg, 'gr');
+    if (cf.role === 'gv') { ok(T + 'A-G-03 bảng điều phối nhóm', /Lưu điều phối|Saqlash/.test(gr2) && await pg.evaluate(() => document.querySelectorAll('#grmain .grc').length) >= 2);
+      await pg.fill('#grmain [data-gxr="1"]', 'Phe ủng hộ'); await pg.fill('#grmain [data-gxf="1"]', 'NHAN_XET_GV'); await pg.click('#grmain [data-gxsave]'); await sleep(700);
+      ok(T + 'A-G-03 lưu cfg/gx_', Object.entries(await db(pg)).some(([k, v]) => k.startsWith('cfg/gx_') && JSON.stringify(v).includes('NHAN_XET_GV'))); }
+    else ok(T + 'A-L1-43 HS: tiêu chí', /Tiêu chí đánh giá|Baholash/i.test(gr2));
+    ok(T + 'V-01/V-03 thuật ngữ + đối chiếu nguồn còn', /Đối chiếu nguồn|Manba/.test(await tab('dc')) && /Thuật ngữ|Atamalar/.test(await tab('gl')));
+    ok(T + 'không tràn ngang', await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 2);
+    ok(T + 'không lỗi trang', !P.errs.length, P.errs.slice(0, 3).join(' | '));
+    await P.ctx.close();
+  }
+});
+
 (async () => {
   const {s, base} = await serve(VH); const browser = await chromium.launch();
   try { for (const [ten, f] of Object.entries(NHOM)) { if (CHI && !ten.includes(CHI)) continue; console.log(`\n== ${ten}`); try { await f(browser, base); } catch (e) { ok(ten + ' chạy hết', false, e.message.split('\n')[0]); } } }
