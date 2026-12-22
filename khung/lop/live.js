@@ -19,7 +19,7 @@
 
   // ---------------- presenter side ----------------
   async function host(opt) {
-    const code = rid(5), key = rid(16);
+    let code = rid(5); while (!/\d/.test(code) || !/[a-z]/.test(code)) code = rid(5); const key = rid(16); // mã lớp luôn có cả chữ và số: dễ đọc, không trùng một từ
     const [cr, kr] = await Promise.all([join('c-' + code), join('k-' + key)]);
     if (!cr || !kr) { cr?.leave(); kr?.leave(); return null; }
     const seen = {}; let q = null, onAns = () => {}, last = '', lastS = null; const loc = new Set(); let win = null;

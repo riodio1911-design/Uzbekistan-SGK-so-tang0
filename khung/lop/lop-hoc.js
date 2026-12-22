@@ -142,7 +142,7 @@ $('#main').addEventListener('click', async e => {
   if (e.target.closest('[data-save]')) { await savePlan(); return; }
   if (e.target.closest('[data-present]')) { if (KH.cap.isT) await savePlan(); present(); return; }
   const th = e.target.closest('[data-si]'); if (th) { present(+th.dataset.si); return; }
-  if (e.target.id === 'cnew') { const n = prompt(KH.tx('Tên lớp (vd. 11A):', 'Sinf nomi:')); if (!n) return; CL.roster.push({id: n.trim().replace(/[^\w.-]/g, '_'), name: n.trim()}); try { await KH.cap.db.doc('roster/list').set({items: CL.roster}); } catch (x) {} CL.cls = CL.roster.at(-1).id; KH.ls.set('tcls', CL.cls); await loadPlan(); draw(); return; }
+  if (e.target.id === 'cnew') { const n = await KH.prompt(KH.tx('Tên lớp (vd. 11A):', 'Sinf nomi:')); if (!n) return; CL.roster.push({id: n.trim().replace(/[^\w.-]/g, '_'), name: n.trim()}); try { await KH.cap.db.doc('roster/list').set({items: CL.roster}); } catch (x) {} CL.cls = CL.roster.at(-1).id; KH.ls.set('tcls', CL.cls); await loadPlan(); draw(); return; }
   const ag = e.target.closest('[data-ansgo]'); if (ag) { const inp = document.querySelector(`[data-ans="${CSS.escape(ag.dataset.ansgo)}"]`); const a = inp?.value.trim(); if (!a) return; const [sid, id] = ag.dataset.ansgo.split('|'); await answer(sid, id, a); inp.value = ''; }
 });
 $('#main').addEventListener('change', async e => {
@@ -197,11 +197,11 @@ async function liveOn() {
   PR.H = await LIVE.host({onCmd: (a, v) => { if (a === 'next') step(1); else if (a === 'prev') step(-1); else if (a === 'goto') { const j = Math.floor(+v); if (j >= 0 && j < PR.S.length) show(j, 1); } else if (a === 'br') choose(v); else if (a === 'blk') { $('#pres').classList.toggle('blk'); sync(); } }, onConsole: on => { const b = $('[data-pk="ctl"]'); if (b) b.hidden = false; }});
   if (!PR.H) { KH.toast(KH.tx('Lớp trực tiếp cần mở trên claude.ai (năng lực room).', 'Jonli dars uchun claude.ai kerak.')); return; }
   PR.H.onAnswers(c => { const s = PR.S[PR.i]; if (s?.cp) { PR.cnt[s.cp] = c; cpPaint(); sync(); } const n = $('#psLive .here'); if (n) n.textContent = c.here; });
-  const box = document.createElement('div'); box.id = 'psLive'; box.innerHTML = `<div>${esc(KH.tx('Mã lớp', 'Sinf kodi'))}</div><div class="code">${PR.H.code}</div><div class="qr" id="psqr"></div><div>👥 <span class="here">0</span></div>`; $('#psv').append(box);
+  const box = document.createElement('div'); box.id = 'psLive'; box.innerHTML = `<div>${esc(KH.tx('Mã lớp', 'Sinf kodi'))}</div><div class="code">${PR.H.code}</div><div class="qr" id="psqr"></div><div>👥 <span class="here">0</span></div>`; $('#pres').append(box);
   try { new QRCode($('#psqr'), {text: PR.H.joinUrl(), width: 120, height: 120}); } catch (e) {}
   $('[data-pk="ctl"]').hidden = false; show(PR.i, 0);
 }
-function closePres() { if (!PR) return; try { PR.H?.stop(); } catch (e) {} PR = null; $('#pres').hidden = true; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); }
+function closePres() { if (!PR) return; try { PR.H?.stop(); } catch (e) {} $('#psLive')?.remove(); PR = null; $('#pres').hidden = true; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); }
 $('#psbar').addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (!b) return; const k = b.dataset.pk; if (k === 'prev') step(-1); else if (k === 'next') step(1); else if (k === 'x') closePres(); else if (k === 'live') liveOn(); else if (k === 'ctl') { if (!PR.H?.openWindow()) KH.toast(PR.H?.consoleUrl() || ''); } else if (k === 'fs') document.fullscreenElement ? document.exitFullscreen() : $('#pres').requestFullscreen?.(); });
 $('#psbar').addEventListener('change', e => { if (e.target.id === 'psth' && PR) { PR.look.th = e.target.value; show(PR.i, 0); } });
 $('#psv').addEventListener('click', async e => {
