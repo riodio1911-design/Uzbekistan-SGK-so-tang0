@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 # thứ tự nạp cố định; tệp chưa có trên đĩa (của agent khác chưa nộp) được bỏ qua
 SCRIPTS = ['loi/core.js', 'loi/nap.js', 'goi/{goi}/hang-so.js', 'goi/{goi}/goi.js', 'goi/{goi}/helpdata.js',
-           'doc/doc.js', 'doc/danh-dau.js', 'doc/so-tay.js', 'doc/hoat-dong.js', 'doc/tim-kiem.js', 'doc/phu-luc.js', 'doc/dich-trang.js', 'doc/qr.js',
+           'doc/doc.js', 'doc/danh-dau.js', 'doc/so-tay.js', 'doc/hoat-dong.js', 'doc/tim-kiem.js', 'doc/phu-luc.js', 'doc/dich-trang.js', 'doc/tu-lieu.js',
            'ai/ai.js', 'ai/ai-them.js', 'lop/quan-ly.js', 'lop/gui-gv.js',
            'lop/live.js', 'lop/slide-css.js', 'lop/slide-kieu.js', 'lop/trinh-chieu.js', 'lop/lop-hoc.js', 'loi/help.js', 'loi/khoi-dong.js']
 # tệp dữ liệu tuỳ chọn của cuốn: ở gốc <src>/ (ưu tiên) hoặc <src>/_tu-mau/ (sinh từ bản mẫu, KHÔNG commit)
@@ -217,6 +217,13 @@ def convert_v1(src):
     for f in ('lessons.json', 'langx.json', 'qr.json', 'theory.json', 'shelf.json', 'world.json', 'timeline.json'):
         if f in extra:
             extra[f] = rekey(extra[f])
+    # vị trí mã QR trên ảnh trang: bbox (điểm PDF) -> phần nghìn của trang, như geo
+    for q in (extra.get('qr.json') or {}).values():
+        pg = pages.get(q.get('page'))
+        if pg and q.get('bbox') and pg.get('size'):
+            W, H = pg['size']
+            x0, y0, x1, y1 = q['bbox']
+            q['bb'] = [round(x0 / W * 1000), round(y0 / H * 1000), round(x1 / W * 1000), round(y1 / H * 1000)]
     if miss:
         print(f'⚠ {len(miss)} id khối không có trong bản dựng (giữ nguyên): {sorted(miss)[:6]}…', file=sys.stderr)
     # tài sản: "/_blob/<id-mẫu>" và id trần trong look.bg -> url đích theo blob-map.json (thiếu bảng: giữ nguyên + cảnh báo)
@@ -310,7 +317,7 @@ def main():
         shutil.rmtree(out)
     os.makedirs(out)
     cfg = {'book': book.get('book_id', bid), 'title': book.get('title') or bid, 'ban': a.ban, 'lang_src': book.get('lang_src', 'uz'),
-           'sub': {'vi': 'Giáo trình số · Lớp học số · Trải nghiệm AI', 'uz': 'Raqamli darslik · Raqamli sinf · AI tajribasi'},
+           'sub': {'vi': 'Giáo trình số · Trải nghiệm AI', 'uz': 'Raqamli darslik · AI tajribasi'},
            'urls': {'sach': a.url_sach}, 'files': {'book': 'book.json', 'geo': 'geo.json'},
            'opt': [k for k in OPT_FILES if k in extra and k not in LAZY], 'lazy': [k for k in LAZY if k in extra], 'guides': {}}
     files = {}

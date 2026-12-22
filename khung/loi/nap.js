@@ -49,10 +49,11 @@ KH.nap = async onProg => {
   /* trục thời gian: dạng V1 [{y,t,u}] hoặc dạng đầy đủ {rows, era, seg, ticks} */
   if (B.timeline && !Array.isArray(B.timeline)) { B.tl = B.timeline; B.timeline = []; }
   /* trợ giúp bổ sung (helpdata-them.json): nối vào HELPDATA, không trùng id */
-  /* trợ giúp đầy đủ (helpdata.json): thay hẳn bài + lối bắt đầu; bài còn "chờ" bộ chọn chưa có thì ẩn */
+  /* trợ giúp đầy đủ (helpdata.json): thay hẳn bài + lối bắt đầu. Bài "chờ" (bộ chọn chưa có lúc c2 kiểm) vẫn hiện: bước nào chưa thấy
+     phần tử thì help.js tự báo "nút này chưa hiện", không chặn cả bài. */
   const HD = extra.helpdata;
   if (HD && window.HELPDATA) {
-    const D = window.HELPDATA, arts = (HD.arts || []).filter(a => !a.cho);
+    const D = window.HELPDATA, arts = HD.arts || [];
     if (Array.isArray(D.arts)) D.arts.splice(0, D.arts.length, ...arts); else D.arts = arts;
     if (HD.start) D.start = HD.start;
     Object.assign(KH.cfg.guides = KH.cfg.guides || {}, HD.guides || {});

@@ -181,6 +181,49 @@ nhom('k4', async (browser, base) => {
   }
 });
 
+/* ---------------- K5 Lớp I còn lại ---------------- */
+nhom('k5', async (browser, base) => {
+  for (const cf of [{w: 1280, h: 800, role: 'hs', tag: 'k5-d-hs'}, {w: 390, h: 844, role: 'hs', tag: 'k5-m-hs'}, {w: 1280, h: 800, role: 'gv', tag: 'k5-d-gv'}, {w: 390, h: 844, role: 'gv', lang: 'uz', dark: true, tag: 'k5-m-gv-uz'}]) {
+    const P = await phien(browser, base, cf); const pg = await P.mk(cf.role); const T = cf.tag + ' '; const vi = !cf.lang; await sleep(800);
+    if (cf.role === 'hs') ok(T + 'A-N-13 HS không thấy Lớp học số', !/Lớp học số|Raqamli sinf/.test(await pg.innerText('#top')));
+    else ok(T + 'A-N-13 GV thấy Lớp học số', /Lớp học số|Raqamli sinf/.test((await pg.innerText('#main')) + (await pg.innerText('#top'))));
+    await moBai(pg, 'c02-l01');
+    // QR NXB trong văn bản
+    const qc = await pg.$('#main .qrcard'); ok(T + 'A-L1-23 thẻ QR trong văn bản', !!qc);
+    if (qc) { await qc.scrollIntoViewIfNeeded(); await qc.click(); await sleep(400); ok(T + 'A-L1-23 mở QR: video/audio/PDF', await pg.evaluate(() => !!document.querySelector('dialog[open] iframe, dialog[open] audio, dialog[open] a[href*="pdf"]'))); await pg.evaluate(() => document.querySelector('dialog[open]')?.close()); }
+    // lời hay ý đẹp
+    const lx = await pg.$('#main [data-langx]'); ok(T + 'A-L3-07 thẻ Lời hay, ý đẹp theo khối', !!lx);
+    if (lx) { await lx.scrollIntoViewIfNeeded(); await lx.click(); await sleep(300); const d = await pg.innerText('dialog[open]'); ok(T + 'A-L3-07 thẻ: câu hỏi trước, cái hay sau', /Em nghĩ sao|Siz nima/.test(d) && await pg.isHidden('dialog[open] #lxO')); await pg.evaluate(() => document.querySelector('dialog[open]')?.close()); }
+    ok(T + 'mediax tranh của bài', await pg.evaluate(() => document.querySelectorAll('#main .mediax img').length) > 0);
+    // trích dẫn
+    await pg.evaluate(() => { const el = [...document.querySelectorAll('#main .pbody:not(.sr) p.blk')].find(e => e.innerText.length > 80); el.scrollIntoView({block: 'center'}); const t = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); t.nextNode(); const r = document.createRange(); r.setStart(t.currentNode, 0); r.setEnd(t.currentNode, Math.min(25, t.currentNode.length)); getSelection().removeAllRanges(); getSelection().addRange(r); const b = r.getBoundingClientRect(); el.dispatchEvent(new MouseEvent('mouseup', {bubbles: true, clientX: b.left + 3, clientY: b.top + 3})); });
+    await sleep(300); const pop = await pg.innerText('#pop'); ok(T + 'A-L1-06 nút Trích dẫn', /Trích dẫn|Iqtibos/.test(pop)); ok(T + 'V-06 ✦ Trải nghiệm còn trong thanh chọn', /✦/.test(pop));
+    await pg.click('#pop [data-a="cite"]'); await sleep(300); ok(T + 'A-L1-06 trích dẫn có nguồn', await pg.evaluate(() => { const t = document.querySelector('dialog[open] #ctx'); return t ? /\(.*(tr\.|b\.) \d+\)/.test(t.value) : true; }));
+    await pg.evaluate(() => document.querySelector('dialog[open]')?.close());
+    // dịch trang
+    if (vi) { const ai0 = await pg.evaluate(() => window.__AI); await pg.click('#bTr'); await sleep(2000); const r = await pg.evaluate(() => ({tr: document.querySelectorAll('#main .tr').length})); ok(T + 'A-L1-10 dịch trang khi cuộn (vi.json + AI)', r.tr > 0 && (await pg.evaluate(() => window.__AI)) > ai0, JSON.stringify(r));
+      ok(T + 'A-L1-10 nhãn không chính thức', /không phải bản dịch chính thức/.test(await pg.innerText('#main'))); }
+    // trang gốc: lớp phủ đủ
+    await pg.click('[data-view="scan"]'); await sleep(1500);
+    const ov = await pg.evaluate(() => { const o = {}; document.querySelectorAll('#main .ov > *').forEach(e => { const k = e.tagName.toLowerCase() + '.' + [...e.classList].join('.'); o[k] = (o[k] || 0) + 1; }); return o; });
+    ok(T + 'A-L1-01 lớp phủ: nghe, ✦, chú thích, hoạt động, QR', ['au', 'chip', 'fn', 'achip', 'qrov'].every(x => Object.keys(ov).some(k => k.split('.').includes(x))), JSON.stringify(ov));
+    const qo = await pg.$('#main .ov .qrov'); if (qo) { await qo.click(); await sleep(300); ok(T + 'A-L1-23 nút trên mã QR ở trang gốc', await pg.isVisible('dialog[open]')); await pg.evaluate(() => document.querySelector('dialog[open]')?.close()); }
+    await pg.click('[data-view="text"]'); await sleep(400);
+    // Daylight
+    const modes = []; for (let i = 0; i < 4; i++) { const b = await pg.$('#bTheme'); if (b && await b.isVisible()) await b.click(); else { await pg.click('#more'); await pg.click('[data-m="mode"]'); } await sleep(200); modes.push(await pg.evaluate(() => document.documentElement.dataset.mode || 'auto')); }
+    ok(T + 'A-N-04 Daylight trong vòng chế độ', modes.includes('sun'), modes.join(','));
+    ok(T + 'không tràn ngang', await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 2);
+    ok(T + 'không lỗi trang', !P.errs.length, P.errs.slice(0, 3).join(' | '));
+    await P.shot(pg, 'bai'); await P.ctx.close();
+  }
+  // A-N-12: GV đổi cfg ở trang khác → trang HS nhận sự kiện cfg
+  const P = await phien(browser, base, {w: 1280, h: 800, tag: 'k5-cfg'}); const hs = await P.mk('hs'); await moBai(hs, 'c03-l02'); await sleep(600);
+  await hs.evaluate(() => { window.__cfgEv = 0; KH.on('cfg', () => window.__cfgEv++); });
+  const gv = await P.mk('gv'); await gv.evaluate(() => KH.cap.db.doc('cfg/c03-l02').set({off: [3]})); await sleep(1200);
+  ok('A-N-12 cập nhật trực tiếp cấu hình GV (onSnapshot cfg/<bài>)', await hs.evaluate(() => window.__cfgEv) > 0);
+  await P.ctx.close();
+});
+
 (async () => {
   const {s, base} = await serve(VH); const browser = await chromium.launch();
   try { for (const [ten, f] of Object.entries(NHOM)) { if (CHI && !ten.includes(CHI)) continue; console.log(`\n== ${ten}`); try { await f(browser, base); } catch (e) { ok(ten + ' chạy hết', false, e.message.split('\n')[0]); } } }

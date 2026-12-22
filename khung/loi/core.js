@@ -23,13 +23,13 @@ KH.addStrings({
     t_path: '✦ Trải nghiệm', t_nb: 'Sổ tay', t_jr: 'Nhật ký', t_fc: 'Thẻ ôn', t_in: '📤 Gửi GV', go: 'Đến chỗ này', del: 'Xoá', notePh: 'Ghi chú của em…',
     emptyNb: 'Chưa có gì. Bôi đen (hoặc chạm) một câu trong bài để đánh dấu.', emptyJr: 'Nhật ký trống. Những gì em viết ở phần Trải nghiệm sẽ lưu ở đây.',
     exportNb: 'Tải sổ tay (.md)', saved: 'Đã lưu', noai: 'AI chưa sẵn sàng trong chế độ xem này. Em vẫn có thể viết và lưu.', tts_na: 'Trình xem này chưa hỗ trợ đọc to.',
-    th_auto: 'Giao diện: theo máy', th_day: 'Giao diện: sáng', th_night: 'Giao diện: tối', results: 'kết quả', noRes: 'Không tìm thấy', loadErr: 'Không mở được dữ liệu sách.',
+    th_auto: 'Giao diện: theo máy', th_day: 'Giao diện: sáng', th_night: 'Giao diện: tối', th_sun: 'Giao diện: Daylight (tương phản cao, chữ to — đọc ngoài trời)', results: 'kết quả', noRes: 'Không tìm thấy', loadErr: 'Không mở được dữ liệu sách.',
     endBtn: 'Tôi đã đọc xong bài này', endDone: 'Đã đọc xong ✓', send: 'Gửi', close: 'Đóng', you: 'Em', trTag: 'Bản dịch tham khảo', trAI: 'Bản dịch tham khảo · do AI dịch, không phải bản dịch chính thức', wait: 'Đang xử lý…'},
   uz: {home: 'Bosh sahifa', book: 'Raqamli darslik', cls: 'Raqamli sinf', apx: 'Ilovalar', search: 'Kitobdan qidirish…', pg: 'Bet', v_text: 'Matn', v_scan: 'Asl sahifa',
     l_mk: 'Belgilar', l_kw: 'Atamalar', l_au: '🔊 Tinglash', l_ai: '✦ Tajriba', l_vi: 'Tarjima', listen: 'Tinglash', explain: 'Izoh', note: 'Izoh yozish', ask: 'Oʻqituvchidan soʻrash', trans: 'Tarjima', copy: 'Nusxa',
     t_path: '✦ Tajriba', t_nb: 'Daftar', t_jr: 'Kundalik', t_fc: 'Kartochka', t_in: '📤 Oʻqituvchiga', go: 'Shu joyga', del: 'Oʻchirish', notePh: 'Izohingiz…',
     emptyNb: 'Hozircha boʻsh. Belgilash uchun matndan jumlani tanlang.', emptyJr: 'Kundalik boʻsh.', exportNb: 'Daftarni yuklab olish (.md)', saved: 'Saqlandi',
-    noai: 'Bu rejimda AI hali tayyor emas. Yozib saqlashingiz mumkin.', tts_na: 'Ovozli oʻqish mavjud emas.', th_auto: 'Mavzu: avtomatik', th_day: 'Mavzu: yorugʻ', th_night: 'Mavzu: qorongʻi',
+    noai: 'Bu rejimda AI hali tayyor emas. Yozib saqlashingiz mumkin.', tts_na: 'Ovozli oʻqish mavjud emas.', th_auto: 'Mavzu: avtomatik', th_day: 'Mavzu: yorugʻ', th_night: 'Mavzu: qorongʻi', th_sun: 'Mavzu: Daylight (yuqori kontrast)',
     results: 'natija', noRes: 'Topilmadi', loadErr: 'Kitob maʼlumotlari ochilmadi.', endBtn: 'Bu darsni oʻqib boʻldim', endDone: 'Oʻqildi ✓', send: 'Yuborish', close: 'Yopish', you: 'Siz',
     trTag: 'Tarjima (maʼlumot uchun)', trAI: 'AI tarjimasi (rasmiy emas)', wait: 'Kuting…'}
 });
@@ -96,9 +96,9 @@ KH.say = async (text, o = {}) => {
 let MODE = ls.get('mode') || 'auto';
 function applyMode() {
   const r = document.documentElement; if (MODE === 'auto') delete r.dataset.mode; else r.dataset.mode = MODE;
-  const b = $('#bTheme'); b.textContent = MODE === 'day' ? '☀' : MODE === 'night' ? '☾' : 'A'; b.title = KH.t('th_' + MODE);
+  const b = $('#bTheme'); b.textContent = MODE === 'day' ? '☀' : MODE === 'night' ? '☾' : MODE === 'sun' ? '◐' : 'A'; b.title = KH.t('th_' + MODE);
 }
-function cycleMode() { MODE = MODE === 'auto' ? 'day' : MODE === 'day' ? 'night' : 'auto'; ls.set('mode', MODE); applyMode(); KH.toast(KH.t('th_' + MODE)); }
+function cycleMode() { MODE = MODE === 'auto' ? 'day' : MODE === 'day' ? 'night' : MODE === 'night' ? 'sun' : 'auto'; ls.set('mode', MODE); applyMode(); KH.toast(KH.t('th_' + MODE)); }
 $('#bTheme').onclick = cycleMode;
 function applyLang() {
   document.documentElement.lang = KH.lang;

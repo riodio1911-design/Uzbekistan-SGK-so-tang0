@@ -87,7 +87,7 @@ function showPop(x, y, mark) {
   const pop = $('#pop'); const C = ['y', 'g', 'r'];
   pop.innerHTML = (mark ? `<div class="hint" style="width:100%;padding:2px 6px">«${esc(snip(mark.text || mark.quote, 70))}»</div>` : '') +
     C.map(c => `<button class="c" data-c="${c}" style="background:var(--${c}k)" title="${esc(KH.colorName(c))}" aria-label="${esc(KH.colorName(c))}"></button>`).join('') +
-    `<button data-a="note">✎ ${esc(KH.t('note'))}</button><button data-a="say">🔊</button><button data-a="explain">💡 ${esc(KH.t('explain'))}</button>` +
+    `<button data-a="note">✎ ${esc(KH.t('note'))}</button><button data-a="cite">📋 ${esc(KH.tx('Trích dẫn', 'Iqtibos'))}</button><button data-a="say">🔊</button><button data-a="explain">💡 ${esc(KH.t('explain'))}</button>` +
     (KH.lang === 'vi' ? `<button data-a="trans">🌐 ${esc(KH.t('trans'))}</button>` : '') + `<button data-a="ask">❓ ${esc(KH.t('ask'))}</button>` +
     ((G().conDuong || []).length ? `<button data-a="path">✦ ${esc(KH.tx('Trải nghiệm', 'Tajriba'))}</button>` : '') +
     (mark ? `<button data-a="del">🗑 ${esc(KH.t('del'))}</button>` : '');
@@ -148,7 +148,8 @@ $('#pop').addEventListener('click', async e => {
     if (!m) { m = {id: uid(), k: S.k, text: S.text, c: 'y', note: '', t: Date.now()}; R.NB[id].push(m); }
     const body = KH.dialog(KH.t('note'), `<blockquote class="src">${esc(S.text)}</blockquote><textarea id="ntx" placeholder="${esc(KH.t('notePh'))}">${esc(m.note || '')}</textarea><div class="row"><button class="btn" id="nok">${esc(KH.t('saved').replace('Đã ', ''))} ✓</button></div>`);
     body.querySelector('#nok').onclick = () => { m.note = body.querySelector('#ntx').value.trim(); KH.persist('nb', R.NB); $('#dlg').close(); repaint(); KH.emit('side'); };
-  } else if (a === 'say') KH.say(S.text);
+  } else if (a === 'cite') cite(S);
+  else if (a === 'say') KH.say(S.text);
   else if (a === 'explain') KH.ai?.explain(S.text);
   else if (a === 'trans') KH.ai?.translate(S.text);
   else if (a === 'ask') KH.askTeacher?.(S);
@@ -159,4 +160,20 @@ $('#pop').addEventListener('click', async e => {
   }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(); });
+/* A-L1-06: trích dẫn có nguồn — «…» (Tên sách, tr. N) vào bộ nhớ tạm; khung xem chặn clipboard thì hiện hộp để chép tay */
+async function cite(S) {
+  const pg = String(S.k).split(':')[0], c = `«${S.text.replace(/\s+/g, ' ').trim()}» (${KH.L2(KH.cfg.title)}, ${KH.tx('tr.', 'b.')} ${pg})`;
+  try { await navigator.clipboard.writeText(c); KH.toast('📋 ' + KH.tx('Đã chép trích dẫn', 'Iqtibos nusxalandi')); return; } catch (e) {}
+  const body = KH.dialog('📋 ' + KH.tx('Trích dẫn', 'Iqtibos'), `<textarea id="ctx" readonly>${esc(c)}</textarea><p class="hint">${esc(KH.tx('Chọn và chép đoạn trên (Ctrl/⌘+C).', 'Nusxalang.'))}</p>`);
+  const t = body.querySelector('#ctx'); t.focus(); t.select();
+}
+/* ghim chú thích trên ảnh trang: khối có số mũ → nút ở đầu dòng đầu của khối */
+const prevScan = KH.scanExtra;
+KH.scanExtra = n => {
+  let h = prevScan ? prevScan(n) : ''; if (!R.u || !R.LAY.mk && !R.LAY.kw) return h; const p = R.u.pages.find(x => x.n === n); if (!p) return h; const g = KH.B.geo[n] || {L: []};
+  p.b.forEach((b, j) => { const html = b.t === 'v' ? b.lines.join(' ') : b.html || ''; const nums = [...html.matchAll(/data-fn="([^"]+)"/g)].map(m => m[1]); if (!nums.length) return; const l = (g.L || []).find(x => x[0] === j); if (!l) return;
+    nums.forEach((f, i) => { if (KH.B.book.notes?.[f]) h += `<button class="pin fn" data-fnpin="${esc(f)}" style="left:${Math.min(97, l[3] / 10 + i * 2.4)}%;top:${l[2] / 10}%" aria-label="${esc(KH.tx('Chú thích', 'Izoh'))} ${esc(f.split(':')[1])}">${esc(f.split(':')[1])}</button>`; }); });
+  return h;
+};
+$('#main').addEventListener('click', e => { const f = e.target.closest('[data-fnpin]'); if (!f) return; e.stopPropagation(); const t = KH.B.book.notes?.[f.dataset.fnpin]; if (t) KH.dialog(KH.tx('Chú thích', 'Izoh') + ' ' + f.textContent, `<p>${esc(t)}</p>`); });
 })();

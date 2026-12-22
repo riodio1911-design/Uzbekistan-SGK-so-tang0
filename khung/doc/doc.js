@@ -88,7 +88,7 @@ function renderUnit(arg) {
   R.u = u; KH.ls.set('last', u.id);
   if (location.hash.slice(1).split('/')[0] !== u.id) history.replaceState(null, '', '#' + u.id);
   let h = `<div class="uhead"><div class="sec">${esc(secT(u.sec))}</div><h1>${esc(uTitle(u))}</h1>${KH.eraOf?.(u) ? `<button class="ib erachip" data-apx="tl">🕰 ${esc(KH.eraOf(u))} · ${esc(KH.tx('xem trên trục lịch sử', 'tarix chizigʻida'))}</button>` : ''}
-    <div class="vbar"><button class="ib" data-view="text" aria-pressed="${R.view === 'text'}">${esc(KH.t('v_text'))}</button><button class="ib" data-view="scan" aria-pressed="${R.view === 'scan'}">${esc(KH.t('v_scan'))}</button>${layBar()}</div></div>`;
+    <div class="vbar"><button class="ib" data-view="text" aria-pressed="${R.view === 'text'}">${esc(KH.t('v_text'))}</button><button class="ib" data-view="scan" aria-pressed="${R.view === 'scan'}">${esc(KH.t('v_scan'))}</button>${KH.trBtn ? KH.trBtn() : ''}${layBar()}</div></div>`;
   for (const p of u.pages) {
     h += `<section class="page${R.view === 'scan' ? ' sheet' : ''}" id="pg${p.n}" data-n="${p.n}"><div class="phead"><span>${esc(KH.t('pg'))} ${p.n}</span><button data-flip="${p.n}">${R.view === 'scan' ? esc(KH.t('v_text')) : esc(KH.t('v_scan'))}</button></div>`;
     if (R.view === 'scan') {
@@ -114,6 +114,18 @@ function renderUnit(arg) {
   KH.emit('side');
 }
 KH.addView('unit', {show: renderUnit});
+/* quyền GV biết sau khi nạp (canEdit): vẽ lại trang chủ để HS/GV thấy đúng lối vào */
+KH.on('db', () => { if (KH.view.k === 'home') KH.render(); });
+/* A-N-12: cấu hình của GV cập nhật trực tiếp — nghe cfg/<bài> và cfg/<bài>@<lớp>; mô-đun nào dùng cấu hình thì nghe KH.on('cfg', {u, id, data}) */
+const CFGW = {};
+function cfgWatch(u) {
+  const {db} = KH.cap; if (!db || !u) return; const c = KH.hd?.clsNow?.() || '';
+  for (const id of [u.id, c ? `${u.id}@${c}` : null].filter(Boolean)) {
+    if (CFGW[id]) continue; let first = true;
+    try { CFGW[id] = db.doc(`cfg/${id}`).onSnapshot(sn => { if (first) { first = false; return; } KH.emit('cfg', {u: u.id, id, data: sn.exists ? sn.data() : null}); }, () => {}); } catch (e) {}
+  }
+}
+KH.on('unit', cfgWatch); KH.on('db', () => R.u && cfgWatch(R.u)); KH.on('mycls', () => R.u && cfgWatch(R.u));
 KH.reRender = () => { if (KH.view.k === 'unit') renderUnit({id: R.u.id}); };
 KH.gotoBlock = k => {
   const [n] = k.split(':'); const el = R.view === 'scan' ? $('#pg' + n) : document.querySelector(`.pbody:not(.sr) .blk[data-k="${k}"]`);
