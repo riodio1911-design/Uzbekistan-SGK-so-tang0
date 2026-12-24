@@ -28,3 +28,6 @@ Mỗi thư mục `phat-hanh/<cuon>/` (sinh bằng `python3 -I doi-dang/_cong-cu/
 - Matematika 5: `res` có 1 tài liệu (cần chuyển, xem trên); `hw` trống.
 - Tabiiy 5 `media`, Informatika 5 `media`, Biologiya 5 `edit`: trống, không mất gì.
 - Adabiyot 5 `quiz`: có 2 liên kết do GV thêm (tr.5 và tr.16, `kind:'link'`). Đã sửa (T02b, commit `2acddd3`): bản mới đọc `quiz/` dạng cũ và vẽ ghim tại `pg`/`y`, nên không mất. Tài liệu giữ nguyên, không cần chuyển.
+
+## 25/12/2026 – Đã phát hành cả 5 cuốn vào URL cũ (theo Duyệt trên Phòng điều phối)
+Mỗi cuốn: publish index.html + audio_ru (patch, giữ file cũ), rồi declare_capabilities như capabilities.json + downloads. Matematika 5: đã chép res/s1_u_6f9… sang res/<uid>/s/s1 và res/<uid>; tài liệu cũ giữ nguyên.
